@@ -2,13 +2,11 @@
 
 > **Requisito de la cátedra (3° Entrega, punto 7):** *"Análisis de datos."*
 
----
-
 ## 7.1 Alcance y punto de partida
 
 El modelo de datos que se presenta reemplaza al elaborado en la revisión anterior del proyecto, que
 resultaba insuficiente frente a los requerimientos del punto 4. El modelo previo contenía siete
-entidades —administrador, edificio, departamento, inquilino, incidencia, gastos y expensa— con tres
+entidades (administrador, edificio, departamento, inquilino, incidencia, gastos y expensa) con tres
 deficiencias que impedían satisfacer los requerimientos actuales:
 
 | Deficiencia del modelo anterior | Consecuencia | Corrección adoptada |
@@ -52,6 +50,8 @@ sea.
 | RN-22 | Un consorcio, un espacio común o un documento con historia no se borra: se archiva, deja de mostrarse y se consulta en la sección de eliminados, desde donde se restaura. Solo se borra definitivamente lo que nunca tuvo movimiento: un espacio sin reservas, o un consorcio sin períodos, gastos, liquidaciones, pagos, reclamos, reservas, asambleas, documentos ni novedades. Un documento siempre se archiva, y su archivo se conserva. Un consorcio archivado queda en solo lectura para todos; no se archiva con pagos en línea sin confirmar, con una asamblea convocada o en curso ni con un acta esperando firmas, y al archivarlo se cancelan sus reservas futuras (CCyC arts. 328 y 2067) | Marca de archivado en las tres entidades; disparador que rechaza toda escritura sobre los datos de un consorcio archivado; altas, bajas y archivados registrados en la bitácora de auditoría |
 | RN-23 | El inquilino accede a las liquidaciones de su unidad desde el mes de su ingreso; el propietario, a toda la historia | Corte por período en la capa de aplicación |
 | RN-24 | El acceso de un consorcista sigue a sus ocupaciones: se cierra el día en que termina la última | Recálculo de la habilitación en cada alta o fin de ocupación |
+| RN-25 | Un consorcio puede fijar hasta tres vencimientos con recargo. El primero es el base y no lleva recargo; el último es el vencimiento firme. Cada vencimiento tiene un día del mes mayor que el anterior y un recargo porcentual creciente, y la mora mensual debe superar al recargo más alto. Al emitir, la liquidación congela sus vencimientos. El recargo se deriva de la fecha y no se guarda en el total de la unidad | `TramoVencimiento` por consorcio; `VencimientoLiquidacion` como copia congelada; validadores de dominio compartidos entre formulario y caso de uso |
+| RN-26 | Pasado el vencimiento firme no se acepta ningún pago, en línea ni manual, hasta emitir la liquidación siguiente. Esa liquidación arrastra el saldo base y le suma, una sola vez, el recargo más alto del escalonado y, una vez por liquidación impaga, la mora. El recargo cobrado se registra como cargo propio al imputar, no como saldo a favor | `InteresLiquidado` con tipo (mora o recargo); `PagoImputacion.recargo_cobrado`; una única cuenta del monto exigible para la pantalla, el pago en línea y el bloqueo |
 
 ## 7.3 Modelo conceptual
 
@@ -157,7 +157,7 @@ Un edificio o complejo sometido al régimen de propiedad horizontal.
 | fecha_alta | fecha | NN | Inicio de la administración |
 | archivado_en | marca temporal | | Fin de la administración: el consorcio queda archivado y en solo lectura (RN-22); nulo si vigente |
 | dia_vencimiento | entero | NN | Día del mes de vencimiento de las expensas, entre 1 y 28 |
-| tasa_interes_mora | decimal(6,4) | NN | Tasa mensual de interés por mora fijada en asamblea |
+| tasa_mora_mensual | decimal(6,4) | NN, def 0 | Tasa mensual de interés por mora fijada en asamblea; cero en los consorcios que no cobran mora (RN-25) |
 | instrucciones_pago | texto(1000) | | Cómo pagar por fuera de la pasarela: alias, CBU, horario de la administración |
 
 ### Unidad
@@ -356,6 +356,41 @@ Restricción: `UQ (consorcio_id, anio, mes)`. Materializa RN-03 y RN-06.
 | clave_documento | texto(400) | | Ubicación del documento descargable |
 
 Restricción: `UQ (liquidacion_id, unidad_id)`.
+
+### Vencimientos, recargos y cargos por arrastre
+
+| `TramoVencimiento` | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| id | uuid | PK | Identificador |
+| consorcio_id | uuid | FK, NN | Consorcio (aislado por contexto) |
+| orden | entero | NN | Posición del vencimiento, de 1 a 3. Único por consorcio |
+| dia_del_mes | entero | NN | Día del mes hasta el que se paga con este recargo |
+| recargo_porcentaje | decimal(6,4) | NN, def 0 | Recargo sobre el saldo base. El primer tramo es el base y vale 0 |
+
+| `VencimientoLiquidacion` | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| id | uuid | PK | Identificador |
+| liquidacion_id | uuid | FK, NN | Liquidación que los congela al emitirse. Único con `orden` |
+| orden | entero | NN | Posición del vencimiento |
+| fecha | fecha | NN | Fecha calendario resuelta al emitir |
+| recargo_porcentaje | decimal(6,4) | NN, def 0 | Recargo vigente hasta esa fecha |
+
+| `InteresLiquidado` | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| id | uuid | PK | Identificador |
+| detalle_id | uuid | FK, NN | Detalle de la liquidación que lo carga |
+| liquidacion_origen_id | uuid | FK, NN | Liquidación impaga de la que proviene |
+| tipo | enumerado | NN, def mora | mora o recargo |
+| capital | decimal(14,2) | NN | Capital impago sobre el que se calculó |
+| tasa_mensual | decimal(6,4) | NN | Tasa aplicada |
+| meses | entero | NN | Meses computados |
+| importe | decimal(14,2) | NN | Importe del cargo |
+
+El interés se guarda desglosado, una fila por liquidación impaga: el total solo no permite rehacer qué
+estaba impago al emitir, porque apenas llega un pago posterior esa información se pierde. Una
+liquidación emitida antes de existir el escalonado no tiene vencimientos congelados y se trata como un
+solo vencimiento sin recargo. `PagoImputacion` suma `recargo_cobrado` (decimal(14,2), def 0) para
+separar el capital del recargo al imputar (RN-26).
 
 ### Cobranzas, pagos e integración con pasarela
 
@@ -725,8 +760,6 @@ reglamentaria del consorcio, los agregados de asambleas (sin personas ni votos i
 consultas operativas del asistente conversacional (RF-27) restringidas a designaciones de unidad
 funcional, estados, fechas e importes. Ninguno de estos flujos recibe nombres y apellidos de
 personas físicas, correos electrónicos, teléfonos, documentos de identidad ni nóminas de usuarios.
-
----
 
 ## Referencias
 

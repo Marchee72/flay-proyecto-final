@@ -3,8 +3,6 @@
 > **Requisito de la cátedra (3° Entrega, punto 10):** *"Elaboración del Diagrama de Gantt según los
 > resultados del punto anterior."*
 
----
-
 ## 10.1 Base de la planificación
 
 Este cronograma reemplaza al preliminar del punto 4.5 y se construye sobre los resultados del
@@ -257,8 +255,6 @@ semanas para reaccionar. Está deliberadamente ubicado antes de que se agote la 
 El orden de recorte está fijado de antemano, de mayor a menor prescindibilidad, y respeta la
 restricción de no afectar los requisitos obligatorios de la cátedra hasta el último escalón. Decidir
 esto ahora, y no bajo la presión de la fecha, es lo que evita recortar lo equivocado.
-
----
 
 ## Referencias
 

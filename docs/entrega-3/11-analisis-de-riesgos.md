@@ -2,8 +2,6 @@
 
 > **Requisito de la cátedra (3° Entrega, punto 11):** *"Análisis de riesgos."*
 
----
-
 ## 11.1 Metodología
 
 Se aplica un proceso de gestión de riesgos en cuatro pasos: identificación, análisis cualitativo,
@@ -243,7 +241,7 @@ bajos, sin acción.
 |---|---|---|
 | RT-06 | Cambio en los límites de la capa gratuita | El costo máximo previsto es de USD 45 mensuales, absorbible. Se monitorea el consumo mensualmente |
 | RN-02 | Baja adopción de los consorcistas | El beneficio principal no depende de ella, según el punto 5.1.1. Se acepta con seguimiento del indicador de OBJ-5 |
-| RN-05 | Aparición de un competidor | Fuera del control del proyecto. La ventaja competitiva declarada en el punto 1.4 no es tecnológica sino de relación con el cliente |
+| RN-05 | Aparición de un competidor | Fuera del control del proyecto. La ventaja competitiva declarada en el punto 1.4 es la relación con el cliente, no la tecnología |
 | RN-06 | Desactualización del precio por inflación | Mitigado estructuralmente por la actualización trimestral del punto 6.3.4 |
 
 ## 11.6 Seguimiento
@@ -284,10 +282,8 @@ bajos, sin acción.
 
 Los tres riesgos críticos son de naturaleza distinta y esa distinción importa: **RT-01 es técnico** y
 se resuelve con disciplina de ingeniería; **RG-01 es de capacidad** y se resuelve con contingencia y
-recorte planificado; **RN-01 es de negocio y no está bajo nuestro control**, por lo que la respuesta
-correcta no es intentar mitigarlo sino comunicarlo con claridad al cliente antes de que firme.
-
----
+recorte planificado; **RN-01 es de negocio y no está bajo nuestro control**, por lo que lo que corresponde
+es comunicarlo con claridad al cliente antes de que firme, y no intentar mitigarlo.
 
 ## Referencias
 

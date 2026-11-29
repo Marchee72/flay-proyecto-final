@@ -4,8 +4,6 @@
 > utilizar – Justificación. Si la metodología seleccionada es estructurada, definir el tipo de
 > prototipación."*
 
----
-
 ## 8.1 Criterios de selección
 
 La metodología se elige contra las condiciones reales del proyecto, no por preferencia. Las
@@ -177,9 +175,9 @@ construcción. Esto se registra como decisión de mitigación en el punto 11.
 cada cuota a la aceptación de un entregable funcional. Eso exige que el sistema esté operativo por
 partes, lo que cascada no produce y un enfoque incremental sí.
 
-**2. Ubica el riesgo alto temprano y el riesgo incierto tarde.** La liquidación —mayor riesgo de
-negocio, requerimientos estables— se construye en la iteración 2, con dos iteraciones por delante
-para absorber desvíos. Las funciones asistidas —mayor incertidumbre técnica, prescindibles— quedan en
+**2. Ubica el riesgo alto temprano y el riesgo incierto tarde.** La liquidación (mayor riesgo de
+negocio, requerimientos estables) se construye en la iteración 2, con dos iteraciones por delante
+para absorber desvíos. Las funciones asistidas (mayor incertidumbre técnica, prescindibles) quedan en
 la iteración 3, donde su reducción no compromete el sistema.
 
 **3. Descarta explícitamente las prácticas que no se pueden sostener.** Un equipo de dos personas con
@@ -201,8 +199,6 @@ ocho semanas es sostenible para una organización de cinco personas; una revisi�
 | La revisión cruzada se vuelve un trámite cuando ambos integrantes están apurados | Lista de verificación de revisión con los ocho puntos de la definición de terminado | Punto 15 |
 | La deuda técnica se acumula por priorizar funcionalidad | Se reserva el 10 % de la capacidad de cada iteración para refactorización | Punto 10 |
 | El cliente no dispone del tiempo comprometido para las demostraciones | Las fechas se acuerdan al inicio del proyecto y se confirman con dos semanas de anticipación | Punto 11 |
-
----
 
 ## Referencias
 

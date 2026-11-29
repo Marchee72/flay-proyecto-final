@@ -4,8 +4,6 @@
 > implementará el sistema: nombre de la organización, objetivos principales y secundarios,
 > organigrama, matriz FODA, análisis de los principales procesos."*
 
----
-
 ## 1.1 Nombre y presentación de la organización
 
 **Grupo Delta — Administración de Consorcios S.R.L.**
@@ -41,8 +39,6 @@ grandes que ya ofrecen a sus consorcios una aplicación web o móvil propia. Gru
 cercanía y trato personal, pero pierde licitaciones frente a las firmas grandes cuando el consorcio
 pide "una app para ver las expensas".
 
----
-
 ## 1.2 Objetivos de la organización
 
 ### Objetivo principal
@@ -66,8 +62,6 @@ funcional administrada.
 Que OS-6 y OS-7 carezcan de indicador es en sí mismo un hallazgo del relevamiento: la organización
 declara objetivos que no puede verificar porque el proceso no genera el dato. Este punto se retoma en
 el análisis de problemas.
-
----
 
 ## 1.3 Organigrama
 
@@ -109,8 +103,6 @@ relevantes para el proyecto:
 - **Las personas concentran el conocimiento.** La liquidación mensual depende de una sola persona: su
   ausencia detiene el proceso de los 11 consorcios. El sistema debe reducir esa dependencia.
 
----
-
 ## 1.4 Matriz FODA
 
 ### Análisis interno
@@ -148,8 +140,6 @@ Estos cruces son los que dan origen al proyecto:
 | D4–D6 × A2 | Supervivencia | Sin indicadores de morosidad y de gasto, la administradora no puede reaccionar a tiempo en un contexto inflacionario. |
 | D5 × F6 × O3 | Reorientación | Un sistema en la nube elimina la dependencia de la máquina y de la persona que hoy concentra la liquidación, sin requerir infraestructura propia. |
 | D7 × A5 | Supervivencia | Registrar histórico de trabajos y costos por proveedor para sostener la red ante la rotación. |
-
----
 
 ## 1.5 Análisis de los principales procesos
 
@@ -261,23 +251,19 @@ flowchart TD
 | Actividades | Copiar y adaptar la planilla de otro consorcio, cargar unidades y coeficientes desde el reglamento de copropiedad, relevar propietarios e inquilinos, abrir la cuenta bancaria del consorcio |
 | Cuello de botella | La carga de coeficientes desde el reglamento en papel es manual, y un error en esta etapa se arrastra a todas las liquidaciones futuras |
 
----
-
 ## 1.6 Síntesis del relevamiento
 
 El relevamiento deja tres conclusiones que ordenan el resto del proyecto:
 
 1. **La capacidad de la organización está topeada por el trabajo manual.** Entre 33 y 44 horas
-   mensuales dedicadas solo a liquidar, sobre una planta de 5 personas, explican por qué OS-4 —crecer
-   sin sumar personal— no se cumple.
+   mensuales dedicadas solo a liquidar, sobre una planta de 5 personas, explican por qué OS-4, crecer
+sin sumar personal, no se cumple.
 2. **La organización no produce el dato que necesita para decidir.** OS-6 y OS-7 no tienen indicador
    porque el proceso no genera registro, y la morosidad de OS-2 se conoce tarde.
 3. **La brecha digital frente a la competencia es una amenaza concreta**, no hipotética: ya se
    pierden licitaciones por no ofrecer acceso digital a las expensas.
 
 Estas conclusiones se formalizan en el árbol de problemas del punto 2.
-
----
 
 ## Referencias
 

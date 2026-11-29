@@ -57,6 +57,14 @@ transcripta y el mapeo de cada punto a su documento.
 | 17 | [Cronograma de capacitación](entrega-final/17-cronograma-capacitacion.md) | Completo |
 | 18 | [Seguridad](entrega-final/18-seguridad.md) | Completo |
 
+### Guías y documentos de apoyo
+
+| Documento | Contenido |
+|---|---|
+| [`guia-de-recorrido.md`](guia-de-recorrido.md) | Roles, navegación, matriz de permisos y recorrido sugerido por la aplicación |
+| [`guia-estilos.md`](guia-estilos.md) | Guía de estilos visuales de la interfaz (ejemplo en [`guia-estilos-ejemplo.html`](guia-estilos-ejemplo.html)) |
+| [`superpowers/`](superpowers/) | Diseños y planes de las funciones incorporadas desde septiembre de 2026, y los informes de usabilidad y de análisis de asambleas |
+
 ---
 
 ## Requisitos obligatorios y dónde se cumplen
@@ -68,12 +76,10 @@ transcripta y el mapeo de cada punto a su documento.
 
 ## Antecedentes
 
-Este proyecto retoma la documentación elaborada en 2019 y revisada parcialmente en 2024. Los
-documentos originales viven fuera de este repositorio. Esta versión **rehace** el contenido para
-alinearlo al cronograma 2026 y a la Ordenanza 1825: se agregan el análisis de la organización, los
-árboles de problemas y objetivos, la comparación de alternativas, la factibilidad económico-financiera
-del cliente, el análisis de datos, el tamaño del sistema y el análisis de riesgos, y se actualizan
-costos, marco legal y alcance funcional.
+El proyecto se inició en 2026 en el marco del Programa Sistemas 360. La documentación se elaboró
+alineada al cronograma 2026 de la cátedra y a la Ordenanza 1825: análisis de la organización, árboles
+de problemas y objetivos, comparación de alternativas, factibilidad económico-financiera del cliente,
+análisis de datos, tamaño del sistema y análisis de riesgos.
 
 ## Notas de formato para la entrega
 

@@ -3,8 +3,6 @@
 > **Requisito de la cátedra (2° Entrega, punto 6):** *"Definición del precio del sistema y forma de
 > pago adoptada por el cliente."*
 
----
-
 ## 6.1 Costo de desarrollo del sistema
 
 El precio se construye a partir del costo, pero no se define por él. Primero se establece cuánto
@@ -48,8 +46,6 @@ verificación de las diez categorías de riesgo más frecuentes en aplicaciones 
 | Soporte y mantenimiento correctivo, estimado en 20 horas anuales a $ 90.000 | $ 1.800.000 |
 | **Total costo de servir a un cliente del tamaño de Grupo Delta** | **$ 2.583.000** |
 
----
-
 ## 6.2 Modelos de comercialización evaluados
 
 ### Modelo 1 — Venta de licencia única con desarrollo a medida
@@ -88,8 +84,6 @@ administra. El proveedor conserva la titularidad del código y presta el servici
 5. **Genera ingresos recurrentes** que financian la evolución del producto, incluidas las
    funcionalidades hoy excluidas del alcance.
 
----
-
 ## 6.3 Estructura de precios adoptada
 
 ### 6.3.1 Componentes
@@ -125,7 +119,7 @@ liquidaciones tienen un componente fijo por consorcio.
 
 Ambos porcentajes son la referencia relevante en la negociación: el sistema cuesta menos de un peso
 por cada ciento sesenta que el consorcio ya gasta, y el cliente puede optar por trasladarlo a los
-consorcios como gasto ordinario de administración —$ 2.030 por unidad y por mes— o absorberlo contra
+consorcios como gasto ordinario de administración, $ 2.030 por unidad y por mes, o absorberlo contra
 la mejora de su propia rentabilidad.
 
 ### 6.3.3 Verificación de la rentabilidad para el proveedor
@@ -162,8 +156,6 @@ desactualiza antes de completar el primer año. El contrato establece:
 - Notificación al cliente con treinta días de anticipación a cada actualización.
 - El precio de la implementación inicial se mantiene firme por sesenta días desde la fecha de la
   propuesta.
-
----
 
 ## 6.4 Forma de pago adoptada por el cliente
 
@@ -233,8 +225,6 @@ Vencido el período de puesta a punto, el soporte queda incluido en el abono con
 | **Limitación de responsabilidad** | La responsabilidad del proveedor se limita al importe abonado en los últimos doce meses, salvo dolo o culpa grave |
 | **Rescisión sin causa** | Cualquiera de las partes con sesenta días de preaviso. La implementación inicial no se reintegra |
 
----
-
 ## 6.5 Síntesis
 
 | Concepto | Valor |
@@ -248,8 +238,6 @@ Vencido el período de puesta a punto, el soporte queda incluido en el abono con
 | Punto de equilibrio del proveedor | 6 clientes de tamaño equivalente |
 | Modelo de pago de la implementación | Cuatro cuotas contra aceptación de entregables |
 | Actualización del abono | Trimestral por IPC del INDEC |
-
----
 
 ## Referencias
 

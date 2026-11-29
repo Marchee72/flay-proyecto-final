@@ -3,10 +3,8 @@
 > **Requisito de la cátedra (Última entrega, punto 13):** *"Prototipo."*
 > **Fecha límite:** 18 de diciembre de 2026.
 
-> ✅ **Estado: completo.** Cerrado con la iteración 3 (etapa `004-servicios`). Cada módulo dice qué
+> **Estado: completo.** Cerrado con la iteración 3 (etapa `004-servicios`). Cada módulo dice qué
 > quedó construido, qué quedó diferido y qué difiere de lo diseñado (§ 13.7).
-
----
 
 ## 13.1 Naturaleza del prototipo
 
@@ -43,8 +41,8 @@ operativo, no una maqueta.
 
 ## 13.3 Alcance del prototipo entregado
 
-El alcance comprometido en el punto 9.11 —433 puntos de función sin ajustar, con 23 funcionalidades
-diferidas— está construido. De las diferidas, tres se construyeron igual porque una decisión de la
+El alcance comprometido en el punto 9.11 (433 puntos de función sin ajustar, con 23 funcionalidades
+diferidas) está construido. De las diferidas, tres se construyeron igual porque una decisión de la
 etapa las volvió baratas (§ 13.7); el resto sigue diferido con el paliativo que el punto 9.11
 enumera.
 
@@ -70,7 +68,7 @@ enumera.
 **Navegación con el consorcio como raíz** (2026-09-14, rama `005-navegacion`): doce de las trece
 secciones del lateral ya dependían del consorcio, pero el consorcio era un contexto implícito en una
 galleta. El rediseño (`docs/superpowers/specs/2026-09-13-navegacion-por-consorcio-design.md`) lo
-lleva a la ruta —`/consorcios/[id]/gastos`—, convierte la ficha de consorcio en un **resumen**
+lleva a la ruta, `/consorcios/[id]/gastos`, convierte la ficha de consorcio en un **resumen**
 (período abierto y vencimiento, gastos, morosidad, reclamos, últimos movimientos, contactos útiles),
 agrega **señales** a la lista de consorcios reusando `verPanel`, funde `/pendientes` en una
 **bandeja** global de lo que espera decisión, y agrupa el lateral en cuatro bloques. Las direcciones
@@ -92,6 +90,24 @@ anteriores redirigen. Único cambio de esquema: teléfono y correo del proveedor
 | Degradación (SC-013, RNF-14) | Con la implementación nula y con el correo caído, cero operaciones de negocio fallan; un proyecto de Playwright lo recorre contra un servidor sin clave |
 | Exportación abierta (SC-018) | Los tres CSV cuadran al centavo contra la base |
 | Accesibilidad (SC-020, RNF-11) | Cero infracciones A/AA en las once pantallas de servicios |
+
+**Evolución posterior a la iteración 3** (2026-09-14 a 2026-11-23, PR #8 a #52). Después de cerrar las
+tres iteraciones el prototipo siguió creciendo con lo que pidieron la revisión final y el cliente. Se
+agregan tres requerimientos (RF-27 a RF-33 en conjunto) y se completan varios de los anteriores:
+
+| Módulo | Requerimientos | Estado | Observaciones |
+|---|---|---|---|
+| Asistente conversacional | RF-27 | **Construido** | Consulta y opera en lenguaje natural dentro de lo que el rol ya puede hacer. Propone, y un paso aparte ejecuta tras la confirmación humana. Con un consorcio seleccionado queda acotado a él; en la vista de cartera lee de todos y escribe solo en el que se nombra. No recibe datos personales (RNF-13) |
+| Pago en línea | RF-28 | **Construido, solo sandbox** | Cobro de la última expensa vigente por redirección a la pasarela. La aprobación se verifica contra la API de la pasarela y se confirma por tres caminos —notificación, retorno y conciliación— con un solo registro. Credenciales por administradora, cifradas |
+| Vencimientos escalonados | RF-08, RN-25, RN-26 | **Construido** | Hasta tres vencimientos con recargo por consorcio, congelados al emitir. Pasado el firme no se acepta pago hasta la liquidación siguiente, que arrastra el saldo, el recargo mayor y la mora |
+| Instrucciones de pago | RF-09 | **Construido** | Texto por consorcio con alias, CBU y horario, que ve el consorcista en su expensa |
+| Asambleas | RF-29 a RF-33, RN-16 a RN-21 | **Construido** | Convocatoria con orden del día fijo, poderes, acreditación, quórum, votación por unidad con doble mayoría en una sala que se actualiza en vivo, decisión provisoria con oposición de los ausentes, acta redactada con ayuda de IA, revisada y firmada por cuatro personas, y exportación del evento al calendario |
+| Configuración desde documentos | RF-15, RF-19, RN-14 | **Construido** | Reglamentos, actas y contratos dejan sugerencias que el administrador aplica o descarta, agrupadas por documento. El horario de uso de cada espacio y su regla de deuda se guardan en hora argentina |
+| Archivado y restauración | RN-22 | **Construido** | Consorcio, espacio común y documento con historia se archivan y se restauran; sin movimiento se borran. El consorcio archivado queda en solo lectura por un candado de la base |
+| Inquilinos y padrón | RF-02, RF-03, RN-23, RN-24 | **Construido** | Alta y fin de alquiler desde la unidad, «Mis unidades», acceso que sigue a las ocupaciones, y carga del padrón y de los ocupantes desde una planilla con plantilla descargable. La importación registra y no invita |
+| Gastos | RF-04 | **Ampliado** | Edición y baja de un gasto de un período abierto, y alta del proveedor al confirmar una factura |
+| Recuperación de contraseña | RF-03 | **Construido** | Enlace de un solo uso, un pedido cada cinco minutos |
+| Administradoras | RF-01 | **Construido** | Alta de administradoras con su CUIT desde la interfaz |
 
 **Estado al cierre de la iteración 2** (etapa `003-liquidacion`, 2026-09-10):
 
@@ -149,7 +165,7 @@ Recorrido de `specs/002-nucleo/quickstart.md` § Recorrido manual, hecho el **20
 
 Lo que el ensayo encontró, y que ninguna prueba automática podía encontrar:
 
-1. **El entorno desplegado estaba incompleto.** No tenía secreto de sesión —ingresar devolvía 500—
+1. **El entorno desplegado estaba incompleto.** No tenía secreto de sesión, ingresar devolvía 500,
    ni almacén de objetos, así que no había forma de subir un comprobante. Nadie lo había notado
    porque hasta `001-andamiaje` no existía pantalla con sesión y la ruta de salud no la necesita.
    Ambas cosas quedaron configuradas el 2026-09-10; el flujo de verificación arrastraba el mismo
@@ -160,7 +176,7 @@ Lo que el ensayo encontró, y que ninguna prueba automática podía encontrar:
    reescribe; no es un defecto de lo construido, es un hueco del guion.
 3. **El paso 4 depende del correo.** El enlace para fijar la contraseña sólo viaja por correo, así
    que sin proveedor configurado no hay forma de entrar como la persona invitada. Es coherente con
-   FR-005 —no hay contraseña inicial fuera del enlace— y con RNF-14, pero deja el paso a medias
+   FR-005, no hay contraseña inicial fuera del enlace, y con RNF-14, pero deja el paso a medias
    hasta que la demostración tenga un servicio de correo.
 
 ## 13.4 Datos de demostración
@@ -267,10 +283,8 @@ Sin omitir nada, en tres grupos.
 
 **Diferidas en el punto 9.11 y que siguen diferidas** (20 de 23, con el paliativo allí enumerado):
 certificado de deuda (1); informe de precisión de la asistencia (3: la vista `v_precision_asistencia`
-y las columnas existen, la pantalla no); ocupación de espacios comunes como indicador (4); aviso de vencimiento próximo (5); carga masiva de unidades
-(6: el padrón entra entero pero desde el formulario, no desde un archivo); alta y modificación de
-rubro (9, 10: el catálogo se siembra); anulación de pago (8: se anula la liquidación entera y sus imputaciones se revierten, no un pago suelto); bajas lógicas de consorcio, unidad, usuario, proveedor y
-documento (11 a 15); modificación o baja de novedad (16); notificaciones leídas y su listado (17,
+y las columnas existen, la pantalla no); ocupación de espacios comunes como indicador (4); aviso de vencimiento próximo (5); alta y modificación de
+rubro (9, 10: el catálogo se siembra); anulación de pago (8: se anula la liquidación entera y sus imputaciones se revierten, no un pago suelto); baja lógica de unidad, usuario y proveedor (12 a 14; las de consorcio y documento se construyeron, ver abajo); modificación o baja de novedad (16); notificaciones leídas y su listado (17,
 23: los avisos van por correo, no hay centro de notificaciones); consulta de proveedor con
 histórico (19); consulta de la bitácora (20: se produce por disparador, se lee por base); listado de
 rubros (21); descarga de comprobante como transacción aparte (22).
@@ -279,7 +293,7 @@ rubros (21); descarga de comprobante como transacción aparte (22).
 las volvió baratas o necesarias: exportación completa en formato abierto (2: es la condición de
 § 5.5.4, y salió a un manejador de ruta); anulación de liquidación con reemisión (7: nació con el
 candado y la auditoría de la iteración 2, y al anular se revierten las imputaciones de sus pagos);
-modificación de espacio común (18: mismo formulario que el alta).
+modificación de espacio común (18: mismo formulario que el alta); a lo largo de la iteración 4 se sumaron la carga masiva de unidades desde planilla (6), el archivado de consorcio y de documento (11, 15) y la baja de gasto.
 
 **Defectos abiertos y diferencias entre lo diseñado y lo construido**:
 
@@ -304,8 +318,6 @@ modificación de espacio común (18: mismo formulario que el alta).
   de `CLAUDE.md` lo deja dicho.
 - Restauración de respaldo (PN-05) y revisión de mensajes por una persona ajena (PN-06) no se
   ejecutaron en esta entrega; ambas quedan como puerta de producción en § 18.
-
----
 
 ## Referencias
 

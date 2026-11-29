@@ -121,6 +121,27 @@ PI-07 es la prueba más importante de esta sección: verifica el segundo princip
 | PN-05 | RNF-09 | Restauración desde copia de respaldo, probada y cronometrada | **No ejecutada**: la base administrada ofrece restauración a un punto en el tiempo, pero la restauración no se ensayó ni cronometró en esta entrega. Queda como puerta de producción en § 18 |
 | PN-06 | RNF-10 | Revisión de todos los mensajes de error por una persona ajena al desarrollo | **Parcial**: los mensajes de error se afirman en las pruebas automáticas (cada rechazo nombra la causa y el valor admitido: `reservas.spec.ts`, `periodo-liquidado.spec.ts`, `comprobantes.spec.ts`), pero la revisión por una persona ajena al desarrollo no se hizo |
 
+### 15.2.7 Funciones incorporadas después de la iteración 3
+
+Cada caso apunta al archivo de pruebas que lo cubre. Los títulos citados son los de la prueba.
+
+| ID | Caso | Resultado esperado | Estado |
+|---|---|---|---|
+| PX-01 | Guardar la regla de vencimientos escalonados (RN-25) | Una regla válida se guarda; si el último recargo iguala o supera la mora, se rechaza; un consorcista no puede configurarla; queda asiento en la bitácora | **Cumple**: `pruebas/integracion/vencimientos-escalonados.spec.ts` |
+| PX-02 | Cobro en línea de la última expensa vigente (RF-28, RN-08) | Se rechaza sin credenciales, si no es la última vigente o si está saldada; con saldo crea la preferencia con el importe consolidado; un rechazo en la pasarela no crea pago | **Cumple**: `pruebas/integracion/pago-en-linea.spec.ts` |
+| PX-03 | Conciliación del pago sin notificación ni retorno | Crea el pago, lo imputa y notifica; conciliar dos veces no duplica; sin pago en la pasarela queda esperando; un rechazo ya conciliado no se vuelve a consultar | **Cumple**: `pruebas/integracion/conciliar-pago-en-linea.spec.ts` |
+| PX-04 | Credenciales de la pasarela de una administradora | Quedan guardadas cifradas | **Cumple**: `pruebas/integracion/pago-en-linea.spec.ts` |
+| PX-05 | Instrucciones de pago por consorcio (RF-09) | El administrador las guarda y el consorcista las ve en su expensa; más de 1000 caracteres se rechaza; un consorcista no puede guardarlas | **Cumple**: `pruebas/integracion/instrucciones-de-pago.spec.ts` |
+| PX-06 | Apertura de la asamblea y padrón congelado (RN-16) | No se abre antes de hora; cambiar un coeficiente después de abrir no mueve el padrón; la primera acreditación gana | **Cumple**: `pruebas/integracion/asambleas-votacion.spec.ts` |
+| PX-07 | Decisión provisoria y oposición (RN-21) | Queda provisoria quince días y avisa a los ausentes; solo se opone el propietario de una unidad ausente dentro del plazo; con oposiciones suficientes cae y sin ellas queda firme; la lista de ausentes no cambia tras cerrar | **Cumple**: `pruebas/integracion/asambleas-oposicion.spec.ts` |
+| PX-08 | Convocatoria, poderes, acta y observaciones (RF-29 a RF-32) | Orden del día fijo, tope por apoderado, acta con borrador asistido y firma | **Cumple**: `pruebas/integracion/asambleas-convocatoria.spec.ts`, `asambleas-poderes.spec.ts`, `asambleas-acta.spec.ts`, `asambleas-acta-borrador.spec.ts`, `asambleas-notas-observaciones.spec.ts` |
+| PX-09 | Sala en vivo | Los avisos no llevan datos y, sin el canal, la sala sigue funcionando | **Cumple**: `pruebas/integracion/asambleas-en-vivo.spec.ts` y las pruebas de extremo a extremo `asambleas-sala.spec.ts` y `asambleas.a11y.spec.ts` |
+| PX-10 | Importación del padrón desde planilla (RF-02, RF-03) | Revisar no escribe nada; confirmar carga unidades, historia, personas y ocupaciones; con errores no escribe nada; un archivo que no es planilla da error de archivo | **Cumple**: `pruebas/integracion/importar-padron.spec.ts` |
+| PX-11 | Importación de ocupantes | Subir dos veces el mismo archivo no duplica; no da habilitación ni encola invitación; una unidad de otro consorcio no se encuentra | **Cumple**: `pruebas/integracion/importar-ocupantes.spec.ts` |
+| PX-12 | Expensas del inquilino (RN-23) | El inquilino nuevo ve solo desde su ingreso y se le avisa la deuda anterior; el propietario ve toda la historia | **Cumple**: `pruebas/integracion/inquilino-expensas.spec.ts` |
+| PX-13 | Sugerencias de configuración desde documentos (RN-14) | Se guardan pendientes con su cita; reanalizar conserva las aplicadas y descartadas; una sugerencia inválida se descarta y el resto se guarda; con el servicio nulo no queda nada ni lanza; un proveedor saturado lanza para que la cola reintente | **Cumple**: `pruebas/integracion/sugerencias-configuracion.spec.ts` |
+| PX-14 | Privacidad hacia los proveedores de IA (RNF-13) | Los datos personales plantados nunca integran el contexto ni los resultados de herramientas enviados al modelo | **Cumple**: `pruebas/dominio/privacidad-llm.spec.ts` y las pruebas canario de `pruebas/integracion/asistente.spec.ts` |
+
 ### 15.2.6 Las tres condiciones de § 5.5.4
 
 La adopción de la alternativa A quedó sujeta a tres condiciones verificables durante la construcción.
@@ -134,7 +155,7 @@ Las tres se verificaron:
 
 ## 15.3 Precisión medida de las funciones asistidas
 
-*A completar tras el primer mes de operación, con datos de producción.*
+*Sin medir: estas métricas salen de datos de operación y el sistema todavía no operó un mes con usuarios reales. La tabla fija qué se mide, de dónde y con qué umbral de retiro; la columna de valores se completa en la puesta en marcha.*
 
 | Métrica | Fuente | Umbral de retiro | Valor medido |
 |---|---|---|---|
@@ -166,7 +187,7 @@ decidir con datos si cada función se sostiene, se ajusta o se retira.
 
 ## 15.5 Resultado de la auditoría de seguridad externa
 
-*A completar tras el paquete 6.2 del punto 10.2.*
+*No realizada: la auditoría de seguridad externa corresponde al paquete 6.2 del punto 10.2 y está pendiente. Hasta entonces no hay hallazgos que registrar. Lo que sí se verificó internamente está en el punto 18.*
 
 | Hallazgo | Severidad | Descripción | Remediación | Estado |
 |---|---|---|---|---|
@@ -178,8 +199,9 @@ Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito
 
 | Indicador | Valor |
 |---|---|
-| Casos de prueba definidos | 41 casos críticos en § 15.2 (PL 10, PA 7, PI 9, PR 9, PN 6), respaldados por 301 pruebas automáticas: 93 de dominio sin base, 171 de integración contra la base (4 de ellas sobre las tres liquidaciones reales, sin base), 37 de extremo a extremo (escritorio, teléfono y degradación) más las de accesibilidad |
-| Casos ejecutados | 41 de 41; la puerta `npm run verificar` corre las 301 automáticas en cada integración |
+| Casos de prueba definidos | 59 casos críticos en § 15.2 (PL 10, PA 7, PI 9, PR 13, PN 6, PX 14), respaldados, en el cierre de la iteración 3, por 301 pruebas automáticas (cifras históricas; el recuento actual está en la fila siguiente): 93 de dominio sin base, 171 de integración contra la base (4 de ellas sobre las tres liquidaciones reales, sin base), 37 de extremo a extremo (escritorio, teléfono y degradación) más las de accesibilidad |
+| Pruebas automáticas al 29/11/2026 | 415 pruebas de dominio en 53 archivos, ejecutadas con `npm run test:dominio` sin base de datos (todas superadas); además 639 pruebas de integración declaradas en 66 archivos y 122 de extremo a extremo, que corren dentro de `npm run verificar` y no se reejecutaron al actualizar este documento |
+| Casos ejecutados | Los 41 casos del cierre de la iteración 3 se ejecutaron; los 18 posteriores (PR-10 a PR-13 y PX-01 a PX-14) los cubren pruebas que corren en cada integración, y no se reejecutaron al actualizar este documento. La puerta `npm run verificar` corre las automáticas en cada integración |
 | Casos superados | 37 superan o cumplen; 2 parciales (PA-07, PN-06); 1 no implementado (PR-05); 1 no ejecutado (PN-05) |
 | Defectos detectados por severidad | Alta 3 (cerrados), Media 2 (abiertos y documentados), Crítica 0 |
 | Defectos abiertos al momento de la entrega | 2, ambos de severidad media con alternativa documentada (D-01, D-02) |
@@ -189,4 +211,9 @@ Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito
 
 ## Referencias
 
-*A completar.*
+- Vitest. (2026). *Vitest documentation*. <https://vitest.dev>
+- Microsoft. (2026). *Playwright documentation*. <https://playwright.dev>
+- Deque Systems. (2026). *axe-core rules*. <https://dequeuniversity.com/rules/axe/>
+- W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. <https://www.w3.org/TR/WCAG21/>
+- Ley 25.326 de Protección de los Datos Personales.
+

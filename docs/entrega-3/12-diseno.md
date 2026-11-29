@@ -56,7 +56,7 @@ flowchart TD
 |---|---|---|
 | Presentación | Renderizar vistas, recibir formularios, validar formato de entrada, presentar errores comprensibles | No contiene reglas de negocio ni consulta la base directamente |
 | Aplicación | Orquestar casos de uso, **verificar autorización por rol y por consorcio**, abrir y cerrar transacciones, registrar auditoría | No implementa cálculos de negocio |
-| Dominio | Reglas RN-01 a RN-22, cálculo de prorrateo, intereses e imputación. **No conoce la base de datos ni el entorno web** | No accede a infraestructura: depende de interfaces que la infraestructura implementa |
+| Dominio | Reglas RN-01 a RN-26, cálculo de prorrateo, intereses e imputación. **No conoce la base de datos ni el entorno web** | No accede a infraestructura: depende de interfaces que la infraestructura implementa |
 | Infraestructura | Persistencia, almacenamiento de archivos, envío de correo, invocación de servicios externos | No decide nada del negocio |
 
 La regla de dependencia es unidireccional hacia el dominio: el dominio define las interfaces que
@@ -74,6 +74,10 @@ datos, tal como exige el desarrollo guiado por pruebas del punto 8.3.3.
 | 4 | Los servicios externos se consumen a través de interfaces del dominio | Invocación directa desde la aplicación | RNF-14 y RNF-15: reemplazo y degradación |
 | 5 | Documentos de liquidación generados en proceso diferido | Generación sincrónica | RNF-07: 96 documentos no se generan en 30 segundos de forma sincrónica |
 | 6 | Indicadores calculados sobre vistas de base de datos | Cálculo en la aplicación | Punto 7.7: la agregación se resuelve donde están los datos |
+| 7 | Las invariantes que no admiten excepción viven en la base: auditoría, voto inmutable, orden del día fijo, superposición de reservas y solo lectura del consorcio archivado | Validarlas solo en la aplicación | Ninguna ruta de código puede saltearlas, ni siquiera una futura (RN-15, RN-17, RN-18, RN-10, RN-22) |
+| 8 | Todo trabajo diferido pasa por una única cola persistente con reintentos y espera creciente: documentos, avisos, extracción de comprobantes, clasificación de reclamos, indexación de documentos, lectura de configuración, borrador del acta y conciliación de pagos | Un proceso aparte por tipo de trabajo, o ejecutar en el pedido del usuario | Una falla o demora de un servicio externo no puede bloquear la pantalla ni perder el trabajo (RNF-14); es lo más simple que opera un equipo de dos personas |
+| 9 | Los avisos de la sala de asamblea viajan por un canal de tiempo real **sin datos**; cada pantalla relee con sus propios permisos | Enviar los resultados por el canal | Nada de la asamblea pasa por un tercero y el canal no puede filtrar lo que no transporta; si cae, la sala vuelve a consultar cada pocos segundos (RNF-14) |
+| 10 | Ningún dato personal identificatorio sale hacia los proveedores de inteligencia artificial: toda lectura del asistente pasa por una proyección explícita y una sanitización, y las nóminas de personas quedan fuera del chat | Confiar en que el proveedor no los retenga | RNF-13 y Ley 25.326; se verifica con pruebas que buscan datos personales plantados |
 
 ---
 
@@ -173,12 +177,17 @@ flowchart TB
         CU13["CU-13 Extraer datos<br/>del comprobante"]
         CU14["CU-14 Clasificar<br/>reclamo"]
         CU15["CU-15 Notificar<br/>por correo"]
+        CU16["CU-16 Consultar y operar<br/>con el asistente"]
         CU17["CU-17 Pagar expensa<br/>en línea"]
         CU18["CU-18 Convocar<br/>asamblea"]
         CU19["CU-19 Otorgar<br/>poder"]
         CU20["CU-20 Conducir asamblea<br/>y votar"]
         CU21["CU-21 Firmar<br/>acta"]
         CU22["CU-22 Oponerse a una<br/>decision provisoria"]
+        CU23["CU-23 Configurar vencimientos<br/>y recargos"]
+        CU24["CU-24 Aplicar sugerencias<br/>de configuracion"]
+        CU25["CU-25 Importar padron<br/>y ocupantes"]
+        CU26["CU-26 Archivar y<br/>restaurar"]
     end
 
     ADM --> CU01
@@ -202,6 +211,11 @@ flowchart TB
     CON --> CU20
     CON --> CU21
     CON --> CU22
+    CON --> CU16
+    ADM --> CU23
+    ADM --> CU24
+    ADM --> CU25
+    ADM --> CU26
     SIS --> CU13
     SIS --> CU14
     SIS --> CU15
@@ -402,6 +416,21 @@ Permite a los consorcistas abonar de forma inmediata el saldo exigible consolida
 | 2c | La pasarela no está configurada | Se informa que el cobro en línea no se encuentra habilitado para el consorcio y se sugiere contactar a la administración |
 | 6a | Firma de notificación inválida | El webhook rechaza la solicitud con código 401 por seguridad |
 | 6b | Pago rechazado o cancelado | El intento se marca como rechazado y se notifica al usuario sin alterar saldos |
+| 6c | La notificación no llega, o el usuario cierra la pasarela sin volver | Un trabajo de conciliación en la cola consulta a la pasarela por la referencia del intento y confirma lo que corresponda; funciona aun sin dirección pública configurada |
+| 7a | Pasado el vencimiento firme | No se acepta el pago hasta emitir la liquidación siguiente (RN-26) |
+
+**Una confirmación, tres caminos.** La notificación de la pasarela, la vista de retorno y la conciliación
+terminan en el mismo paso de confirmación, y solo ese paso escribe. Su transacción abre bloqueando la
+fila del intento, y ese bloqueo, más el chequeo de la referencia del pago, es la barrera contra el doble
+registro: la conciliación decide *qué* confirmar y nunca crea un pago por su cuenta. Un rechazo no corta el
+seguimiento, porque en la pasarela la tarjeta se reintenta sobre la misma preferencia. Un intento
+vencido se sigue mirando hasta 72 horas después de su vencimiento, y uno abandonado termina agotado en
+la cola, a propósito.
+
+**El monto sale de una sola cuenta.** El importe exigible lo calcula el servidor con la misma función que
+usan la pantalla y el bloqueo. Un intento abierto se reutiliza solo si pide el mismo importe y vence a más
+tardar al fin del día del tramo vigente, para que la preferencia nunca cobre un monto viejo.
+
 
 ### 4.8 CU-20 — Conducir la asamblea y votar
 
@@ -449,6 +478,97 @@ y CU-22 (oponerse) lo rodean.
 | 7a | Quien dirige se desconecta | Otro miembro del consejo, o la administración invitada, toma la dirección; los votos no se pierden |
 
 ---
+
+### 4.9 CU-23 — Configurar vencimientos y recargos
+
+| | |
+|---|---|
+| **Actor principal** | Administrador |
+| **Requerimientos** | RF-08, RN-25, RN-26 |
+| **Objetivo que satisface** | OBJ-1, OBJ-4.1 |
+| **Precondiciones** | El consorcio no está archivado |
+| **Postcondición de éxito** | La regla queda guardada y se aplica a las liquidaciones que se emitan desde ese momento; las ya emitidas conservan los vencimientos que congelaron |
+| **Postcondición de fracaso** | La regla anterior se mantiene sin cambios |
+
+**Flujo principal**
+
+1. El administrador abre la configuración de vencimientos del consorcio.
+2. Indica de uno a tres vencimientos, cada uno con su día del mes y su recargo, y la tasa de mora mensual.
+3. Mientras tipea, el formulario valida cada campo y muestra el mensaje debajo de él.
+4. Al guardar, el sistema vuelve a validar y, además, las reglas que cruzan campos: días crecientes y mora mayor que el recargo más alto.
+5. El sistema guarda la regla y registra el cambio en la bitácora (RN-15).
+
+La validación se escribe una vez en el dominio y la usan tanto el formulario como el caso de uso. Lo
+que ocurre en el navegador es una ayuda; la garantía es la del servidor.
+
+### 4.10 CU-24 — Aplicar sugerencias de configuración desde los documentos
+
+| | |
+|---|---|
+| **Actor principal** | Administrador |
+| **Requerimientos** | RF-15, RF-19, RN-14 |
+| **Objetivo que satisface** | OBJ-5.1 |
+| **Precondiciones** | Hay un documento de tipo reglamento, acta o contrato cargado |
+| **Postcondición de éxito** | Las sugerencias elegidas se aplican por los mismos casos de uso de configuración que ya existen |
+| **Postcondición de fracaso** | No se escribe nada; la configuración queda como estaba |
+
+**Flujo principal**
+
+1. El administrador pide buscar configuración en un documento.
+2. El sistema encola el análisis y la pantalla indica que está trabajando.
+3. El servicio de lectura devuelve propuestas, por ejemplo un espacio común con su horario.
+4. El administrador revisa todas las propuestas juntas, agrupadas por documento, y aplica o descarta cada una.
+5. Al aplicar, el sistema ejecuta el caso de uso de configuración correspondiente. Una propuesta de espacio con el nombre de uno activo se convierte en un cambio sobre ese espacio.
+
+| # | Condición | Comportamiento |
+|---|---|---|
+| 3a | El proveedor está saturado, caído o devuelve una respuesta ilegible | La cola reintenta con espera creciente; la pantalla dice que se sigue intentando y, agotados los intentos, ofrece buscar de nuevo |
+| 3b | Servicio nulo de degradación | Termina sin propuestas y sin error: la configuración manual sigue disponible (RNF-14) |
+| 5a | El espacio homónimo está inactivo | La propuesta no es aplicable |
+
+Nada se escribe hasta el clic de aplicar (RN-14). Aplicar la sugerencia y marcarla como aplicada no son
+una única transacción: lo que frena una doble aplicación es la guarda de estado y la unicidad del propio
+caso de uso.
+
+### 4.11 CU-25 — Importar padrón y ocupantes
+
+| | |
+|---|---|
+| **Actor principal** | Administrador |
+| **Requerimientos** | RF-02, RF-03, RN-01, RN-09, RN-24 |
+| **Objetivo que satisface** | OBJ-1.2 |
+| **Precondiciones** | Para importar el padrón, el consorcio no tiene unidades. Para importar ocupantes, el padrón ya está cargado |
+| **Postcondición de éxito** | Todas las filas se cargan juntas en una transacción |
+| **Postcondición de fracaso** | No se carga ninguna fila y se informa cada error con su número de fila |
+
+**Flujo principal**
+
+1. El administrador descarga la plantilla, la completa en una planilla y la sube.
+2. El sistema reconoce las columnas por su encabezado, no por su posición, y rechaza las desconocidas.
+3. Valida las filas y la suma exacta de los coeficientes (RN-01).
+4. Carga todo junto: unidades y, si vienen, propietarios, o bien las ocupaciones de propietarios e inquilinos con sus fechas.
+
+**La importación registra, no invita.** Una fila crea o reutiliza la persona y su ocupación, pero no
+crea un usuario, no da habilitación y no manda correo. Las invitaciones salen después, desde la lista de
+registrados sin acceso, de a una o en lote. El padrón de un edificio nuevo casi nunca trae todos los
+correos, y que un archivo con una celda mal dispare cientos de invitaciones es difícil de deshacer.
+
+### 4.12 CU-26 — Archivar y restaurar
+
+| | |
+|---|---|
+| **Actor principal** | Administrador |
+| **Requerimientos** | RN-22, RN-15 |
+| **Objetivo que satisface** | OBJ-2 |
+| **Precondiciones** | El consorcio, espacio o documento está vigente |
+| **Postcondición de éxito** | Con historia queda archivado; sin movimiento, se borra. Se restaura desde la sección de eliminados |
+| **Postcondición de fracaso** | Nada cambia y el mensaje explica el motivo |
+
+El usuario no elige entre borrar y archivar: el sistema decide según haya historia o no. Un documento
+siempre se archiva y conserva su archivo. Un consorcio archivado queda en solo lectura para todos; el
+candado lo impone la base y no la interfaz. No se archiva un consorcio con un pago en línea sin
+confirmar dentro de las 72 horas que la conciliación todavía mira, con una asamblea convocada o en
+curso ni con un acta esperando firmas, y al archivarlo se cancelan y avisan sus reservas futuras.
 
 ## 5. Diseño de la interfaz
 
@@ -542,6 +662,38 @@ flowchart TD
     C16 --> F([Fin])
 ```
 
+### Vencimientos escalonados y cargos por arrastre
+
+Un consorcio puede fijar hasta tres vencimientos con recargo (RN-25). Al emitir, la liquidación
+**congela** sus vencimientos y el último pasa a ser el vencimiento firme. El recargo no se guarda en
+el total de la unidad: se **deriva de la fecha** al mostrar, imputar o cobrar, siempre en hora
+argentina, de modo que la pantalla, el pago en línea y la imputación llegan al mismo centavo porque
+usan **una sola cuenta** del monto exigible.
+
+```mermaid
+flowchart LR
+    A["Emision"] --> B["Vencimiento 1<br/>base sin recargo"]
+    B --> C["Vencimiento 2<br/>base mas recargo"]
+    C --> D["Vencimiento firme<br/>base mas recargo mayor"]
+    D --> E{"Paso el firme"}
+    E -->|Si| F["No se acepta<br/>ningun pago"]
+    F --> G["Liquidacion siguiente<br/>arrastra base"]
+    G --> H["Suma recargo mayor<br/>una sola vez y mora<br/>una vez por liquidacion"]
+```
+
+*Ilustración 13 — Vida de una expensa frente a sus vencimientos.*
+
+Superado el vencimiento firme no se acepta ningún pago hasta emitir la liquidación siguiente (RN-26).
+Esa liquidación arrastra el saldo base y le suma, desglosados en `InteresLiquidado`, el recargo más
+alto una sola vez y la mora una vez por liquidación impaga. La regla anterior, que acumulaba meses,
+cobraba dos veces el mismo mes y se descartó. Una liquidación emitida antes de existir el escalonado
+no tiene vencimientos congelados y se trata como un solo vencimiento sin recargo, idéntico a antes.
+
+La pantalla de configuración y la boleta leen la regla en sentidos opuestos: en la boleta el recargo
+pertenece al vencimiento **hasta el cual** se paga; en la configuración el administrador lo piensa en
+el vencimiento **después del cual** rige. Son equivalentes y la conversión, que consiste en correr el
+recargo un lugar, vive en un solo módulo del dominio.
+
 ### Decisiones de cálculo
 
 | Decisión | Fundamento |
@@ -552,6 +704,8 @@ flowchart TD
 | El coeficiente aplicado se copia al detalle | RN-02: una liquidación pasada debe poder reconstruirse aunque el coeficiente haya cambiado |
 | Una diferencia mayor a un centavo por unidad aborta la operación | Ese orden de magnitud no es redondeo: es un defecto de cálculo, y emitir sería peor que fallar |
 | Toda la operación en una sola transacción | Una liquidación a medias es peor que ninguna |
+| Las filas de detalle e intereses se escriben por lote dentro de la transacción | La transacción tiene un tope de 5 segundos y cien altas de a una contra una base remota son cien viajes de red |
+| El recargo es derivado y no se persiste en el total | Si dependiera de un valor guardado, un pago o un cambio de fecha lo dejarían desactualizado |
 
 ---
 
@@ -638,7 +792,7 @@ flowchart LR
     I --> J["Registrar campos corregidos<br/>y crear el gasto"]
 ```
 
-*Ilustración 13 — Flujo de la carga asistida de comprobantes.*
+*Ilustración 14 — Flujo de la carga asistida de comprobantes.*
 
 | Aspecto | Definición |
 |---|---|
@@ -808,24 +962,24 @@ Verificación de que cada requerimiento tiene diseño y de que ningún objetivo 
 | RF | Objetivo | Entidades principales | Caso de uso | Iteración |
 |---|---|---|---|---|
 | RF-01 | OBJ-1.2 | Consorcio | CU-01 | 1 |
-| RF-02 | OBJ-1.2 | Unidad, CoeficienteHistorico | CU-01 | 1 |
-| RF-03 | OBJ-5, OBJ-1.3 | Persona, Usuario, Ocupacion, Habilitacion | CU-01 | 1 |
+| RF-02 | OBJ-1.2 | Unidad, CoeficienteHistorico | CU-01, CU-25 | 1 |
+| RF-03 | OBJ-5, OBJ-1.3 | Persona, Usuario, Ocupacion, Habilitacion | CU-01, CU-25 | 1 |
 | RF-04 | OBJ-1.1, OBJ-4.3 | Gasto, RubroGasto, Proveedor | CU-02 | 1 |
 | RF-05 | OBJ-2.1 | Comprobante | CU-02 | 1 |
 | RF-06 | OBJ-1.1 | ExtraccionComprobante | CU-13 | 3 |
 | RF-07 | OBJ-1 | Periodo, Liquidacion, DetalleLiquidacion | CU-03 | 2 |
-| RF-08 | OBJ-1, OBJ-2.2 | DetalleLiquidacion | CU-03, CU-06 | 2 |
+| RF-08 | OBJ-1, OBJ-2.2 | DetalleLiquidacion, TramoVencimiento, VencimientoLiquidacion, InteresLiquidado | CU-03, CU-06, CU-23 | 2 |
 | RF-09 | OBJ-4.1 | Pago, PagoImputacion | CU-04 | 2 |
 | RF-10 | OBJ-2.2 | Gasto, Comprobante | CU-05 | 1 |
 | RF-11 | OBJ-3.1 | Reclamo | CU-07 | 3 |
 | RF-12 | OBJ-3.2 | SugerenciaReclamo | CU-14 | 3 |
 | RF-13 | OBJ-3.1 | ReclamoHistorial | CU-07, CU-08 | 3 |
 | RF-14 | OBJ-3.3 | Notificacion | CU-15 | 3 |
-| RF-15 | OBJ-5.2 | EspacioComun | CU-01 | 3 |
+| RF-15 | OBJ-5.2 | EspacioComun, SugerenciaConfiguracion | CU-01, CU-24, CU-26 | 3 |
 | RF-16 | OBJ-5.2 | Reserva | CU-09 | 3 |
 | RF-17 | OBJ-4.3 | Proveedor | CU-01 | 1 |
 | RF-18 | OBJ-5.1 | Novedad | CU-12 | 3 |
-| RF-19 | OBJ-5.1 | DocumentoConsorcio | CU-12 | 3 |
+| RF-19 | OBJ-5.1 | DocumentoConsorcio, SugerenciaConfiguracion | CU-12, CU-24, CU-26 | 3 |
 | RF-20 | OBJ-5.3 | FragmentoDocumento, ConsultaDocumental | CU-10 | 3 |
 | RF-21 | OBJ-4 | Vistas de indicadores | CU-11 | 3 |
 | RF-22 | OBJ-4.1 | `v_morosidad_consorcio` | CU-11 | 3 |

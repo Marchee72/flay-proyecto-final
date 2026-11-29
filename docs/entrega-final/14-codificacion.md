@@ -5,7 +5,8 @@
 
 > ✅ **Estado: completo.** El 14.1 y el 14.2 están decididos y ratificados; el 14.3 se decidió con
 > las dos pruebas de concepto de la iteración 3 y su reemplazabilidad está verificada; el 14.4 rige
-> desde el primer requerimiento; el 14.5 cierra con las métricas de las tres iteraciones.
+> desde el primer requerimiento; el 14.5 cierra con las métricas de las tres iteraciones; el 14.7
+> registra las decisiones de la construcción.
 
 ---
 
@@ -487,6 +488,69 @@ Se adopta **Mercado Pago Checkout Pro en modo Sandbox**, fundamentado en:
    - Las notificaciones entrantes vía Webhook se validan mediante firma criptográfica **HMAC-SHA256** (`x-signature` y `x-request-id`) con ventana de tolerancia temporal de 5 minutos contra ataques de repetición (*replay attacks*).
    - Para prevenir cualquier suplantación o fraude, el sistema realiza una consulta obligatoria y directa a la API oficial (`GET /v1/payments/{id}`) con el Access Token del servidor para constatar el importe real y estado de aprobación antes de efectuar la imputación.
 5. **Aislamiento y no acoplamiento**: el procesador se consume detrás de la interfaz de dominio `ProcesadorDePagos`, proveyendo implementaciones intercambiables: `procesadorMercadoPago` (producción/sandbox real), `procesadorDePrueba` (doble determinístico en memoria para tests) y `procesadorNulo` (degradación controlada conforme a RNF-14).
+
+---
+
+## 14.7 Registro de decisiones de la construcción
+
+Decisiones que costaron una vuelta durante las tres iteraciones y el pulido posterior, con el motivo y el
+requerimiento que las originó. La referencia es el número de integración (PR) donde entraron. Sirven para
+no volver a tomarlas desde cero.
+
+### Datos y consistencia
+
+| # | Decisión | Motivo | Origen |
+|---:|---|---|---|
+| DT-01 | Las invariantes que no admiten excepción se imponen con disparadores y restricciones de la base, y el usuario de la aplicación no tiene permiso de modificar ni borrar la bitácora | Ninguna ruta de código puede saltearlas (RN-09, RN-10, RN-15, RN-17, RN-18, RN-22) | PR #2, #4, #32, #51 |
+| DT-02 | Las tablas sin `consorcio_id` se alcanzan por su padre aislado, nunca directo | La extensión de aislamiento no las filtra: consultar los detalles de liquidación directamente trae los de todos los consorcios (RT-04) | PR #4 |
+| DT-03 | Las filas se escriben por lote dentro de una transacción | La transacción interactiva se corta a los 5 s y cada viaje a la base remota cuesta unos 250 ms (RNF-07) | PR #4 |
+| DT-04 | La cola de trabajos usa el reloj de la base, no el del proceso | Contra una base administrada hay décimas de segundo de desfase y un trabajo recién encolado queda vencido en el futuro | PR #20 |
+| DT-05 | Las vistas de indicadores y su refresco son las únicas consultas fuera de la extensión de aislamiento y filtran por consorcio de forma explícita | Son vistas globales agregadas por consorcio (RF-21 a RF-25) | PR #6 |
+| DT-06 | El interés se guarda desglosado, una fila por liquidación impaga | El total solo no permite rehacer qué estaba impago al emitir | PR #4, #23 |
+| DT-07 | Anular solo la última liquidación vigente y reabrir el período | Una posterior ya arrastró la deuda de la anulada; corregir un mes anterior va como ajuste en el período siguiente (RN-06) | PR #22 |
+| DT-08 | Un saldo por período nunca se calcula como total menos imputado | El total de la unidad es acumulativo y esa resta cuenta dos veces la deuda arrastrada | PR #22 |
+
+### Pagos y vencimientos
+
+| # | Decisión | Motivo | Origen |
+|---:|---|---|---|
+| DT-09 | Solo se paga la última expensa vigente y pagarla cancela también lo que arrastra | La deuda anterior ya está consolidada en ella (RN-08) | PR #21 |
+| DT-10 | El servidor fija el importe y lo calcula con una sola función | Pantalla, pago en línea y bloqueo no pueden diferir ni un centavo | PR #21, #33 |
+| DT-11 | La aprobación se verifica siempre consultando la API de la pasarela, nunca confiando en la notificación ni en la URL de retorno | Evita la suplantación (§ 14.6) | PR #21 |
+| DT-12 | Tres caminos confirman el pago y solo uno escribe, con bloqueo de la fila del intento | Barrera contra el doble registro | PR #24, #25 |
+| DT-13 | El recargo de un vencimiento es derivado de la fecha y no se persiste | Un valor guardado quedaría desactualizado | PR #23 |
+| DT-14 | La regla de vencimientos se convierte entre la forma de boleta y la de configuración en un solo módulo | Son equivalentes y duplicar la conversión la haría inconsistente | PR #23 |
+| DT-15 | El día se cuenta en hora argentina, nunca en UTC | Un vencimiento no puede cambiar de día según el servidor | PR #23 |
+
+### Asambleas
+
+| # | Decisión | Motivo | Origen |
+|---:|---|---|---|
+| DT-16 | Todo cómputo sale del padrón congelado al abrir la asamblea | Un pago o un cambio de coeficiente durante la reunión no puede mover un resultado (RN-16) | PR #32 |
+| DT-17 | Quién estaba ausente se congela por punto al cerrarlo | La oposición y el silencio conforme se miden contra eso, no contra el padrón final (RN-21) | PR #43 |
+| DT-18 | La decisión provisoria se deriva de la fecha y las oposiciones, sin tarea programada | Menos piezas móviles; el único proceso programado es el recordatorio de firmas | PR #32 |
+| DT-19 | La sala avisa por un canal sin datos y cada pantalla relee con sus permisos; si el canal cae, vuelve a consultar cada 3 s | Nada de la asamblea pasa por un tercero (RNF-14) | PR #32 |
+| DT-20 | El borrador del acta no es el resumen: sin el resumen que guarda una persona, el acta no pasa a firmas | Nada de la IA llega a las firmas sin revisar (RN-14) | PR #32 |
+
+### Inteligencia artificial y datos personales
+
+| # | Decisión | Motivo | Origen |
+|---:|---|---|---|
+| DT-21 | Cada interfaz de IA tiene tres implementaciones: la del proveedor, una determinística para pruebas y una nula para degradar | RNF-14 y RNF-15 | PR #6 |
+| DT-22 | El asistente propone, se persiste la propuesta y un paso aparte ejecuta tras la confirmación humana | El asistente no es la frontera de seguridad (RN-14) | PR #19 |
+| DT-23 | La abstención de la consulta documental la decide el generador y no un umbral de similitud | Garantiza citas verificables | PR #6 |
+| DT-24 | Ningún dato personal identificatorio sale hacia los proveedores de IA; toda lectura del asistente pasa por una proyección explícita y una sanitización, con pruebas que plantan datos personales | RNF-13, Ley 25.326 | PR #50 |
+| DT-25 | Con un consorcio seleccionado, el asistente no ofrece el parámetro de consorcio: todo queda en el activo | Candado contra el cruce entre consorcios | PR #23 |
+
+### Infraestructura y operación
+
+| # | Decisión | Motivo | Origen |
+|---:|---|---|---|
+| DT-26 | Almacenamiento: de un servicio de objetos del alojamiento a Cloudflare R2, con Neon Object Storage para vistas previas y R2 de respaldo | Costo y portabilidad; en las pruebas se usa uno en memoria | PR #20, #32 |
+| DT-27 | El generador de PDF queda fuera del empaquetado serverless, con tipografía incrustada | Tamaño del paquete | PR #4 |
+| DT-28 | El despliegue es único y la demostración se actualiza sola con cada integración verde a la rama principal | Punto 5.5 | PR #1 |
+| DT-29 | Dos tareas programadas: refresco diario de las vistas de indicadores y recordatorio de firmas de actas | Es todo lo que necesita un proceso programado | PR #6, #32 |
+| DT-30 | Un aviso crítico sobre una dependencia de producción se corrige de inmediato y arrastra la versión escrita en § 14.1 | Un aviso nuevo rompe la verificación de todas las integraciones | PR #23, #25 |
 
 ---
 

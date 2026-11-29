@@ -17,20 +17,20 @@ Cada requerimiento funcional se justifica contra un objetivo del punto 3; ningun
 | Código | Requerimiento | Objetivo que satisface | Actor principal |
 |---|---|---|---|
 | RF-01 | Registrar y administrar los consorcios de la cartera | OBJ-1.2 | Administrador |
-| RF-02 | Registrar las unidades funcionales con su coeficiente, validando que la suma por consorcio sea exactamente 100 % | OBJ-1.2 | Administrador |
-| RF-03 | Administrar usuarios y roles, vinculando personas a unidades como propietario o inquilino | OBJ-5, OBJ-1.3 | Administrador |
+| RF-02 | Registrar las unidades funcionales con su coeficiente, validando que la suma por consorcio sea exactamente 100 %, ya sea unidad por unidad o cargando el padrón completo desde una planilla | OBJ-1.2 | Administrador |
+| RF-03 | Administrar usuarios y roles, vinculando personas a unidades como propietario o inquilino, con carga en lote de los ocupantes e invitación posterior | OBJ-5, OBJ-1.3 | Administrador |
 | RF-04 | Registrar los gastos del consorcio asociados a rubro, proveedor y período | OBJ-1.1, OBJ-4.3 | Administrador |
 | RF-05 | Adjuntar el comprobante digitalizado a cada gasto | OBJ-2.1 | Administrador |
 | RF-06 | Extraer automáticamente los datos del comprobante a partir de su imagen o PDF, con confirmación humana obligatoria | OBJ-1.1 | Administrador |
 | RF-07 | Liquidar las expensas del período prorrateando el total por coeficiente de cada unidad | OBJ-1 | Administrador |
-| RF-08 | Generar y publicar la liquidación por unidad en formato descargable | OBJ-1, OBJ-2.2 | Administrador / Consorcista |
-| RF-09 | Registrar pagos, imputarlos a la liquidación y calcular deuda e intereses por mora | OBJ-4.1 | Administrador |
+| RF-08 | Generar y publicar la liquidación por unidad en formato descargable, con hasta tres vencimientos con recargo configurables por consorcio | OBJ-1, OBJ-2.2 | Administrador / Consorcista |
+| RF-09 | Registrar pagos, imputarlos a la liquidación y calcular deuda e intereses por mora, e informar cómo pagar fuera de la pasarela | OBJ-4.1 | Administrador |
 | RF-10 | Consultar gastos y comprobantes filtrando por consorcio, período y rubro | OBJ-2.2 | Consorcista |
 | RF-11 | Registrar reclamos con estado, responsable y fecha | OBJ-3.1 | Consorcista |
 | RF-12 | Clasificar automáticamente el rubro y la urgencia del reclamo y sugerir un proveedor del registro | OBJ-3.2 | Sistema |
 | RF-13 | Seguir el historial completo de un reclamo hasta su cierre | OBJ-3.1 | Consorcista / Administrador |
 | RF-14 | Notificar por correo los cambios de estado de reclamos y la publicación de liquidaciones | OBJ-3.3 | Sistema |
-| RF-15 | Administrar los espacios comunes y sus reglas de uso | OBJ-5.2 | Administrador |
+| RF-15 | Administrar los espacios comunes y sus reglas de uso, incluido su horario, y aplicar las sugerencias leídas de los documentos del consorcio | OBJ-5.2 | Administrador |
 | RF-16 | Reservar espacios comunes validando las reglas y evitando superposiciones | OBJ-5.2 | Consorcista |
 | RF-17 | Registrar proveedores con histórico de trabajos realizados y costos | OBJ-4.3 | Administrador |
 | RF-18 | Publicar novedades y comunicados del consorcio | OBJ-5.1 | Administrador |

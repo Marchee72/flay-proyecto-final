@@ -57,6 +57,14 @@ transcripta y el mapeo de cada punto a su documento.
 | 17 | [Cronograma de capacitación](entrega-final/17-cronograma-capacitacion.md) | Completo |
 | 18 | [Seguridad](entrega-final/18-seguridad.md) | Completo |
 
+### Guías y documentos de apoyo
+
+| Documento | Contenido |
+|---|---|
+| [`guia-de-recorrido.md`](guia-de-recorrido.md) | Roles, navegación, matriz de permisos y recorrido sugerido por la aplicación |
+| [`guia-estilos.md`](guia-estilos.md) | Guía de estilos visuales de la interfaz (ejemplo en [`guia-estilos-ejemplo.html`](guia-estilos-ejemplo.html)) |
+| [`superpowers/`](superpowers/) | Diseños y planes de las funciones incorporadas desde septiembre de 2026, y los informes de usabilidad y de análisis de asambleas |
+
 ---
 
 ## Requisitos obligatorios y dónde se cumplen

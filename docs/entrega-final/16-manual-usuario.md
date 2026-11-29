@@ -611,6 +611,46 @@ En cumplimiento de los requerimientos de interoperabilidad y neutralidad tecnol�
      - `liquidaciones.csv`: Identificador de liquidación, período, estado, fecha de emisión, vencimiento, unidad, coeficiente, importes ordinarios y extraordinarios, ajuste de redondeo, deuda anterior, intereses devengados, saldo a favor aplicado y total por unidad.
      - `pagos.csv`: Identificador, fecha del cobro, unidad, medio de pago, referencia o comprobante bancario, importe acreditado y saldo a favor remanente.
 
+### 16.2.12 Configuración de vencimientos escalonados, mora e instrucciones de pago
+
+Esta pantalla fija cuánto cuesta pagar tarde. Está en el lateral del consorcio, en **Vencimientos**, y solo
+la abre el administrador: un consorcista que llegue por la dirección recibe un aviso de que su rol no lo permite.
+
+1. Entre a **Vencimientos**. Si todavía no configuró la regla, un aviso dice que hoy la expensa vence una sola
+   vez, el día indicado, sin recargo.
+2. Complete hasta dos vencimientos con recargo. Cada uno lleva el **día del mes** y el **recargo porcentual**
+   que rige **después** de ese día. Pagar antes cuesta menos.
+3. Indique la fecha del **vencimiento en firme**: es el último y no lleva recargo. Pasada esa fecha la expensa
+   vence.
+4. Indique la **tasa de mora mensual**. Tiene que ser mayor que el recargo más alto.
+5. Presione **Guardar**.
+
+Mientras escribe, cada campo muestra debajo el error que le corresponde, por ejemplo un día que no es mayor
+que el anterior. Si algo no cierra al guardar, la pantalla lo dice una sola vez al pie y conserva lo que
+tipeó.
+
+**Qué pasa con la regla nueva.** Se aplica a las liquidaciones que emita desde ese momento. Las ya emitidas
+conservan los vencimientos con los que salieron. Una liquidación anterior a esta función se trata como un solo
+vencimiento sin recargo.
+
+**Cómo se cobra.** El monto exigible depende de la fecha, en hora argentina: la pantalla de la expensa, el pago
+en línea y el registro manual de un pago muestran el mismo importe al centavo. Pasado el vencimiento en firme no
+se acepta ningún pago hasta emitir la liquidación siguiente, que arrastra el saldo y le suma el recargo más alto
+una sola vez y la mora una vez por liquidación impaga.
+
+**Cómo se paga.** Debajo, en el mismo lugar, escriba las instrucciones para pagar por fuera de la pasarela:
+alias, CBU y horario de la administración, hasta 1.000 caracteres. El consorcista las ve en su expensa. Un
+texto vacío las borra.
+
+### 16.2.13 Alta de administradoras
+
+Solo el **superadministrador de plataforma** ve **Administradoras** en el lateral. Cualquier otro rol que
+llegue a esa dirección recibe un aviso de que su rol no permite verla.
+
+1. Entre a **Administradoras**: la lista muestra la razón social y el CUIT de cada empresa.
+2. En **Nueva administradora**, cargue la razón social y el CUIT. El CUIT se valida por su dígito verificador.
+3. Presione el botón de alta. La administradora queda disponible para elegirla al crear un consorcio.
+
 ---
 
 ## 16.3 Manual del Operador / Consejo de Propietarios

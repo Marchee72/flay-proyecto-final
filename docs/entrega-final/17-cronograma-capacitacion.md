@@ -157,6 +157,26 @@ Cada sesión combinó una exposición conceptual breve (20 % del tiempo) con pr�
   5. Tiempos de resolución I-4 (RF-25): mediana y percentil 90 en resolución de reclamos por rubro, evaluando la meta de 72 horas para incidentes urgentes.
   6. Monitoreo de productividad I-5: reducción de horas invertidas en el proceso de liquidación mensual respecto de la línea de base histórica.
 
+### Módulo complementario · Asambleas, pago en línea y vencimientos (3 horas)
+
+Las funciones que se incorporaron después de la iteración 3 no estaban en las siete sesiones originales. Este
+módulo las cubre. **Todavía no se dictó**: se agenda en la puesta en marcha, antes de la primera asamblea o del
+primer cobro en línea reales.
+
+- **Destinatarios:** Socio gerente, administradores de cartera y miembros del consejo que dirijan asambleas.
+- **Rutas de la aplicación:** `/consorcios/[consorcio]/vencimientos`, `/consorcios/[consorcio]/pagos`, `/consorcios/[consorcio]/asambleas` y `/administradoras`.
+- **Contenido a impartir:**
+  1. Vencimientos escalonados (RF-08): cargar hasta dos vencimientos con recargo y el vencimiento en firme, la tasa de mora y las instrucciones de pago. Qué pasa cuando vence el firme y por qué la liquidación siguiente arrastra el recargo y la mora.
+  2. Pago en línea (RF-28): configurar las credenciales de la pasarela, qué ve el consorcista, qué hacer si un pago queda esperando y cuándo interviene la conciliación.
+  3. Asambleas (RF-29 a RF-33): convocar con orden del día fijo, registrar poderes, acreditar la asistencia, conducir la votación en la sala en vivo, cerrar cada punto y entender el resultado por doble mayoría.
+  4. Decisión provisoria y oposición de los ausentes (RN-21): cuándo aparece, cómo se avisa y qué ocurre a los quince días.
+  5. Acta asistida: revisar el borrador de la IA, escribir el resumen que va a firma, y seguir las firmas y los recordatorios.
+  6. Configuración desde documentos: revisar y aplicar las sugerencias de un reglamento, un acta o un contrato (RN-14).
+  7. Padrón e inquilinos: importar el padrón y los ocupantes desde una planilla, e invitar después a quienes no tienen acceso.
+  8. Archivado: qué se archiva y qué se borra, y cómo restaurar (RN-22).
+
+---
+
 ---
 
 ## 17.5 Acompañamiento en la puesta en marcha

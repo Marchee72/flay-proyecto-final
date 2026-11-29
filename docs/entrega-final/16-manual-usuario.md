@@ -2,9 +2,7 @@
 
 > **Requisito de la cátedra (Última entrega, punto 16):** *"Elaboración de los manuales de usuario."*
 
-> ✅ **Estado: completo y definitivo.** Este documento constituye el cuerpo normativo y operativo de manuales de usuario del sistema Flay — Tu consorcio online. Su contenido ha sido desarrollado de forma exhaustiva para cada rol operativo (Administrador, Operador/Consejo de Propietarios y Consorcista), fundamentado en la arquitectura de software desplegada, las pantallas reales implementadas en Next.js 15 dentro de `src/app/(panel)` y `src/app/(sesion)`, las reglas de negocio vinculantes (RN-01 a RN-22) y la validación empírica sobre los consorcios piloto "Las Heras 2140" (12 unidades funcionales) y "Belgrano 1250" (96 unidades funcionales), administrados por la organización Grupo Delta en la ciudad de Rosario.
-
----
+> **Estado: completo y definitivo.** Este documento constituye el cuerpo normativo y operativo de manuales de usuario del sistema Flay — Tu consorcio online. Su contenido ha sido desarrollado de forma exhaustiva para cada rol operativo (Administrador, Operador/Consejo de Propietarios y Consorcista), fundamentado en la arquitectura de software desplegada, las pantallas reales implementadas en Next.js 15 dentro de `src/app/(panel)` y `src/app/(sesion)`, las reglas de negocio vinculantes (RN-01 a RN-22) y la validación empírica sobre los consorcios piloto "Las Heras 2140" (12 unidades funcionales) y "Belgrano 1250" (96 unidades funcionales), administrados por la organización Grupo Delta en la ciudad de Rosario.
 
 ## 16.1 Criterio editorial y directrices de diseño documental
 
@@ -71,8 +69,6 @@ flowchart TD
     end
 ```
 
----
-
 ## 16.2 Manual del Administrador
 
 Este manual acompaña al personal directivo y liquidador de la administración (Grupo Delta) en todas las funciones neurálgicas del sistema. Su cumplimiento riguroso constituye la barrera operativa fundamental contra los riesgos identificados en el análisis del sistema, en particular el riesgo RN-03 (*«Emisión de liquidaciones incorrectas que lesionan la fe pública y generan impugnaciones legales»*).
@@ -92,8 +88,6 @@ El acceso a la plataforma Flay se realiza a través de un navegador web moderno 
    - Complete el campo **Repetila** para confirmar la concordancia exacta y haga clic en **Guardar contraseña**.
    - El sistema confirmará la operación mostrando un cartel verde con el texto: *«La contraseña quedó guardada. Ya se puede entrar»*.
 4. **Cierre de sesión seguro:** Al terminar las tareas en terminales compartidas, haga clic en el identificador de usuario ubicado en la esquina superior derecha y presione **Cerrar sesión**.
-
----
 
 #### Cómo se recorre el sistema: primero el consorcio
 Todo lo que se hace en Flay se hace **parado en un consorcio**. Al ingresar:
@@ -156,7 +150,7 @@ En el primer paso del asistente, complete los campos institucionales y fiscales 
 - Presione **Siguiente**.
 
 #### Paso 2: Padrón de unidades funcionales y coeficientes porcentuales
-En estricto cumplimiento de la regla de negocio **RN-01**, el padrón de un consorcio solo puede crearse de manera integral. La carga individual de unidades está prohibida porque durante los estados intermedios la suma de coeficientes no alcanzaría el 100 %, violando la integridad del dominio.
+En estricto cumplimiento de la regla de negocio **RN-01**, el padrón de un consorcio solo puede crearse completo, de una vez. La carga individual de unidades está prohibida porque durante los estados intermedios la suma de coeficientes no alcanzaría el 100 %, violando la integridad del dominio.
 
 El sistema ofrece tres modalidades de ingreso en el editor:
 1. **Pegado directo desde planilla de cálculo (*Clipboard*):**
@@ -198,7 +192,6 @@ Si el consorcio sufre modificaciones reglamentarias (ejemplo: subdivisión o ane
 3. Ingrese la nueva tabla de coeficientes que sume exactamente 100,00000000 % e indique la fecha de vigencia.
 4. Conforme a la regla **RN-02**, la vigencia anterior cerrará exactamente el día anterior a las 23:59:59 UTC de la nueva vigencia. Las liquidaciones ya emitidas en el pasado conservarán inalterados sus coeficientes históricos en `DetalleLiquidacion`.
 
-
 #### Eliminar, archivar y restaurar un consorcio (RN-22):
 1. Ingrese al resumen del consorcio y presione **Eliminar**. El cuadro de confirmación informa el resultado antes de actuar:
    - **Sin movimiento** (ningún período, gasto, liquidación, pago, reclamo, reserva, asamblea, documento ni novedad): se **borra definitivamente**, junto con sus unidades, espacios y proveedores.
@@ -206,8 +199,6 @@ Si el consorcio sufre modificaciones reglamentarias (ejemplo: subdivisión o ane
    - **Bloqueado:** no se puede archivar mientras haya un pago en línea sin resolver (se mira hasta 72 horas después de su vencimiento), una asamblea convocada o en curso ni un acta de asamblea esperando firmas; el botón queda deshabilitado y el cuadro dice qué hay que resolver primero.
 2. El consorcio archivado sale de la lista principal y del selector, y aparece en **Archivados (n)** al pie de `/consorcios`. Sigue pudiendo abrirse por enlace: muestra un aviso fijo con la fecha de archivado y oculta los botones que operan (registrar pago, liquidar, cargar gasto, nuevo espacio, invitar usuarios, etc.). Donde un botón siguiera visible, la acción responde «Este consorcio está archivado: se puede consultar, pero no operar» y no cambia nada. Los consorcistas conservan su historial, expensas y pagos para consultar.
 3. **Restaurar** (en Archivados) lo devuelve al uso normal; solo lo hace quien pertenece al nivel de administradora del consorcio.
-
----
 
 ### 16.2.3 Gestión de personas y otorgamiento de accesos
 
@@ -260,8 +251,6 @@ Debajo de la tabla de usuarios, la sección **Registrados sin acceso** lista a l
 
 En un consorcio archivado la sección se ve en modo consulta, sin botones de invitar.
 
----
-
 ### 16.2.4 Administración de rubros y proveedores
 
 La imputación presupuestaria y contable de los egresos del consorcio requiere clasificar los gastos por rubros estandarizados y asociar cada erogación a una persona jurídica o humana proveedora de servicios.
@@ -283,8 +272,6 @@ El sistema cuenta con un nomenclador predefinido conforme a las directrices de l
    - **CUIT:** Clave tributaria de 11 dígitos sin guiones (ejemplo: *30654321098*).
    - **Rubro habitual:** Seleccione el rubro por defecto en el que opera el proveedor (ejemplo: *Abono de mantenimiento de ascensores*).
 3. Presione **Guardar proveedor**. El proveedor quedará disponible de inmediato en los desplegables de carga de gastos y en el módulo de asignación de reclamos.
-
----
 
 ### 16.2.5 Proceso exhaustivo de liquidación mensual de expensas
 
@@ -384,8 +371,6 @@ Si con posterioridad a la emisión se detecta un error de fondo (por ejemplo: la
    - La administración procede a corregir los gastos en el período, y vuelve a presionar **Liquidar expensas**.
    - El sistema emite una nueva liquidación `Vigente` con nuevo identificador y referencia correlativa, preservando ambas para cualquier cotejo contable o requerimiento pericial.
 
----
-
 ### 16.2.6 Registro de cobranzas e imputación automática de pagos
 
 El módulo de cobranzas (`/pagos`) garantiza la trazabilidad bancaria de los fondos percibidos y aplica reglas uniformes de imputación para erradicar arbitrariedades en la gestión de la deuda.
@@ -449,8 +434,6 @@ Para permitir que los consorcistas abonen sus expensas de forma directa y digita
 4. Presione **Guardar credenciales**.
 5. **Seguridad y Criptografía (D-5, D-6):** Las credenciales nunca se persisten en texto claro; se almacenan cifradas en reposo con el algoritmo estándar **AES-256-GCM** mediante una clave simétrica del servidor (`MP_CLAVE_CIFRADO`). En la interfaz solo se exhiben los últimos 4 caracteres del token como referencia de auditoría visual.
 
----
-
 ### 16.2.7 Gestión de reclamos y asignación a proveedores de mantenimiento
 
 El subsistema de reclamos (`/reclamos`) canaliza los incidentes edilicios reportados por los consorcistas, gobernado por la máquina de estados formal definida en `src/dominio/reclamos/estado.ts` y respaldada por la regla **RN-11**.
@@ -492,8 +475,6 @@ stateDiagram-v2
    - Si el trabajo derivó en una factura, vincule el gasto cargado en `/gastos` para que quede enlazado en la ficha del reclamo.
    - El reclamo pasa a `Cerrado` cuando el consorcista presta su conformidad o el plazo administrativo concluye sin objeciones.
 
----
-
 ### 16.2.8 Administración de espacios comunes y reservas
 
 El módulo de espacios comunes (`/espacios`) parametriza las dependencias de uso compartido del consorcio y garantiza la convivencia ordenada.
@@ -522,8 +503,6 @@ El **Horario de uso** (apertura y cierre) es optativo: vacío, el espacio se res
 - **Precondición mandatoria del sistema:** Flay examina automáticamente el estado de deuda de la unidad funcional. Si la unidad registra saldo impago vencido de expensas, el sistema inhabilita la confirmación del turno mostrando el mensaje: *«Una unidad con deuda vencida no puede reservar hasta regularizar»*, salvo que el espacio tenga desmarcada la casilla **Rechazar reservas de unidades con deuda vencida**.
 - **Restricción de exclusión física (RN-10):** La base de datos impide a nivel de esquema (`EXCLUDE USING gist`) que existan dos reservas superpuestas sobre el mismo espacio en un mismo horario.
 
----
-
 ### 16.2.9 Publicación de novedades y archivo documental
 
 #### Emisión de novedades y comunicados (`/novedades`):
@@ -544,8 +523,6 @@ El **Horario de uso** (apertura y cierre) es optativo: vacío, el espacio se res
 6. **Eliminar** un documento siempre lo **archiva**: sale de la lista y de las respuestas de la consulta con inteligencia artificial, pero el archivo se conserva. Desde **Eliminados (n)**, al pie de `/documentos`, el Administrador lo **Restaura**; si todavía no se había indexado, vuelve a ponerse en cola. Un documento archivado muestra un aviso y la opción Restaurar al abrirlo.
 
 **Configuración que menciona el documento.** Cuando termina de procesarse un reglamento, un acta o un contrato, Flay lo lee en busca de lo que fija sobre la configuración del consorcio: espacios comunes nuevos o cambios en los existentes (horario, anticipación, duración), vencimientos y tasa de mora, reglas de asamblea e instrucciones de pago. Lo que encuentra y difiere de lo cargado aparece en la página del documento, bajo **Configuración que menciona este documento**: una tarjeta por cambio, con el valor de ahora al lado del propuesto y el párrafo del documento que lo respalda. En el listado, la fila avisa *«2 sugerencias»*. **Nada se aplica sin su clic:** **Aplicar** pasa el cambio por la misma validación que la pantalla de configuración correspondiente, y si cancelaría reservas confirmadas lo advierte y pide confirmación; **Descartar** lo deja como historia, plegada en *Ya revisadas*. Para los documentos cargados antes de esta función, el botón **Buscar configuración** de la página del documento los vuelve a leer.
-
----
 
 ### 16.2.10 Panel de indicadores de gestión y analítica de cartera
 
@@ -594,8 +571,6 @@ graph LR
 
 > [!TIP]
 > **Actualización de indicadores:** Las métricas se sirven desde vistas materializadas de alto rendimiento sin sobrecargar la base operativa. Para incorporar las transacciones más recientes del día, presione el botón **Actualizar ahora** (`accionRefrescar`), el cual invoca de manera asincrónica la rutina `POST /api/tareas/refrescar-vistas`.
-
----
 
 ### 16.2.11 Exportación de datos en formato abierto CSV
 
@@ -650,8 +625,6 @@ llegue a esa dirección recibe un aviso de que su rol no permite verla.
 1. Entre a **Administradoras**: la lista muestra la razón social y el CUIT de cada empresa.
 2. En **Nueva administradora**, cargue la razón social y el CUIT. El CUIT se valida por su dígito verificador.
 3. Presione el botón de alta. La administradora queda disponible para elegirla al crear un consorcio.
-
----
 
 ## 16.3 Manual del Operador / Consejo de Propietarios
 
@@ -721,8 +694,6 @@ Es fundamental clasificar correctamente la naturaleza de la erogación:
 - **Gastos extraordinarios:** Comprenden erogaciones de capital que valorizan o preservan la estructura del inmueble (reparación integral de fachada, cambio de cañería maestra troncal, reemplazo de caldera, indemnizaciones por despido, honorarios de mensura y subdivisión). Son a cargo exclusivo del copropietario titular.
 - **Gastos en cuotas:** Si un trabajo de envergadura se pactó en cuotas fijas (ejemplo: pintura de hall en 3 cuotas mensuales), cargue el comprobante indicando el importe de la cuota mensual respectiva con la leyenda: *«Cuota 1/3 - Pintura exterior»*, asegurando su amortización periódica.
 
----
-
 ### 16.3.2 Registro de cobranzas y emisión de recibos digitales
 
 Los miembros del Consejo de Propietarios facultados para la recepción de cobranzas pueden asentar pagos bancarios desde la ruta `/pagos`:
@@ -730,8 +701,6 @@ Los miembros del Consejo de Propietarios facultados para la recepción de cobran
 2. Presione **Registrar un pago** (`ModalPago`).
 3. Complete los datos de la transferencia (Unidad, Importe exacto, Fecha, Medio y Referencia).
 4. Al confirmar, el sistema emite el recibo digital foliado y actualiza de inmediato el estado de cuenta corriente de la unidad. El recibo queda a disposición del consorcista en su panel web para su descarga o impresión.
-
----
 
 ### 16.3.3 Triage y atención de reclamos con asistencia de IA
 
@@ -747,15 +716,11 @@ Los reclamos ingresados por los vecinos son analizados automáticamente por el c
    - Si prefiere definir otros parámetros técnicos, presione **Descartar**.
 4. Ingrese una nota en el campo **Comentario** que clarifique el plan de trabajo y asigne el responsable para cambiar el estado a `Asignado`.
 
----
-
 ### 16.3.4 Aprobación y seguimiento de reservas de espacios comunes
 
 1. Ingrese a **Reservas** (`/reservas`) y consulte el cronograma de los próximos 60 días.
 2. Los turnos confirmados muestran la unidad funcional solicitante y el horario reservado (respetando la privacidad vecinal, no se exhiben nombres personales en la grilla pública).
 3. Si un vecino solicita la anulación de su turno antes de la fecha límite establecida en el reglamento, localice la reserva y presione **Cancelar reserva**. El turno quedará liberado de inmediato para el resto de la comunidad consorcial y se remitirá una constancia de cancelación por correo electrónico.
-
----
 
 ### 16.3.5 Publicación de avisos y novedades cotidianas
 
@@ -764,8 +729,6 @@ El operador puede publicar avisos breves de convivencia o mantenimiento preventi
 2. Redacte avisos breves y claros:
    - Ejemplo: *«Fumigación de espacios comunes el próximo jueves a las 10:00 hs. Se solicita no dejar mascotas en los pasillos»*.
 3. Defina si requiere fijar la novedad y presione **Publicar**.
-
----
 
 ### 16.3.6 Convocar y conducir una asamblea de propietarios
 
@@ -776,8 +739,8 @@ administración.
 **Convocar**
 1. Ingrese a **Asambleas** → **Nueva asamblea**. Cargue tipo, fecha y hora de la primera
    convocatoria (la segunda es media hora después), lugar y el orden del día, punto por punto. Para
-   cada punto elija si se vota *positivo, negativo o abstención* —con la mayoría que necesita:
-   absoluta, dos tercios o unanimidad— o *entre opciones*, donde gana la más votada.
+   cada punto elija si se vota *positivo, negativo o abstención* (con la mayoría que necesita:
+absoluta, dos tercios o unanimidad) o *entre opciones*, donde gana la más votada.
 2. Revise el borrador y presione **Convocar**. Desde ese momento el orden del día no cambia (solo se
    puede tratar lo que figura en él). Flay avisa a todos los propietarios en el sistema y por correo,
    con el enlace para **agregar el evento al calendario**. Si algún propietario no tiene cuenta ni
@@ -804,8 +767,6 @@ administración.
    queda en **Documentación**. A los diez días sin todas las firmas, Flay lo recuerda; un firmante que
    no puede firmar se reemplaza por otro presente.
 
----
-
 ## 16.4 Manual del Consorcista
 
 Bienvenido a **Flay**, la plataforma digital de tu consorcio. Esta guía te explica cómo consultar tus expensas, auditar las cuentas del edificio, enviar reclamos y reservar los espacios comunes desde tu teléfono celular o computadora personal de manera sencilla, transparente y sin complicaciones.
@@ -826,8 +787,6 @@ Para ingresar a Flay no necesitas registrarte por tu cuenta: la administración 
 4. **Repetí la contraseña** en el casillero inferior para evitar errores de tipeo y hacé clic en **Entrar**.
 5. **Listo:** Tu cuenta quedará activada. En los ingresos posteriores, accedé directamente desde `https://app.flay.com.ar/ingresar` con tu correo y contraseña.
 
----
-
 ### 16.4.2 Cómo ver y descargar tu liquidación de expensas mensual
 
 1. Ingresá al menú **Expensas** (`/expensas`).
@@ -843,8 +802,6 @@ Para ingresar a Flay no necesitas registrarte por tu cuenta: la administración 
      - El interés compensatorio o de mora aplicado si existían períodos previos pendientes.
      - Tu porcentaje de copropiedad (coeficiente del departamento).
 
----
-
 ### 16.4.3 Cómo auditar los comprobantes de gastos del edificio
 
 Flay implementa un modelo de transparencia total (requerimiento RF-10). Ya no es necesario concurrir a la oficina de la administración para ver las facturas físicas de los gastos del edificio: podés auditarlas desde tu casa o celular.
@@ -859,8 +816,6 @@ Flay implementa un modelo de transparencia total (requerimiento RF-10). Ya no es
    - Hacé clic sobre cualquier gasto para ver su detalle (`/gastos/[id]`).
    - Si el gasto cuenta con comprobante respaldatorio digitalizado, podés abrirlo o descargarlo directamente para inspeccionar la factura fiscal electrónica, el remito o la constancia de servicio emitida por el proveedor.
 
----
-
 ### 16.4.4 Cómo consultar tu estado de cuenta corriente
 
 1. Ingresá a la sección **Pagos** (`/pagos`).
@@ -871,8 +826,6 @@ Flay implementa un modelo de transparencia total (requerimiento RF-10). Ya no es
    - La tabla inferior te muestra cada cargo por liquidación emitida y cada pago acreditado por la administración, con indicación de fecha, concepto y medio de cobro bancario.
 4. **Protección de tu privacidad (RN-13):**
    - En cumplimiento estricto de la Ley 25.326 de Protección de los Datos Personales, **ningún vecino puede ver si adeudás expensas ni vos podés ver los saldos de tus vecinos**. La nómina detallada de deudores es de acceso exclusivo para la Administración y el Consejo de Propietarios; los consorcistas únicamente pueden ver el dato global y agregado del edificio (por ejemplo: *«3 de 12 unidades en mora en el consorcio»*).
-
----
 
 ### 16.4.5 Cómo pagar tus expensas en línea (Mercado Pago / Checkout Pro)
 
@@ -892,8 +845,6 @@ Flay permite abonar las expensas mensuales de forma 100 % digital mediante la pa
    - El pago queda asentado bajo el medio `mercado_pago`, imputando en cascada la deuda más antigua primero y emitiendo el comprobante de cancelación. Verás el aviso accesible en verde: *«Pago acreditado e imputado correctamente. ¡Muchas gracias!»*.
    - Si la pasarela demora la acreditación, la pantalla te muestra *«Estamos verificando tu pago…»* y vuelve a consultar cada 5 segundos durante unos 10 minutos, y apenas volvés a esta pestaña, sin que tengas que recargar.
    - **Despliegue:** una `URL_PUBLICA` **HTTPS y accesible desde internet** habilita el retorno automático y el webhook de Mercado Pago, que son la vía rápida (Mercado Pago no envía webhooks ni retorna a `localhost`; en desarrollo se usa un túnel como Cloudflare Tunnel o ngrok configurado en esa variable). Sin ella el pago igual se acredita: Flay le consulta a Mercado Pago cuando volvés a la pestaña de la expensa y, en segundo plano, durante los minutos siguientes.
-
----
 
 ### 16.4.6 Cómo hacer un reclamo y seguir su estado en tiempo real
 
@@ -916,8 +867,6 @@ Si detectás un problema en el edificio (ejemplo: filtración en una pared, asce
      - `Cerrado`: La administración y el consorcista prestaron conformidad.
    - Al pie del reclamo se muestra el **Historial de intervenciones**, donde podés leer los comentarios y avances informados por el técnico asignado.
 
----
-
 ### 16.4.7 Cómo reservar un espacio común (SUM, quincho, parrilla)
 
 1. Ingresá a la sección **Reservas** (`/reservas`).
@@ -931,8 +880,6 @@ Si detectás un problema en el edificio (ejemplo: filtración en una pared, asce
 6. Presioná **Confirmar mi reserva**.
 7. **Requisito de habilitación:** Recordá que el sistema solo autoriza la confirmación de turnos a unidades funcionales que se encuentren **al día con sus expensas**. Si registrás deuda vencida, el sistema te solicitará regularizar tu estado de cuenta antes de reservar.
 8. Una vez confirmada, recibirás una constancia por correo electrónico. Podés cancelar tu reserva en cualquier momento desde la misma pantalla si cambiás de planes.
-
----
 
 ### 16.4.8 Cómo consultar el reglamento del edificio con inteligencia artificial
 
@@ -950,8 +897,6 @@ Si detectás un problema en el edificio (ejemplo: filtración en una pared, asce
    - Si hacés una pregunta sobre algo que no está legislado en los documentos del consorcio, el sistema te responderá honestamente: *«No lo encontramos en la documentación cargada. Si creés que debería estar, avisale a la administración»*.
 5. Al pie de la respuesta, indicá si te sirvió presionando **Sí** o **No** para ayudar a mejorar el sistema.
 
----
-
 ### 16.4.9 Gestión de datos personales y preferencias de notificación
 
 1. Hacé clic en tu nombre en la barra de navegación superior y seleccioná **Mi perfil**.
@@ -959,8 +904,6 @@ Si detectás un problema en el edificio (ejemplo: filtración en una pared, asce
    - Tu número de teléfono celular de contacto ante urgencias edilicias.
    - Tu correo electrónico principal.
    - Las preferencias de avisos por correo electrónico (notificación de emisión de expensas, aviso de novedades publicadas o recordatorio de reserva de SUM).
-
----
 
 ### 16.4.10 Cómo participar de una asamblea
 
@@ -976,8 +919,6 @@ Si detectás un problema en el edificio (ejemplo: filtración en una pared, asce
 5. **Si estuviste ausente** y el consorcio cuenta la mayoría sobre el total, puede llegarte el aviso de
    una *decisión provisoria*. Tenés quince días para **Oponerte** desde la asamblea; si no lo hacés,
    la decisión queda firme.
-
----
 
 ## 16.5 Guía Rápida de una carilla (Formato cartelera física)
 
@@ -1029,8 +970,6 @@ GUARDIA DE EMERGENCIAS TÉCNICAS (24 HS): (0341) 155-XXXXXX | Correo: contacto@g
 ====================================================================================================
 ```
 
----
-
 ## 16.6 Formato de entrega y distribución de la documentación
 
 La estrategia de distribución documental de Flay garantiza que cada grupo de interés disponga del soporte adecuado según sus hábitos de trabajo y requerimientos legales.
@@ -1041,8 +980,6 @@ La estrategia de distribución documental de Flay garantiza que cada grupo de in
 | **Ayuda contextual interactiva en plataforma** | Administradores, operadores y consorcistas | Integrada dentro de cada formulario y modal de Next.js mediante leyendas semánticas, textos de ayuda (`.ayuda`) y etiquetas de advertencia (`.etiqueta-precargado`) | Continua y sincronizada con el código fuente |
 | **Guía rápida plastificada en cartelera física** | Consorcistas, inquilinos, personal de maestranza y encargados | Lámina A4 fijada en la vitrina de planta baja y ascensores de cada consorcio | Anual o ante cambios en las vías de comunicación de la administración |
 | **Repositorio abierto de documentación técnica** | Docentes de la cátedra de Proyecto Final y equipo de desarrollo | Directorio `docs/entrega-final/` en formato Markdown versionado | Vinculada al ciclo de integración continua (CI) |
-
----
 
 ## Referencias normativas y trazabilidad con la arquitectura
 

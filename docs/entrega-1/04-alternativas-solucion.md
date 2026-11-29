@@ -5,8 +5,6 @@
 > alternativas propuestas. Por cada alternativa definir funciones incluidas y excluidas. Diagrama de
 > Gantt preliminar (planificación temporal del sistema y recursos)."*
 
----
-
 ## 4.1 Requerimientos que debe satisfacer cualquier alternativa
 
 Antes de proponer alternativas se fija qué debe hacer el sistema, con independencia de la tecnología.
@@ -74,8 +72,6 @@ RNF-14 y RNF-15 son consecuencia directa de las decisiones de diseño sobre las 
 ninguna función crítica del negocio puede quedar bloqueada porque un servicio de terceros falle o
 agote su cuota.
 
----
-
 ## 4.2 Alternativa A — Aplicación web integrada sobre plataforma en la nube gestionada
 
 ### Abstract
@@ -84,8 +80,8 @@ Desarrollo a medida de una aplicación web única que resuelve tanto la interfaz
 la del consorcista, construida sobre un entorno de ejecución que combina interfaz y lógica de negocio
 en un mismo proyecto y se despliega sobre una plataforma en la nube gestionada. La base de datos es
 relacional, administrada como servicio, y el almacenamiento de comprobantes se resuelve con un
-servicio de objetos asociado a la misma plataforma. Los procesos periódicos —recordatorios de
-vencimiento, cierre de período— se ejecutan mediante tareas programadas de la propia plataforma. Las
+servicio de objetos asociado a la misma plataforma. Los procesos periódicos (recordatorios de
+vencimiento, cierre de período) se ejecutan mediante tareas programadas de la propia plataforma. Las
 funciones asistidas por inteligencia artificial se consumen como servicio externo detrás de una
 interfaz propia que las hace reemplazables. La organización no administra servidores, sistemas
 operativos ni parches de seguridad de infraestructura: el despliegue se dispara desde el repositorio
@@ -138,7 +134,7 @@ suficientes. Los consorcistas acceden desde su propio teléfono o computadora.
 | Dominio propio | USD 15 anuales |
 | **Total** | **USD 0 a 45 mensuales según el volumen** |
 
-El volumen previsto —418 unidades, 11 consorcios, alrededor de 900 gastos y 70 reclamos mensuales—
+El volumen previsto (418 unidades, 11 consorcios, alrededor de 900 gastos y 70 reclamos mensuales)
 entra cómodamente en las capas gratuitas. El costo aparece recién al multiplicar por varias veces la
 cartera actual.
 
@@ -176,8 +172,6 @@ Todos los requerimientos funcionales del punto 4.1.1, agrupados en módulos:
 | Predicción de expensas y puntaje predictivo de morosidad | La organización no tiene histórico digitalizado suficiente para entrenar y validar un modelo. Queda como evolución posterior, una vez acumulados 18 a 24 meses de datos en el sistema |
 | Múltiples idiomas | La cartera y el mercado objetivo son de habla hispana |
 | Conciliación bancaria automática | Depende de convenios de acceso a extractos por consorcio |
-
----
 
 ## 4.3 Alternativa B — Cliente web independiente con servicio de aplicación propio sobre servidor dedicado
 
@@ -240,11 +234,9 @@ infraestructura fuera del horario laboral.
 
 ### Funciones incluidas y excluidas
 
-Idénticas a las de la alternativa A. **La diferencia entre las alternativas no es funcional sino
-arquitectónica y operativa**, lo cual es deliberado: comparar dos alternativas con distinto alcance
+Idénticas a las de la alternativa A. **Las alternativas se diferencian en arquitectura y operación, no en
+funciones**, y es deliberado: comparar dos alternativas con distinto alcance
 funcional impediría decidir con criterio, porque se estaría eligiendo qué hacer y no cómo hacerlo.
-
----
 
 ## 4.4 Comparación de las alternativas
 
@@ -285,8 +277,8 @@ académicos fijos. Escala de calificación: 1 a 5, donde 5 es mejor.
 ### 4.4.3 Análisis de sensibilidad
 
 La ventaja de A no depende de la ponderación elegida. Incluso llevando el peso de "control del
-entorno y de los datos" al 30 % —el escenario más favorable a B, que supondría una exigencia de
-radicación local de los datos— y repartiendo la diferencia proporcionalmente, A conserva la ventaja:
+entorno y de los datos" al 30 % (el escenario más favorable a B, que supondría una exigencia de
+radicación local de los datos) y repartiendo la diferencia proporcionalmente, A conserva la ventaja:
 **3,95 contra 3,50**. B solo superaría a A si apareciera una restricción normativa dura de radicación
 de datos en territorio nacional, que hoy no existe para este dominio.
 
@@ -295,8 +287,6 @@ de datos en territorio nacional, que hoy no existe para este dominio.
 La alternativa A es la recomendada. La justificación formal, incluyendo el estudio de factibilidad
 completo, corresponde al punto 5 de la segunda entrega; aquí solo se anticipa el resultado de la
 comparación.
-
----
 
 ## 4.5 Diagrama de Gantt preliminar
 
@@ -395,8 +385,6 @@ El camino crítico atraviesa: análisis de datos y modelo → diseño de arquite
 iteración 2 → iteración 3 → pruebas integrales → ajustes finales del prototipo. La liquidación de
 expensas (iteración 2) es la actividad de mayor riesgo de desvío: concentra la lógica de negocio más
 compleja del sistema y todo lo posterior depende de que esté correcta. Se trata en el punto 11.
-
----
 
 ## Referencias
 

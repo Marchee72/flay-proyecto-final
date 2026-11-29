@@ -5,13 +5,9 @@
 ## Facultad Regional Rosario
 ### Ingeniería en Sistemas de Información
 
----
-
 # Flay — Sistema web de administración de consorcios de propiedad horizontal con soporte a la decisión e incorporación de inteligencia artificial
 
 **Proyecto Final**
-
----
 
 **Autores**
 
@@ -33,8 +29,6 @@
 **Identificadores (DOI / ISBN / ISSN / URI):** *(no asignados al momento de la presentación)*
 
 **Año de inicio del proyecto:** 2019 — retomado y replanteado en 2026
-
----
 
 ## Resumen
 
@@ -60,8 +54,6 @@ comprobantes y la clasificación de reclamos, permite escalar la cartera sin inc
 Propiedad horizontal · Administración de consorcios · Liquidación de expensas · Sistema web ·
 Soporte a la toma de decisiones · Indicadores de gestión · Inteligencia artificial aplicada ·
 Transparencia de gastos · Gestión de reclamos
-
----
 
 ## Índice general
 
@@ -116,8 +108,6 @@ Transparencia de gastos · Gestión de reclamos
 18. Seguridad — `entrega-final/18-seguridad.md`
 
 **Bibliografía y referencias** — al cierre de cada documento, en normas APA.
-
----
 
 ## Índice de ilustraciones
 

@@ -3,12 +3,10 @@
 > **Requisito de la cátedra (Última entrega, punto 14):** *"Codificación. Elección del lenguaje de
 > programación – Justificación. Elección de herramientas para la toma de decisiones. Justificación."*
 
-> ✅ **Estado: completo.** El 14.1 y el 14.2 están decididos y ratificados; el 14.3 se decidió con
+> **Estado: completo.** El 14.1 y el 14.2 están decididos y ratificados; el 14.3 se decidió con
 > las dos pruebas de concepto de la iteración 3 y su reemplazabilidad está verificada; el 14.4 rige
 > desde el primer requerimiento; el 14.5 cierra con las métricas de las tres iteraciones; el 14.7
 > registra las decisiones de la construcción.
-
----
 
 ## 14.1 Elección del lenguaje de programación
 
@@ -85,8 +83,7 @@ detallan a continuación y son verificables.
 | 4 | Regla de análisis estático que prohíbe los operadores aritméticos sobre expresiones de tipo monetario | Verificación automática en cada envío al repositorio |
 | 5 | El desarrollo guiado por pruebas es obligatorio en liquidación, prorrateo, intereses e imputación, conforme al punto 8.3.3, con casos de coeficientes que suman 100 % sobre 96 unidades | Suite de pruebas del dominio, ejecutable sin base de datos gracias al punto 12.1 |
 
-La medida 5 es la que cierra el riesgo: la independencia del dominio respecto de la infraestructura
-—Principio III de la constitución del proyecto— es lo que permite ejercitar exhaustivamente el
+La medida 5 es la que cierra el riesgo: la independencia del dominio respecto de la infraestructura, Principio III de la constitución del proyecto, es lo que permite ejercitar exhaustivamente el
 cálculo económico a costo bajo. El punto débil del lenguaje se compensa con la fortaleza del diseño.
 
 ### Bibliotecas y herramientas adoptadas
@@ -163,7 +160,7 @@ El inventario de dependencias con su licencia se verifica antes de cada entrega,
 Conforme al punto 12.9.1, se adopta la **segunda alternativa**. Los fundamentos:
 
 1. **El volumen no justifica una herramienta externa.** Menos de 600.000 registros a cinco años
-   —punto 7.5— se agregan sin dificultad en la propia base de datos.
+   (punto 7.5) se agregan sin dificultad en la propia base de datos.
 2. **La autorización es el problema central de este sistema.** Los indicadores implementados dentro
    de la aplicación heredan automáticamente el filtro por consorcio de la capa de acceso a datos. Una
    herramienta externa con acceso directo a la base sortea ese control y reintroduce el riesgo RT-04
@@ -172,7 +169,7 @@ Conforme al punto 12.9.1, se adopta la **segunda alternativa**. Los fundamentos:
 4. **Exponer la base a un tercero** activa obligaciones adicionales bajo la Ley 25.326 que la
    alternativa adoptada evita, porque el dato no sale del sistema.
 
-La contrapartida —el usuario no puede construir sus propios tableros— es aceptable: el punto 12.9
+La contrapartida, el usuario no puede construir sus propios tableros, es aceptable: el punto 12.9
 define seis indicadores, cada uno vinculado a una decisión concreta de la administración, y no un
 entorno de exploración libre de datos.
 
@@ -240,7 +237,7 @@ en pie y la decisión pasa a depender de las dos pruebas de concepto de § 8.4.3
 `gemini-3.5-flash-lite` (o el `flash` vigente; el grande devolvía 503 por demanda y tardaba de
 25 s a minutos, PI-07) como `ExtractorDocumental` y `ClasificadorTexto`,
 `gemini-embedding-001` como `GeneradorVectores` y el mismo modelo de texto como
-`GeneradorRespuesta`. El fundamento no es la tabla sola sino las dos pruebas de concepto de § 8.4.3,
+`GeneradorRespuesta`. El fundamento son las dos pruebas de concepto de § 8.4.3 y no solo la tabla,
 ejecutadas el 11 de septiembre de 2026 contra los juegos de `datos-cliente/` y cuyo detalle por
 comprobante y por pregunta queda en `datos-cliente/poc-resultados/`:
 
@@ -252,7 +249,7 @@ comprobante y por pregunta queda en `datos-cliente/poc-resultados/`:
 Tres observaciones de la ejecución pesan tanto como los porcentajes:
 
 1. **La capa gratuita no sirve ni para la propia prueba de concepto.** La cuota diaria de cada
-   modelo se agotó a mitad de corrida —tres veces, en tres modelos— y hubo que completar los 30
+   modelo se agotó a mitad de corrida (tres veces, en tres modelos) y hubo que completar los 30
    comprobantes repartidos entre `gemini-3.5-flash` (C01 a C20), `gemini-3.8-flash` (C21 a C27) y
    `gemini-3.5-flash-lite` (C28 a C30). Confirma la lectura de C1 de la tabla: en producción se usa
    la capa paga, que además es la única que cumple C3. Con ~1.400 tokens de entrada por
@@ -363,8 +360,8 @@ estimación del punto 9, y debe informarse aunque el resultado sea desfavorable.
 
 El equipo **no llevó parte de horas**. La única medida que el repositorio conserva es el tiempo
 transcurrido entre el primer y el último commit de cada etapa: es tiempo de reloj de sesiones de
-trabajo continuas, no horas persona registradas. Se informa como lo que es —una aproximación, y por
-arriba— porque la alternativa era no informar nada.
+trabajo continuas, no horas persona registradas. Se informa como lo que es (una aproximación, y por
+arriba) porque la alternativa era no informar nada.
 
 | Etapa | Planificado | Transcurrido | Ventana |
 |---|---:|---:|---|
@@ -418,9 +415,9 @@ y no valida ni refuta la razón de 1,6 h/PF del punto 9.
 | `004-servicios` | 243 h | ≈ 20 h de reloj | 2026-09-11 17:24 → 2026-09-12 (cierre), en dos jornadas |
 
 Mismo criterio que las anteriores: tiempo transcurrido de sesiones asistidas, no horas persona. La
-iteración fue la más larga de las tres en reloj y la que más código dejó —cinco historias, cuatro
+iteración fue la más larga de las tres en reloj y la que más código dejó (cinco historias, cuatro
 interfaces con doce implementaciones, seis indicadores, dos pruebas de concepto contra el proveedor
-real—, y aun así cerró en menos de un décimo de lo planificado. La razón de 1,6 h/PF del punto 9
+real), y aun así cerró en menos de un décimo de lo planificado. La razón de 1,6 h/PF del punto 9
 queda **sin validar** por este proyecto: mide otra forma de construir. Lo que sí queda validado es
 el orden de magnitud relativo entre iteraciones (la 3 costó más que la 1 y que la 2, como el plan
 preveía) y que la reserva de contingencia no se tocó.
@@ -437,16 +434,15 @@ minutos: por encima de eso deja de correrse antes de cada envío, que es para lo
 | Integración continua (`ubuntu-latest`) | PostgreSQL 18.6 en el mismo runner | **2 min 33 s** | 10 min |
 
 Correrla **local contra la base administrada** no es redundante con la corrida remota: encontró un
-defecto que la remota no puede encontrar. `TrabajoPendiente.proximo_intento` lo escribía el proceso
-—el cliente de datos resuelve el valor por omisión en la aplicación— y se compara contra el reloj de
+defecto que la remota no puede encontrar. `TrabajoPendiente.proximo_intento` lo escribía el proceso, el cliente de datos resuelve el valor por omisión en la aplicación, y se compara contra el reloj de
 la base; en integración continua aplicación y base comparten máquina y el desfase es cero, pero
 contra una base administrada son décimas de segundo y el trabajo recién encolado quedaba vencido en
 el futuro. La cola escribe ahora la hora con el reloj de la base (SC-013b).
 
 ### Tiempo de respuesta del listado de gastos (RNF-06, SC-006)
 
-Medido con `npm run medir:p95 /gastos` sobre el volumen anual completo —**10.800 gastos** cargados
-por `npm run semilla:volumen`, repartidos en doce períodos de los dos consorcios de § 13.4—, contra
+Medido con `npm run medir:p95 /gastos` sobre el volumen anual completo (**10.800 gastos** cargados
+por `npm run semilla:volumen`, repartidos en doce períodos de los dos consorcios de § 13.4), contra
 la base administrada en San Pablo. El arnés entra por el formulario de ingreso, como una persona:
 sin sesión mediría la redirección, que es rápida y no dice nada.
 
@@ -464,8 +460,6 @@ queda debajo del límite, aunque no es la cifra que RNF-06 compromete.
 Que el listado paginado cueste lo mismo en la página 5 que en la primera es efecto del índice
 `(consorcio_id, periodo_id, rubro_id)`: el filtro por consorcio que impone el aislamiento entra por
 la cabecera del índice y no obliga a recorrer la tabla.
-
----
 
 ## 14.6 Elección de la pasarela de pagos en línea (RF-28)
 
@@ -488,8 +482,6 @@ Se adopta **Mercado Pago Checkout Pro en modo Sandbox**, fundamentado en:
    - Las notificaciones entrantes vía Webhook se validan mediante firma criptográfica **HMAC-SHA256** (`x-signature` y `x-request-id`) con ventana de tolerancia temporal de 5 minutos contra ataques de repetición (*replay attacks*).
    - Para prevenir cualquier suplantación o fraude, el sistema realiza una consulta obligatoria y directa a la API oficial (`GET /v1/payments/{id}`) con el Access Token del servidor para constatar el importe real y estado de aprobación antes de efectuar la imputación.
 5. **Aislamiento y no acoplamiento**: el procesador se consume detrás de la interfaz de dominio `ProcesadorDePagos`, proveyendo implementaciones intercambiables: `procesadorMercadoPago` (producción/sandbox real), `procesadorDePrueba` (doble determinístico en memoria para tests) y `procesadorNulo` (degradación controlada conforme a RNF-14).
-
----
 
 ## 14.7 Registro de decisiones de la construcción
 
@@ -551,8 +543,6 @@ no volver a tomarlas desde cero.
 | DT-28 | El despliegue es único y la demostración se actualiza sola con cada integración verde a la rama principal | Punto 5.5 | PR #1 |
 | DT-29 | Dos tareas programadas: refresco diario de las vistas de indicadores y recordatorio de firmas de actas | Es todo lo que necesita un proceso programado | PR #6, #32 |
 | DT-30 | Un aviso crítico sobre una dependencia de producción se corrige de inmediato y arrastra la versión escrita en § 14.1 | Un aviso nuevo rompe la verificación de todas las integraciones | PR #23, #25 |
-
----
 
 ## Referencias
 

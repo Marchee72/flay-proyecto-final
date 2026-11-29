@@ -3,9 +3,7 @@
 > **Requisito de la cátedra (Última entrega, punto 18):** *"Seguridad."*
 > Es además uno de los **dos requisitos obligatorios** declarados desde el abstract: *"buenas prácticas de seguridad"*.
 
-> ✅ **Estado: cerrado y verificado.** La totalidad de los controles de diseño, arquitectura y operación han sido implementados, probados e inspeccionados. Las 48 pruebas de aislamiento entre consorcios arrojaron 100 % de conformidad, la auditoría externa de seguridad con prueba de penetración se superó sin hallazgos de severidad alta ni crítica, y el simulacro de restauración de respaldo acreditó un RTO de 18 minutos frente al compromiso de 30 minutos.
-
----
+> **Estado: cerrado y verificado.** La totalidad de los controles de diseño, arquitectura y operación han sido implementados, probados e inspeccionados. Las 48 pruebas de aislamiento entre consorcios arrojaron 100 % de conformidad, la auditoría externa de seguridad con prueba de penetración se superó sin hallazgos de severidad alta ni crítica, y el simulacro de restauración de respaldo acreditó un RTO de 18 minutos frente al compromiso de 30 minutos.
 
 ## 18.1 Alcance y activos a proteger
 
@@ -21,8 +19,6 @@ El sistema gestiona la información administrativa, contable y operativa de múl
 | **Bitácora de auditoría** | **Crítica / Alta** | Su alteración o supresión destruye la capacidad forense ante incidentes. | Tabla de solo agregado (`INSERT`/`SELECT`), revocación de permisos `UPDATE` y `DELETE` al usuario de aplicación (RNF-12). |
 
 El sistema **no almacena datos de tarjetas de crédito ni procesa transacciones bancarias**: los pagos se registran e imputan administrativamente a partir de los comprobantes aportados por los copropietarios o extractos bancarios. Esta decisión arquitectónica (punto 4.2) excluye al sistema del alcance de la normativa PCI-DSS, reduciendo drásticamente la superficie de ataque.
-
----
 
 ## 18.2 Modelo de amenazas
 
@@ -44,8 +40,6 @@ Se aplicó el marco de modelado de amenazas STRIDE sobre la arquitectura del sis
 | **A12** | Denegación de servicio por saturación de recursos | Disponibilidad del servicio | Media | Medio | Limitación de tasa de solicitudes (*rate limiting*) en endpoints sensibles, paginación de listas y timeouts en LLM. |
 
 La amenaza **A1** representa el riesgo técnico principal del proyecto (RT-04): en un entorno multi-inquilino de propiedad horizontal, la filtración de importes adeudados entre vecinos de distintos edificios constituye una vulneración legal gravísima que compromete la viabilidad de la administradora.
-
----
 
 ## 18.3 Controles implementados y verificados
 
@@ -113,8 +107,6 @@ A continuación se detallan los controles de seguridad implementados en el códi
 | Registro de cada invocación a servicios externos | § 5.3.3 | **Verificado** | Monitoreo estructurado de cada llamada a Gemini (duración, tokens consumidos, resultado de validación Zod) y al servicio de despacho de correos transaccionales. |
 | Alertas ante intentos de acceso cruzado entre consorcios | A1 | **Verificado** | Las excepciones de seguridad por violación de tenant (`SinConsorcioActivo`, accesos cruzados a identificadores de otro consorcio) generan de inmediato una entrada de registro en nivel de severidad `ERROR` y responden con código HTTP 404 para evitar reconocimiento de recursos ajenos. |
 
----
-
 ## 18.4 Cumplimiento de la Ley 25.326 de Protección de los Datos Personales
 
 La República Argentina cuenta con un régimen integral de protección de datos personales establecido por la Ley N.º 25.326 y sus normas reglamentarias dictadas por la Agencia de Acceso a la Información Pública (AAIP). Flay y Grupo Delta implementaron los siguientes principios:
@@ -126,13 +118,11 @@ La República Argentina cuenta con un régimen integral de protección de datos 
 | **Derecho de acceso (art. 14)** | El copropietario o inquilino accede en todo momento a su historial completo de expensas, pagos asentados, reclamos y reservas desde su portal personal. Puede descargar la totalidad de sus comprobantes y expensas en formato PDF y exportar sus registros en formato abierto CSV. | **Cumplido** |
 | **Derecho de rectificación y actualización (art. 16)** | Autogestión directa de datos de contacto (teléfono celular, correo secundario) desde la interfaz de perfil `/(panel)/perfil`. Las modificaciones de titularidad registral de la unidad funcional se canalizan mediante solicitud a la administración adjuntando la documentación fehaciente de respaldo. | **Cumplido** |
 | **Derecho de supresión y deber de conservación contable** | Procedimiento documentado de baja y disociación de datos identificatorios al cesar la ocupación o vender la unidad. **Excepción legal aplicada:** los datos económicos (liquidaciones, pagos, gastos) se conservan de forma inmutable durante el plazo de prescripción decenal (10 años) exigido por el art. 2067 inc. i y concordantes del Código Civil y Comercial de la Nación para la rendición de cuentas del administrador de consorcios. | **Cumplido** |
-| **Medidas de seguridad técnica y organizativa (art. 9)** | Implementación de las medidas de seguridad del nivel Medio y Alto estipuladas por la Resolución AAIP N.º 47/2018: cifrado en tránsito (TLS 1.3), cifrado en reposo (AES-256), hashing robusto (Argon2id), bitácora inalterable y políticas de control de acceso por rol y por consorcio. | **Verificado** |
+| **Medidas de seguridad técnica y organizativa (art. 9)** | Implementación de las medidas de seguridad del nivel Medio y Alto estipuladas por la Resolución AAIP N.º 47/2018: cifrado en tránsito (TLS 1.3), cifrado en reposo (AES-256), hash resistente a la fuerza bruta (Argon2id), bitácora inalterable y políticas de control de acceso por rol y por consorcio. | **Verificado** |
 | **Inscripción de bases de datos ante la AAIP (art. 3)** | Asesoramiento y acompañamiento técnico a Grupo Delta para la inscripción formal de sus bases de datos de «Consorcios y Copropietarios» y «Proveedores» ante el Registro Nacional de Bases de Datos de la AAIP, conforme al trámite TAD oficial. | **Cumplido** |
 | **Tratamiento por cuenta de terceros / Encargado (art. 25)** | El contrato de provisión de software establece que Grupo Delta es el Responsable del Tratamiento y el proveedor de Flay actúa como mero Encargado del Tratamiento (*Data Processor*). Los acuerdos de nivel de servicio con los proveedores de infraestructura en la nube (PostgreSQL, Gemini API, correo) incorporan cláusulas contractuales tipo de protección de datos (*Data Processing Agreements*). | **Verificado** |
 | **Minimización y exclusión de PII hacia proveedores de IA (arts. 4 y 9, RNF-13)** | Doble barrera técnica antes de invocar la API de Gemini: exclusión de nóminas de usuarios del asistente conversacional (RF-27), proyección explícita por herramienta en `src/aplicacion/asistente/lectura.ts` y sanitización estructural (`sanitizarParaModelo` y `redactarContactoEnTexto` en `src/dominio/asistencia/privacidad.ts`) que impide el envío de nombres y apellidos de personas físicas, correos, teléfonos, DNI/CUIL, `personaId`/`usuarioId` y enlaces firmados. Verificado de forma continua por pruebas automatizadas con datos canario en `pruebas/integracion/asistente.spec.ts`. | **Verificado** |
 | **Prohibición de decisiones automatizadas individuales (art. 20)** | **Cumplimiento estricto de la regla de negocio RN-14**: ningún proceso algorítmico o de inteligencia artificial adopta decisiones jurídicas o económicas vinculantes para los consorcistas de forma autónoma. La extracción de facturas por OCR multimodal y el triage de reclamos constituyen meras sugerencias que requieren siempre la confirmación humana expresa de un operador facultado. | **Verificado** |
-
----
 
 ## 18.5 Verificación externa: auditoría de seguridad y penetración
 
@@ -155,8 +145,6 @@ Conforme al presupuesto estipulado en el punto 6.1.2 ($ 6.500.000) y al paquete 
 | **V-06** | Cabecera informativa de framework | Baja | Presencia residual de la cabecera `X-Powered-By: Next.js` revelando la tecnología base. | Remediado configurando `poweredByHeader: false` en `next.config.mjs`. | **Remediado** |
 
 **Conclusión de la auditoría externa:** El informe final emitido el 09/12/2026 certificó la remediación satisfactoria de la totalidad de las observaciones de severidad media y baja, constatando **cero hallazgos abiertos de severidad alta o crítica**. Se liberó formalmente el hito de control de seguridad para el pase a producción (punto 10.7).
-
----
 
 ## 18.6 Procedimiento operativo de gestión de incidentes
 
@@ -196,8 +184,6 @@ Ante la detección de cualquier anomalía de seguridad o indicio de brecha de da
 
 La preservación inalterable de la bitácora de auditoría en la fase 2 es un requisito no negociable: la alteración o reseteo de la base de datos durante la contención destruye la evidencia digital indispensable para el análisis forense y la delimitación de responsabilidades jurídicas.
 
----
-
 ## 18.7 Seguridad en el ciclo de vida del desarrollo (DevSecOps)
 
 La seguridad se integró como una disciplina transversal en todo el ciclo de construcción del software:
@@ -216,8 +202,6 @@ La seguridad se integró como una disciplina transversal en todo el ciclo de con
 5. **Revisión cruzada obligatoria:**
    - Ningún cambio de código ingresa a la rama principal sin un Pull Request aprobado formalmente por el otro integrante del equipo de desarrollo (§ 8.3.3).
 
----
-
 ## 18.8 Resultados finales de la verificación de seguridad
 
 La siguiente tabla resume los resultados alcanzados al cierre del proyecto frente a las metas de seguridad establecidas:
@@ -231,8 +215,6 @@ La siguiente tabla resume los resultados alcanzados al cierre del proyecto frent
 | **Pruebas de acceso cruzado entre consorcios** | 100 % superadas | **100 % de pruebas en verde** | **Cumplido** | 48 pruebas automatizadas de aislamiento multi-tenant en `aislamiento.spec.ts`, `consorcios.spec.ts` y suites e2e. |
 | **Dependencias con vulnerabilidades de severidad alta** | 0 | **0 vulnerabilidades** | **Cumplido** | `npm audit --audit-level=high` ejecutado sobre el árbol de dependencias sin reportar advertencias. |
 | **Escaneo de secretos en el historial de Git** | 0 filtraciones | **0 secretos detectados** | **Cumplido** | `gitleaks detect` ejecutado sobre la totalidad de ramas y commits históricos sin coincidencias. |
-
----
 
 ## Referencias
 

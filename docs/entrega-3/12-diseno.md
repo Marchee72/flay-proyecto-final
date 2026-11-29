@@ -2,8 +2,6 @@
 
 > **Requisito de la cátedra (3° Entrega, punto 12):** *"Diseño."*
 
----
-
 ## 1. Arquitectura de la solución
 
 ### 1.1 Estilo arquitectónico
@@ -12,7 +10,7 @@ Se adopta una **arquitectura en capas dentro de un despliegue único**, sobre el
 definido en la alternativa A del punto 4.2. La decisión de no distribuir el sistema en servicios
 independientes es deliberada y responde al punto 5.5: un equipo de dos personas sin capacidad de
 operación de infraestructura no debe multiplicar las unidades a desplegar y monitorear. La separación
-que importa —la lógica de negocio aislada de la interfaz y del acceso a datos— se logra por capas, no
+que importa, la lógica de negocio aislada de la interfaz y del acceso a datos, se logra por capas, no
 por procesos.
 
 ```mermaid
@@ -60,8 +58,8 @@ flowchart TD
 | Infraestructura | Persistencia, almacenamiento de archivos, envío de correo, invocación de servicios externos | No decide nada del negocio |
 
 La regla de dependencia es unidireccional hacia el dominio: el dominio define las interfaces que
-necesita y la infraestructura las implementa. Esto es lo que hace verificable RNF-15 —el proveedor de
-servicios automáticos es reemplazable— y lo que permite probar la lógica de liquidación sin base de
+necesita y la infraestructura las implementa. Esto es lo que hace verificable RNF-15, el proveedor de
+servicios automáticos es reemplazable, y lo que permite probar la lógica de liquidación sin base de
 datos, tal como exige el desarrollo guiado por pruebas del punto 8.3.3.
 
 ### 1.3 Decisiones de arquitectura registradas
@@ -78,8 +76,6 @@ datos, tal como exige el desarrollo guiado por pruebas del punto 8.3.3.
 | 8 | Todo trabajo diferido pasa por una única cola persistente con reintentos y espera creciente: documentos, avisos, extracción de comprobantes, clasificación de reclamos, indexación de documentos, lectura de configuración, borrador del acta y conciliación de pagos | Un proceso aparte por tipo de trabajo, o ejecutar en el pedido del usuario | Una falla o demora de un servicio externo no puede bloquear la pantalla ni perder el trabajo (RNF-14); es lo más simple que opera un equipo de dos personas |
 | 9 | Los avisos de la sala de asamblea viajan por un canal de tiempo real **sin datos**; cada pantalla relee con sus propios permisos | Enviar los resultados por el canal | Nada de la asamblea pasa por un tercero y el canal no puede filtrar lo que no transporta; si cae, la sala vuelve a consultar cada pocos segundos (RNF-14) |
 | 10 | Ningún dato personal identificatorio sale hacia los proveedores de inteligencia artificial: toda lectura del asistente pasa por una proyección explícita y una sanitización, y las nóminas de personas quedan fuera del chat | Confiar en que el proveedor no los retenga | RNF-13 y Ley 25.326; se verifica con pruebas que buscan datos personales plantados |
-
----
 
 ## 2. Modelo de despliegue
 
@@ -124,8 +120,6 @@ flowchart LR
 | Recálculo de vistas de indicadores | Diario, de madrugada | RF-21 a RF-25 |
 | Verificación de la copia de respaldo | Diaria | RNF-09 |
 
----
-
 ## 3. Modelo físico de datos
 
 El modelo lógico del punto 7 se materializa con las siguientes decisiones físicas:
@@ -143,8 +137,6 @@ El modelo lógico del punto 7 se materializa con las siguientes decisiones físi
 | Vistas materializadas para los indicadores, refrescadas de madrugada | RNF-06 sobre el panel |
 
 Los índices previstos figuran en el punto 7.6 y las vistas de apoyo en el 7.7.
-
----
 
 ## 4. Casos de uso
 
@@ -326,7 +318,7 @@ Es el caso de uso central del sistema y el de mayor riesgo según el punto 11.
 4. El sistema notifica al administrador y al operador del consorcio.
 5. El consorcista consulta el estado y el historial en cualquier momento.
 
-**Reglas aplicadas:** RN-11 —el reclamo siempre tiene estado, y responsable asignado fuera del estado inicial— y RN-15.
+**Reglas aplicadas:** RN-11 (el reclamo siempre tiene estado, y responsable asignado fuera del estado inicial) y RN-15.
 
 **Flujos alternativos**
 
@@ -431,7 +423,6 @@ la cola, a propósito.
 usan la pantalla y el bloqueo. Un intento abierto se reutiliza solo si pide el mismo importe y vence a más
 tardar al fin del día del tramo vigente, para que la preferencia nunca cobre un monto viejo.
 
-
 ### 4.8 CU-20 — Conducir la asamblea y votar
 
 Es el caso de uso central de las asambleas: la reunión es presencial y el sistema acompaña la sala
@@ -476,8 +467,6 @@ y CU-22 (oponerse) lo rodean.
 | 6a | Con la regla de la totalidad, lo aprueban los presentes pero no el total | El punto queda provisorio, se notifica a los ausentes y corre el plazo de oposición (RN-21, CU-22) |
 | 6b | Opción múltiple sin una opción ganadora en los dos cómputos, o con empate | El punto queda sin decisión |
 | 7a | Quien dirige se desconecta | Otro miembro del consejo, o la administración invitada, toma la dirección; los votos no se pierden |
-
----
 
 ### 4.9 CU-23 — Configurar vencimientos y recargos
 
@@ -628,8 +617,6 @@ Las seis pantallas que se validan con el cliente en el paquete 2.5 del punto 10.
 La confirmación en dos pasos de la liquidación responde a RN-06: es una operación que no se deshace
 sin dejar rastro, y la interfaz debe reflejar esa gravedad.
 
----
-
 ## 6. Diseño de la lógica de liquidación
 
 Es el componente de mayor riesgo (RT-01) y por eso se diseña con detalle.
@@ -707,8 +694,6 @@ recargo un lugar, vive en un solo módulo del dominio.
 | Las filas de detalle e intereses se escriben por lote dentro de la transacción | La transacción tiene un tope de 5 segundos y cien altas de a una contra una base remota son cien viajes de red |
 | El recargo es derivado y no se persiste en el total | Si dependiera de un valor guardado, un pago o un cambio de fecha lo dejarían desactualizado |
 
----
-
 ## 7. Diseño de notificaciones y procesos programados
 
 | Notificación | Disparador | Destinatarios | Requerimiento |
@@ -725,8 +710,6 @@ recargo un lugar, vive en un solo módulo del dominio.
 El envío es asincrónico: se persiste la notificación en estado pendiente y una tarea programada la
 despacha, reintentando ante fallas. Una falla del servicio de correo no debe hacer fallar la
 liquidación, que es la operación que importa.
-
----
 
 ## 8. Diseño del módulo de asistencia automática
 
@@ -773,8 +756,8 @@ flowchart TD
     AD --> EXT["Servicio externo"]
 ```
 
-La existencia de tres implementaciones por interfaz —la real, la determinística para pruebas y la
-nula para degradación— es lo que hace que RNF-14 y RNF-15 sean propiedades del diseño y no promesas.
+La existencia de tres implementaciones por interfaz (la real, la determinística para pruebas y la
+nula para degradación) es lo que hace que RNF-14 y RNF-15 sean propiedades del diseño y no promesas.
 
 ### 8.3 Función 1 — Extracción asistida de comprobantes
 
@@ -848,8 +831,6 @@ La fundamentación obligatoria es la decisión de diseño más importante de est
 donde la respuesta puede versar sobre obligaciones económicas de una persona, una afirmación sin
 respaldo documental es un daño, no una comodidad.
 
----
-
 ## 9. Módulo de indicadores para la toma de decisiones
 
 > Este módulo satisface el **requisito obligatorio** de la cátedra: *"herramientas de análisis de la
@@ -862,7 +843,7 @@ Los indicadores se construyen **exclusivamente con datos generados por la operac
 hay carga manual de datos para el tablero ni fuentes externas. Se implementan como vistas agregadas
 en la base de datos, refrescadas de madrugada, y se presentan con gráficos en la aplicación. Se
 descartó integrar una herramienta externa de inteligencia de negocios porque el volumen no lo
-justifica —punto 7.5, menos de 600.000 registros a cinco años— y porque agregaría un servicio más a
+justifica (punto 7.5, menos de 600.000 registros a cinco años) y porque agregaría un servicio más a
 operar, contra el criterio del punto 5.5.
 
 **Cada indicador responde a una decisión concreta.** Un indicador que no cambia ninguna decisión es
@@ -953,8 +934,6 @@ distorsionan el promedio y ocultan el comportamiento habitual.
 Con I-3 e I-4 la organización pasa de tener 5 de 7 objetivos secundarios medibles a tener los 7, que
 es exactamente la meta declarada en OBJ-4.
 
----
-
 ## 10. Matriz de trazabilidad
 
 Verificación de que cada requerimiento tiene diseño y de que ningún objetivo quedó sin cobertura.
@@ -1019,8 +998,6 @@ Verificación de que cada requerimiento tiene diseño y de que ningún objetivo 
 
 **Ningún objetivo del punto 3 quedó sin requerimiento, y ningún requerimiento del punto 4 quedó sin
 diseño.**
-
----
 
 ## 11. Seguridad del diseño
 
@@ -1095,8 +1072,6 @@ La auditoría de seguridad contratada en el punto 6.1.2 cubre, en este orden de 
 5. Las diez categorías de riesgo más frecuentes en aplicaciones web.
 
 Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito del punto 10.7.
-
----
 
 ## Referencias
 

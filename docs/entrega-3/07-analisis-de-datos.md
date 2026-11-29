@@ -2,13 +2,11 @@
 
 > **Requisito de la cátedra (3° Entrega, punto 7):** *"Análisis de datos."*
 
----
-
 ## 7.1 Alcance y punto de partida
 
 El modelo de datos que se presenta reemplaza al elaborado en la revisión anterior del proyecto, que
 resultaba insuficiente frente a los requerimientos del punto 4. El modelo previo contenía siete
-entidades —administrador, edificio, departamento, inquilino, incidencia, gastos y expensa— con tres
+entidades (administrador, edificio, departamento, inquilino, incidencia, gastos y expensa) con tres
 deficiencias que impedían satisfacer los requerimientos actuales:
 
 | Deficiencia del modelo anterior | Consecuencia | Corrección adoptada |
@@ -762,8 +760,6 @@ reglamentaria del consorcio, los agregados de asambleas (sin personas ni votos i
 consultas operativas del asistente conversacional (RF-27) restringidas a designaciones de unidad
 funcional, estados, fechas e importes. Ninguno de estos flujos recibe nombres y apellidos de
 personas físicas, correos electrónicos, teléfonos, documentos de identidad ni nóminas de usuarios.
-
----
 
 ## Referencias
 

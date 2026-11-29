@@ -2,8 +2,6 @@
 
 > **Requisito de la cátedra (3° Entrega, punto 9):** *"Cálculo del tamaño del sistema."*
 
----
-
 ## 9.1 Método adoptado
 
 Se aplica **Análisis de Puntos de Función** según el método IFPUG. Los fundamentos de la elección:
@@ -28,8 +26,6 @@ El conteo es de tipo **proyecto de desarrollo**, sobre la totalidad de la funcio
 La complejidad de cada componente se determina cruzando la cantidad de tipos de registro (RET) y
 tipos de dato elementales (DET) para los archivos, y la cantidad de archivos referenciados (FTR) y
 DET para las transacciones, según las tablas estándar del método.
-
----
 
 ## 9.2 Conteo de archivos lógicos internos (ILF)
 
@@ -56,8 +52,8 @@ DET para las transacciones, según las tablas estándar del método.
 **Subtotal EIF: 0 puntos de función.**
 
 El sistema no lee ningún grupo lógico de datos mantenido por otra aplicación. Los servicios externos
-que consume —correo transaccional, almacenamiento de objetos y servicios de procesamiento
-automático— son servicios de proceso, no archivos de datos: no se recupera de ellos información
+que consume (correo transaccional, almacenamiento de objetos y servicios de procesamiento
+automático) son servicios de proceso, no archivos de datos: no se recupera de ellos información
 persistente que otra aplicación mantenga. Contabilizarlos como EIF sería un error de aplicación del
 método.
 
@@ -189,8 +185,7 @@ sistema de gestión administrativa cuyo trabajo principal es registrar y mantene
 
 ## 9.8 Factor de ajuste
 
-Se evalúan las catorce características generales del sistema en una escala de 0 —sin influencia— a 5
-—influencia fuerte y permanente—.
+Se evalúan las catorce características generales del sistema en una escala de 0, sin influencia, a 5, influencia fuerte y permanente.
 
 | # | Característica general | Grado | Fundamento |
 |---:|---|:---:|---|
@@ -280,8 +275,8 @@ Esfuerzo = 584 PF × 1,6 h/PF = 934 horas
 
 **Una holgura del 5 % es inaceptable** para un proyecto con dos brechas técnicas identificadas en el
 punto 5.2.2, con fechas de entrega improrrogables y ejecutado por un equipo de dos personas que
-además cursa otras obligaciones. Cualquier desvío —una prueba de concepto que falla, una semana
-perdida por otra materia, un defecto en la liquidación— consume la holgura completa. La práctica
+además cursa otras obligaciones. Cualquier desvío (una prueba de concepto que falla, una semana
+perdida por otra materia, un defecto en la liquidación) consume la holgura completa. La práctica
 habitual sitúa la reserva de contingencia entre el 15 % y el 25 % del esfuerzo estimado.
 
 Este es el hallazgo principal del dimensionamiento y obliga a una decisión de alcance, que es
@@ -290,8 +285,7 @@ precisamente para lo que sirve calcular el tamaño antes de planificar.
 ## 9.11 Decisión de alcance
 
 Se difiere a una **fase posterior a la entrega académica** un conjunto de funcionalidades
-seleccionadas con tres criterios: que no formen parte de los requisitos obligatorios de la cátedra
-—soporte a la decisión y seguridad—, que no impidan operar el sistema, y que puedan resolverse
+seleccionadas con tres criterios: que no formen parte de los requisitos obligatorios de la cátedra, soporte a la decisión y seguridad, que no impidan operar el sistema, y que puedan resolverse
 transitoriamente por vía manual o de soporte.
 
 | # | Funcionalidad diferida | Tipo | PF | Cómo se resuelve mientras tanto |
@@ -397,12 +391,10 @@ Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 
 La estimación preliminar subestimaba el esfuerzo en un 42,6 % respecto del alcance completo. El
 desvío se concentra en tres áreas que el juicio experto tiende a minimizar: la cantidad de
-transacciones de mantenimiento —que individualmente parecen triviales pero suman 201 puntos de
-función—, la complejidad de las salidas con lógica de derivación, y el peso de las funciones
+transacciones de mantenimiento, que individualmente parecen triviales pero suman 201 puntos de
+función, la complejidad de las salidas con lógica de derivación, y el peso de las funciones
 asistidas. Esta comparación es la justificación empírica de por qué la consigna exige calcular el
 tamaño antes de elaborar el cronograma definitivo.
-
----
 
 ## Referencias
 

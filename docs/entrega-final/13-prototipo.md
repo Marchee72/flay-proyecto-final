@@ -3,10 +3,8 @@
 > **Requisito de la cátedra (Última entrega, punto 13):** *"Prototipo."*
 > **Fecha límite:** 18 de diciembre de 2026.
 
-> ✅ **Estado: completo.** Cerrado con la iteración 3 (etapa `004-servicios`). Cada módulo dice qué
+> **Estado: completo.** Cerrado con la iteración 3 (etapa `004-servicios`). Cada módulo dice qué
 > quedó construido, qué quedó diferido y qué difiere de lo diseñado (§ 13.7).
-
----
 
 ## 13.1 Naturaleza del prototipo
 
@@ -43,8 +41,8 @@ operativo, no una maqueta.
 
 ## 13.3 Alcance del prototipo entregado
 
-El alcance comprometido en el punto 9.11 —433 puntos de función sin ajustar, con 23 funcionalidades
-diferidas— está construido. De las diferidas, tres se construyeron igual porque una decisión de la
+El alcance comprometido en el punto 9.11 (433 puntos de función sin ajustar, con 23 funcionalidades
+diferidas) está construido. De las diferidas, tres se construyeron igual porque una decisión de la
 etapa las volvió baratas (§ 13.7); el resto sigue diferido con el paliativo que el punto 9.11
 enumera.
 
@@ -70,7 +68,7 @@ enumera.
 **Navegación con el consorcio como raíz** (2026-09-14, rama `005-navegacion`): doce de las trece
 secciones del lateral ya dependían del consorcio, pero el consorcio era un contexto implícito en una
 galleta. El rediseño (`docs/superpowers/specs/2026-09-13-navegacion-por-consorcio-design.md`) lo
-lleva a la ruta —`/consorcios/[id]/gastos`—, convierte la ficha de consorcio en un **resumen**
+lleva a la ruta, `/consorcios/[id]/gastos`, convierte la ficha de consorcio en un **resumen**
 (período abierto y vencimiento, gastos, morosidad, reclamos, últimos movimientos, contactos útiles),
 agrega **señales** a la lista de consorcios reusando `verPanel`, funde `/pendientes` en una
 **bandeja** global de lo que espera decisión, y agrupa el lateral en cuatro bloques. Las direcciones
@@ -167,7 +165,7 @@ Recorrido de `specs/002-nucleo/quickstart.md` § Recorrido manual, hecho el **20
 
 Lo que el ensayo encontró, y que ninguna prueba automática podía encontrar:
 
-1. **El entorno desplegado estaba incompleto.** No tenía secreto de sesión —ingresar devolvía 500—
+1. **El entorno desplegado estaba incompleto.** No tenía secreto de sesión, ingresar devolvía 500,
    ni almacén de objetos, así que no había forma de subir un comprobante. Nadie lo había notado
    porque hasta `001-andamiaje` no existía pantalla con sesión y la ruta de salud no la necesita.
    Ambas cosas quedaron configuradas el 2026-09-10; el flujo de verificación arrastraba el mismo
@@ -178,7 +176,7 @@ Lo que el ensayo encontró, y que ninguna prueba automática podía encontrar:
    reescribe; no es un defecto de lo construido, es un hueco del guion.
 3. **El paso 4 depende del correo.** El enlace para fijar la contraseña sólo viaja por correo, así
    que sin proveedor configurado no hay forma de entrar como la persona invitada. Es coherente con
-   FR-005 —no hay contraseña inicial fuera del enlace— y con RNF-14, pero deja el paso a medias
+   FR-005, no hay contraseña inicial fuera del enlace, y con RNF-14, pero deja el paso a medias
    hasta que la demostración tenga un servicio de correo.
 
 ## 13.4 Datos de demostración
@@ -320,8 +318,6 @@ modificación de espacio común (18: mismo formulario que el alta); a lo largo d
   de `CLAUDE.md` lo deja dicho.
 - Restauración de respaldo (PN-05) y revisión de mensajes por una persona ajena (PN-06) no se
   ejecutaron en esta entrega; ambas quedan como puerta de producción en § 18.
-
----
 
 ## Referencias
 

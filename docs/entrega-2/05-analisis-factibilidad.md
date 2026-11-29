@@ -4,8 +4,6 @@
 > operacional, factibilidad técnica, factibilidad legal, factibilidad económico-financiera (para la
 > empresa donde se implementará el sistema). Elección de una alternativa – Justificación."*
 
----
-
 ## 5.0 Convenciones de la evaluación
 
 | Parámetro | Valor adoptado |
@@ -20,8 +18,6 @@
 
 Todos los valores de partida provienen de la cuantificación del punto 2.7 y del relevamiento del
 punto 1.
-
----
 
 ## 5.1 Factibilidad operacional
 
@@ -41,7 +37,7 @@ el problema planteado.
 La barrera del último grupo se trata sin negarla: el sistema **no elimina los canales tradicionales**.
 La liquidación se sigue pudiendo imprimir para cartelera y enviar por correo electrónico, y el
 reclamo telefónico se sigue recibiendo, cargándolo la administrativa en el sistema en nombre del
-vecino. La adopción digital es la meta —OBJ-5, 70 % de las unidades— pero no es condición para que el
+vecino. La adopción digital es la meta (OBJ-5, 70 % de las unidades) pero no es condición para que el
 sistema funcione. Esto es lo que hace operacionalmente factible al proyecto: **el beneficio principal
 (ahorro de horas y trazabilidad) se obtiene aunque ningún consorcista se registre**, porque depende
 de que la administradora digitalice su proceso interno, no de que el vecino adopte la aplicación.
@@ -58,7 +54,7 @@ de que la administradora digitalice su proceso interno, no de que el vecino adop
 
 La resistencia identificada como media-alta en la liquidación es el punto operativo crítico: es el
 proceso más delicado y depende de una única persona (D5 del FODA). La estrategia de operación en
-paralelo tiene costo —duplica el trabajo durante dos meses— pero es la única forma de construir
+paralelo tiene costo, duplica el trabajo durante dos meses, pero es la única forma de construir
 confianza sobre un cálculo que involucra dinero de terceros.
 
 ### 5.1.3 Estructura de soporte
@@ -74,8 +70,6 @@ incorporación de perfiles nuevos, resuelve las cinco causas identificadas en el
 alcance declarado en 2.6, y su beneficio principal no está condicionado a la adopción por parte de
 los consorcistas. Las dos condiciones de éxito son la operación en paralelo de la liquidación durante
 la transición y la capacitación prevista en el punto 17.
-
----
 
 ## 5.2 Factibilidad técnica
 
@@ -138,8 +132,6 @@ el equipo cubre las competencias centrales. Las dos brechas identificadas se res
 distinta: la de búsqueda semántica con pruebas de concepto anticipadas, y la de administración de
 infraestructura solo evitándola, lo que constituye un argumento técnico a favor de la alternativa A.
 
----
-
 ## 5.3 Factibilidad legal
 
 ### 5.3.1 Marco normativo aplicable a la actividad administrada
@@ -172,8 +164,8 @@ porque su difusión indebida puede afectar la reputación crediticia de una pers
 **Sobre el listado de morosos.** El punto 1 registra que hoy circula informalmente y el proyecto
 original de 2019 lo incluía como funcionalidad abierta a los consorcistas. Se corrige ese criterio:
 la nómina nominada de deudores **solo es accesible al administrador y al consejo de propietarios en
-ejercicio de sus funciones**. Al conjunto de los consorcistas se les expone el dato agregado —monto
-total adeudado al consorcio y cantidad de unidades en mora— sin identificación de personas. Difundir
+ejercicio de sus funciones**. Al conjunto de los consorcistas se les expone el dato agregado, monto
+total adeudado al consorcio y cantidad de unidades en mora, sin identificación de personas. Difundir
 la nómina en cartelera o en la aplicación constituiría un tratamiento con finalidad sancionatoria no
 consentido.
 
@@ -211,8 +203,6 @@ explotación comercial. Se identificaron tres exigencias que condicionan el dise
 incorporaron como requisitos: la distinción entre expensas ordinarias y extraordinarias, la
 restricción de acceso a la nómina de morosos, y la validación humana obligatoria de toda salida
 automática con efecto económico.
-
----
 
 ## 5.4 Factibilidad económico-financiera para Grupo Delta
 
@@ -312,8 +302,8 @@ Valores en miles de pesos constantes de marzo de 2026.
 | **Relación beneficio-costo descontada** | 1,45 | Cada peso invertido retorna 1,45 |
 
 **El año 1 es deficitario en $ 3.044.000.** Es un resultado esperable y no un error de estimación: la
-inversión inicial y el abono se pagan desde el mes uno, mientras que el beneficio principal —el
-crecimiento de la cartera— solo se materializa cuando la capacidad liberada se traduce en consorcios
+inversión inicial y el abono se pagan desde el mes uno, mientras que el beneficio principal, el
+crecimiento de la cartera, solo se materializa cuando la capacidad liberada se traduce en consorcios
 nuevos, lo que requiere un ciclo comercial completo. Grupo Delta debe estar en condiciones de
 financiar ese primer año, lo cual es viable frente a honorarios anuales de $ 132.480.000: el flujo
 negativo representa el 2,3 % de su facturación.
@@ -332,7 +322,7 @@ capacidad efectiva de convertir esa capacidad en cartera nueva.
 
 El escenario crítico es el hallazgo relevante de esta evaluación y conviene enunciarlo sin rodeos:
 **si Grupo Delta no aprovecha comercialmente la capacidad que el sistema libera, el proyecto no se
-justifica económicamente por sí solo.** Los ahorros de horas, por sí mismos —$ 7.137.000 anuales— no
+justifica económicamente por sí solo.** Los ahorros de horas, por sí mismos, $ 7.137.000 anuales, no
 cubren el abono de $ 10.181.000. La conclusión práctica es que la implantación debe ir acompañada de
 una decisión comercial de captación de consorcios; el sistema es condición necesaria y no suficiente.
 Este hallazgo se traslada al punto 11 como riesgo de negocio y al punto 6 como argumento para el
@@ -344,8 +334,6 @@ esquema de precios adoptado.
 neto positivo y un período de recupero de 22 meses.** La factibilidad está condicionada a que la
 organización convierta la capacidad liberada en cartera nueva, condición explicitada ante el cliente
 y monitoreable con los propios indicadores del sistema.
-
----
 
 ## 5.5 Elección de la alternativa y justificación
 
@@ -365,7 +353,7 @@ y monitoreable con los propios indicadores del sistema.
 ### 5.5.3 Justificación
 
 **1. Es la única alternativa que no exige una capacidad que el equipo no tiene ni el cliente puede
-proveer.** Grupo Delta no tiene área de sistemas —hallazgo del punto 1.3— y el equipo de desarrollo
+proveer.** Grupo Delta no tiene área de sistemas, hallazgo del punto 1.3, y el equipo de desarrollo
 tiene nivel básico en administración de servidores. La alternativa B introduce una obligación
 operativa permanente de 6 a 8 horas mensuales que nadie está en condiciones de asumir de manera
 sostenida. No es una diferencia de preferencia técnica: es una restricción estructural.
@@ -378,7 +366,7 @@ mensual desde el primer día, antes de que exista siquiera una funcionalidad uti
 **3. Reduce el esfuerzo de construcción, que es el recurso más escaso del proyecto.** Con 24 horas
 semanales de capacidad conjunta y fechas de cátedra improrrogables, evitar la duplicación entre
 contrato de interfaz, implementación en el servidor y consumo en el cliente libera horas que se
-destinan a las funcionalidades que generan el valor —liquidación, indicadores, funciones asistidas—
+destinan a las funcionalidades que generan el valor (liquidación, indicadores, funciones asistidas)
 en lugar de a plomería de integración.
 
 **4. Su desventaja principal es real pero acotada y mitigable.** La alternativa A cede control sobre
@@ -401,8 +389,6 @@ La adopción de la alternativa A queda sujeta a tres condiciones, verificables d
 | Ninguna función crítica del negocio puede depender exclusivamente de un servicio de terceros | Prueba de degradación por cada servicio externo | 12 y 15 |
 | Los datos deben poder exportarse íntegramente en formato abierto en cualquier momento | Procedimiento de exportación probado antes de la puesta en marcha | 12 y 18 |
 | La brecha en búsqueda semántica debe resolverse con prueba de concepto antes de comprometer RF-20 | Prueba de concepto sobre un reglamento de copropiedad real | 11 |
-
----
 
 ## Referencias
 

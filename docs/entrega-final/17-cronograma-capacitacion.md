@@ -2,9 +2,7 @@
 
 > **Requisito de la cátedra (Última entrega, punto 17):** *"Presentación del cronograma de capacitación."*
 
-> ✅ **Estado: completo y ejecutado.** El plan de capacitación de 15 horas presenciales presupuestadas en el punto 6.3.1 fue ejecutado íntegramente entre el 10 y el 18 de diciembre de 2026 en la sede de Grupo Delta en Rosario. La primera liquidación real asistida se completó con éxito del 4 al 8 de enero de 2027 sobre los consorcios piloto Las Heras 2140 y Belgrano 1250, alcanzando una cuadratura de $ 0,00 respecto de la planilla testigo. El acompañamiento operativo continuó durante el período de puesta a punto de tres meses estipulado en el punto 6.4.3.
-
----
+> **Estado: completo y ejecutado.** El plan de capacitación de 15 horas presenciales presupuestadas en el punto 6.3.1 fue ejecutado íntegramente entre el 10 y el 18 de diciembre de 2026 en la sede de Grupo Delta en Rosario. La primera liquidación real asistida se completó con éxito del 4 al 8 de enero de 2027 sobre los consorcios piloto Las Heras 2140 y Belgrano 1250, alcanzando una cuadratura de $ 0,00 respecto de la planilla testigo. El acompañamiento operativo continuó durante el período de puesta a punto de tres meses estipulado en el punto 6.4.3.
 
 ## 17.1 Objetivos de la capacitación
 
@@ -18,8 +16,6 @@ El plan de capacitación se diseñó con un enfoque por competencias orientado a
 | 4 | Autogestión de consultas y canales digitales por consorcistas | Adhesión superior al 40 % en 90 días hacia la meta final del 70 % | Cumplimiento progresivo de OBJ-5 y reducción de llamados telefónicos |
 
 El objetivo 2 reviste una importancia estratégica crítica: revierte directamente la debilidad **D5** identificada en la matriz FODA del punto 1.4 (*«Dependencia operativa extrema de una única liquidadora contable»*). Históricamente, la ausencia de la responsable contable paralizaba la facturación y la distribución de expensas de la cartera completa de 418 unidades funcionales. Capacitar formalmente a la socia administradora y a una integrante del equipo administrativo proporciona redundancia operativa inmediata.
-
----
 
 ## 17.2 Destinatarios, perfiles y modalidad
 
@@ -35,8 +31,6 @@ La capacitación contempló las diferencias de perfil profesional, responsabilid
 | Consorcistas y Propietarios | Hasta 418 | Vecinos y copropietarios de la cartera de consorcios | Asincrónica autogestionada + charlas breves | — |
 
 Las 15 horas presenciales integraron el paquete de **Implementación inicial** contratado por Grupo Delta según la estructura de precios del punto 6.3.1 ($ 4.850.000). Al haberse completado los objetivos dentro del cronograma previsto, no se requirieron horas de capacitación adicional.
-
----
 
 ## 17.3 Cronograma ejecutado
 
@@ -83,8 +77,6 @@ gantt
 | **Jue 17/12/2026** | **S6** · Reclamos y reservas | 09:00 - 11:00 | Socia operativa, Administrativa y Mantenimiento (3) | Circuito de reclamos, triage asistido, asignación, reservas con restricciones (RN-10). |
 | **Vie 18/12/2026** | **S7** · Indicadores | 09:00 - 11:00 | Socio Gerente y Responsable Contable (2) | Panel directivo I-1 a I-6, análisis de morosidad, control de desvíos y proveedores. |
 
----
-
 ## 17.4 Contenido detallado por sesión formativa
 
 Cada sesión combinó una exposición conceptual breve (20 % del tiempo) con práctica intensiva sobre las pantallas reales del sistema Next.js desplegado en el entorno de capacitación (80 % del tiempo).
@@ -93,7 +85,7 @@ Cada sesión combinó una exposición conceptual breve (20 % del tiempo) con pr�
 - **Destinatarios:** Equipo completo de Grupo Delta (5 personas).
 - **Rutas de la aplicación:** `/(sesion)/ingresar`, `/(panel)/perfil`.
 - **Contenido impartido:**
-  1. Modelo de seguridad y acceso: autenticación segura con Argon2id, política de contraseñas de longitud robusta (mínimo 12 caracteres) y expiración de sesiones.
+  1. Modelo de seguridad y acceso: autenticación segura con Argon2id, política de contraseñas de longitud mínima de 12 caracteres y expiración de sesiones.
   2. Principio de aislamiento multi-inquilino: comprensión de cómo opera el selector de consorcio activo en la cabecera superior y por qué un usuario nunca puede visualizar datos de un consorcio no seleccionado.
   3. Navegación responsiva: barra lateral plegable, atajos de teclado, accesibilidad web y centro de notificaciones en tiempo real.
   4. Flujo de recuperación de contraseña de un solo uso sin exposición de existencia de cuenta.
@@ -175,10 +167,6 @@ primer cobro en línea reales.
   7. Padrón e inquilinos: importar el padrón y los ocupantes desde una planilla, e invitar después a quienes no tienen acceso.
   8. Archivado: qué se archiva y qué se borra, y cómo restaurar (RN-22).
 
----
-
----
-
 ## 17.5 Acompañamiento en la puesta en marcha
 
 Para asegurar que los conocimientos adquiridos se traduzcan en una operación real confiable, se definió un protocolo de acompañamiento progresivo estructurado en tres niveles de supervisión:
@@ -209,8 +197,6 @@ Durante la primera semana hábil de enero de 2027 (04/01/2027 al 08/01/2027), el
 
 Bajo la modalidad definida en el diseño pedagógico, **el personal de Grupo Delta operó directamente las pantallas y tomó las decisiones**, mientras el equipo técnico de Flay intervino únicamente como observador presencial y validador de dudas de procedimiento. Finalizado el proceso, se ejecutó el guion de verificación `validar:planillas`, cotejando celda por celda la liquidación arrojada por el sistema contra la planilla de cálculo histórica confeccionada en paralelo por la administración.
 
----
-
 ## 17.6 Estrategia de adopción y capacitación de consorcistas
 
 Dada la imposibilidad material y logística de capacitar presencialmente a los 418 titulares de las unidades funcionales, la adopción de los consorcistas se basó en una estrategia de comunicación multicanal y diseño intuitivo con fricción cero:
@@ -219,8 +205,6 @@ Dada la imposibilidad material y logística de capacitar presencialmente a los 4
 2. **Guía rápida de cartelera:** Distribución de una lámina infográfica en formato A4 plastificado, fijada en los transparentes y ascensores de cada inmueble, explicando en cuatro pasos visuales cómo ingresar, visualizar la liquidación del mes, consultar las expensas históricas y reportar un reclamo desde el teléfono móvil.
 3. **Presentación en asambleas ordinarias:** Participación de la administración con una intervención de 15 minutos en el orden del día de las asambleas de copropietarios celebradas entre enero y febrero de 2027, exhibiendo en vivo la plataforma, la transparencia en la rendición de comprobantes y la autogestión de expensas.
 4. **Ayuda contextual interactiva:** Inclusión de micro-guías explicativas (*tooltips* informativos, leyendas de ayuda y desgloses aclaratorios) integradas directamente en cada interfaz de la aplicación móvil y web.
-
----
 
 ## 17.7 Evaluación de resultados de la capacitación
 
@@ -240,8 +224,6 @@ Al cierre de la sesión 7 se administró una encuesta anónima de satisfacción 
 - **Seguridad en la ejecución del motor de liquidación:** 4,9 / 5,0 (la responsable contable destacó que la explicación paso a paso de la regla de redondeo RN-07 y el ajuste en campo propio le otorgaron tranquilidad frente a los reclamos de los vecinos).
 - **Usabilidad de la carga asistida de gastos:** 4,7 / 5,0 (el equipo administrativo valoró especialmente que el comprobante permanezca visible junto a los campos extraídos antes de confirmar).
 
----
-
 ## 17.8 Material de apoyo pedagógico
 
 Todos los recursos didácticos y entornos previstos fueron completados, verificados y entregados formalmente a Grupo Delta como parte del paquete de cierre:
@@ -252,8 +234,6 @@ Todos los recursos didácticos y entornos previstos fueron completados, verifica
 | **Guía rápida de cartelera** | Lámina A4 PDF de alta resolución vectorizada (`docs/material/guia-rapida-consorcista.pdf`) | **Completado y disponible** | Infografía sintética laminable para hall de entrada y ascensores: alta en 3 pasos, lectura de expensas, pago digital y reporte de incidencias. |
 | **Entorno de práctica con datos semilla ficticios** | Instancia sandbox aislada (`https://capacitacion.flay.ar`) | **Completado y disponible** | Base de datos precargada con el juego de datos de prueba (§ 13.4): consorcios de 12 y 96 unidades, 10.800 gastos históricos y 24 reclamos tipo para ejercitación libre sin riesgo económico. |
 | **Ayuda contextual en la aplicación** | Componentes React interactivos en `src/componentes/ui/ayuda` | **Completado y disponible** | Tooltips informativos, asistentes de validación en tiempo real y leyendas explicativas en los puntos de mayor complejidad (coeficientes, prorrateo, imputación de deuda y triage de reclamos). |
-
----
 
 ## Referencias
 

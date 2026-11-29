@@ -2,10 +2,8 @@
 
 > **Requisito de la cátedra (Última entrega, punto 15):** *"Prueba."*
 
-> ✅ **Estado: completo.** Los resultados de § 15.2 nombran la prueba automática o el guion que los
+> **Estado: completo.** Los resultados de § 15.2 nombran la prueba automática o el guion que los
 > verifica; lo parcial y lo no ejecutado está dicho como tal, con su defecto en § 15.4.
-
----
 
 ## 15.1 Estrategia de prueba
 
@@ -52,7 +50,7 @@ ordinario y el motor calcula `125000.13`. **Los totales coinciden**: `150000.09`
 documentos, y en las otras once unidades no hay ninguna diferencia.
 
 La causa es de convención, no de cálculo. La planilla del cliente **le resta el ajuste de redondeo a
-la columna «ordinario»** —`125000.13 − 0.04 = 125000.09`— y además lo muestra en su propia columna.
+la columna «ordinario»**, `125000.13 − 0.04 = 125000.09`, y además lo muestra en su propia columna.
 El sistema deja el importe intacto y el ajuste aparte, porque la regla RN-07 (§ 7.2) y el Principio
 II de la constitución exigen que la diferencia quede **«en un campo propio, no mezclada con el
 importe»**: es lo que permite explicarle a un propietario de dónde salieron sus centavos.
@@ -206,8 +204,6 @@ Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito
 | Defectos detectados por severidad | Alta 3 (cerrados), Media 2 (abiertos y documentados), Crítica 0 |
 | Defectos abiertos al momento de la entrega | 2, ambos de severidad media con alternativa documentada (D-01, D-02) |
 | Cobertura de pruebas automatizadas sobre la lógica de dominio | 100 % de líneas, ramas y funciones sobre `src/dominio/liquidacion/` (umbral exigido por `vitest.config.ts`); el resto del dominio sin umbral, cubierto por sus pruebas de comportamiento |
-
----
 
 ## Referencias
 

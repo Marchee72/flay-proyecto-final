@@ -2,8 +2,6 @@
 
 > **Requisito de la cátedra (1° Entrega, punto 2):** *"Análisis de Problemas."*
 
----
-
 ## 2.1 Metodología aplicada
 
 Se utiliza la técnica del **árbol de problemas**, propia del Enfoque del Marco Lógico, por tres
@@ -203,8 +201,6 @@ Base para la evaluación económica del punto 5 y para los indicadores de éxito
 
 El renglón "desconocido" es deliberado: refleja el estado real de la organización y define la línea de
 base contra la cual se medirá el sistema una vez implantado.
-
----
 
 ## Referencias
 

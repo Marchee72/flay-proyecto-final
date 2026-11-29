@@ -2,8 +2,6 @@
 
 > **Requisito de la cátedra (1° Entrega, punto 3):** *"Análisis de Objetivos."*
 
----
-
 ## 3.1 Metodología aplicada
 
 El árbol de objetivos es la conversión del árbol de problemas del punto 2 a situaciones positivas
@@ -232,8 +230,6 @@ Verificación de que ninguna causa quedó sin objetivo asociado:
 | C4.3 Sin histórico por proveedor | OBJ-4.3 | Total |
 | C5.1 Canales sin fuente única | OBJ-5.1 y OBJ-5.3 | Parcial — depende de SUP-1 |
 | C5.2 Reservas en un cuaderno | OBJ-5.2 | Total |
-
----
 
 ## Referencias
 

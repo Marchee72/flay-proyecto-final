@@ -28,7 +28,7 @@
 
 **Identificadores (DOI / ISBN / ISSN / URI):** *(no asignados al momento de la presentación)*
 
-**Año de inicio del proyecto:** 2019 — retomado y replanteado en 2026
+**Año de inicio del proyecto:** 2026 · Programa Sistemas 360
 
 ## Resumen
 

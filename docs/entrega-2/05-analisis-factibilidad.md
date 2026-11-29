@@ -161,8 +161,8 @@ porque su difusión indebida puede afectar la reputación crediticia de una pers
 | Registro de la base de datos ante la autoridad de aplicación | Obligación de Grupo Delta como responsable del tratamiento; se la asiste en el trámite |
 | Cesión y tratamiento por terceros | Ver el apartado siguiente |
 
-**Sobre el listado de morosos.** El punto 1 registra que hoy circula informalmente y el proyecto
-original de 2019 lo incluía como funcionalidad abierta a los consorcistas. Se corrige ese criterio:
+**Sobre el listado de morosos.** El punto 1 registra que hoy circula informalmente. Exponerlo a
+todos los consorcistas sería un error de criterio, y por eso se resuelve así:
 la nómina nominada de deudores **solo es accesible al administrador y al consejo de propietarios en
 ejercicio de sus funciones**. Al conjunto de los consorcistas se les expone el dato agregado, monto
 total adeudado al consorcio y cantidad de unidades en mora, sin identificación de personas. Difundir

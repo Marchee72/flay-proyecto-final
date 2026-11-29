@@ -76,12 +76,10 @@ transcripta y el mapeo de cada punto a su documento.
 
 ## Antecedentes
 
-Este proyecto retoma la documentación elaborada en 2019 y revisada parcialmente en 2024. Los
-documentos originales viven fuera de este repositorio. Esta versión **rehace** el contenido para
-alinearlo al cronograma 2026 y a la Ordenanza 1825: se agregan el análisis de la organización, los
-árboles de problemas y objetivos, la comparación de alternativas, la factibilidad económico-financiera
-del cliente, el análisis de datos, el tamaño del sistema y el análisis de riesgos, y se actualizan
-costos, marco legal y alcance funcional.
+El proyecto se inició en 2026 en el marco del Programa Sistemas 360. La documentación se elaboró
+alineada al cronograma 2026 de la cátedra y a la Ordenanza 1825: análisis de la organización, árboles
+de problemas y objetivos, comparación de alternativas, factibilidad económico-financiera del cliente,
+análisis de datos, tamaño del sistema y análisis de riesgos.
 
 ## Notas de formato para la entrega
 

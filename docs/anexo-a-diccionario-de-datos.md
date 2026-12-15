@@ -5,10 +5,10 @@ el número de la sección de origen.
 
 ## A.7.4 Diccionario de datos
 
-Convenciones: **PK** clave primaria, **FK** clave foránea, **UQ** único, **NN** obligatorio. Todas las
-entidades incluyen `creado_en` y `actualizado_en` de tipo marca temporal con zona horaria, omitidos
-del detalle por repetitivos. Los identificadores son universalmente únicos, no secuenciales, para no
-exponer el volumen de datos en las direcciones web.
+Convenciones: **PK** clave primaria, **FK** clave foránea, **UQ** único, **NN** obligatorio. Salvo indicación, toda entidad tiene
+un identificador `id` universalmente único y no secuencial como clave primaria, para no exponer el
+volumen de datos en las direcciones web, y las marcas temporales `creado_en` y `actualizado_en` con
+zona horaria; se omiten del detalle por repetitivos.
 
 ### A.7.4 Consorcio
 
@@ -16,7 +16,6 @@ Un edificio o complejo sometido al régimen de propiedad horizontal.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | nombre | texto(120) | NN | Denominación de uso corriente |
 | cuit | texto(13) | UQ, NN | Clave del consorcio como sujeto tributario |
 | direccion | texto(200) | NN | Domicilio |
@@ -33,7 +32,6 @@ Unidad funcional: departamento, cochera, local o baulera.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio al que pertenece |
 | designacion | texto(20) | NN | Designación según el reglamento, por ejemplo "4°B" |
 | tipo | enumerado | NN | departamento, cochera, local, baulera |
@@ -50,7 +48,6 @@ Coeficiente de participación de la unidad, con vigencia temporal. Materializa R
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | unidad_id | uuid | FK, NN | Unidad |
 | coeficiente | decimal(12,8) | NN | Porcentaje de participación |
 | vigente_desde | fecha | NN | Inicio de vigencia |
@@ -61,7 +58,6 @@ Coeficiente de participación de la unidad, con vigencia temporal. Materializa R
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | apellido | texto(80) | NN | Apellido |
 | nombre | texto(80) | NN | Nombre |
 | tipo_documento | enumerado | NN | DNI, LC, LE, pasaporte, CUIT |
@@ -76,7 +72,6 @@ principal del modelo anterior.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | unidad_id | uuid | FK, NN | Unidad |
 | persona_id | uuid | FK, NN | Persona |
 | tipo | enumerado | NN | propietario, inquilino |
@@ -94,7 +89,6 @@ porque los datos de autenticación tienen un ciclo de vida y un régimen de segu
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | persona_id | uuid | FK, UQ, NN | Persona titular |
 | email | texto(160) | UQ, NN | Identificador de acceso |
 | hash_password | texto(255) | NN | Contraseña derivada; nunca en texto plano |
@@ -112,7 +106,6 @@ consorcios es una entidad del modelo, no una condición dispersa en el código.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | usuario_id | uuid | FK, NN | Usuario |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | rol | enumerado | NN | administrador, operador, consejo, consorcista |
@@ -125,7 +118,6 @@ Restricción: `UQ (usuario_id, consorcio_id, rol)`.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | nombre | texto(80) | UQ, NN | Denominación: ascensor, limpieza, energía eléctrica, sueldos, seguros |
 | naturaleza | enumerado | NN | ordinario, extraordinario. Materializa RN-04 y RN-05 |
 | es_recurrente | booleano | NN | Si se espera en todos los períodos; habilita la detección de faltantes |
@@ -135,7 +127,6 @@ Restricción: `UQ (usuario_id, consorcio_id, rol)`.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | razon_social | texto(160) | NN | Razón social |
 | cuit | texto(13) | UQ | Clave única de identificación tributaria |
 | rubro_principal_id | uuid | FK | Rubro habitual |
@@ -148,7 +139,6 @@ Restricción: `UQ (usuario_id, consorcio_id, rol)`.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | periodo_id | uuid | FK, NN | Período al que se imputa |
 | rubro_id | uuid | FK, NN | Rubro |
 | proveedor_id | uuid | FK | Proveedor; nulo en gastos sin proveedor identificable |
@@ -165,7 +155,6 @@ Restricción: `UQ (usuario_id, consorcio_id, rol)`.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | gasto_id | uuid | FK, NN | Gasto que respalda |
 | nombre_archivo | texto(255) | NN | Nombre original |
 | tipo_mime | texto(80) | NN | Tipo de contenido validado |
@@ -182,7 +171,6 @@ proceso manual.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | anio | entero | NN | Año |
 | mes | entero | NN | Mes, entre 1 y 12 |
@@ -196,7 +184,6 @@ Restricción: `UQ (consorcio_id, anio, mes)`. Materializa RN-03 y RN-06.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | periodo_id | uuid | FK, UQ, NN | Período liquidado |
 | total_ordinario | decimal(14,2) | NN | Suma de gastos ordinarios |
 | total_extraordinario | decimal(14,2) | NN | Suma de gastos extraordinarios |
@@ -210,7 +197,6 @@ Restricción: `UQ (consorcio_id, anio, mes)`. Materializa RN-03 y RN-06.
 
 | Atributo | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | liquidacion_id | uuid | FK, NN | Liquidación |
 | unidad_id | uuid | FK, NN | Unidad |
 | coeficiente_aplicado | decimal(12,8) | NN | Coeficiente vigente al emitir. Materializa RN-02 |
@@ -228,7 +214,6 @@ Restricción: `UQ (liquidacion_id, unidad_id)`.
 
 | `TramoVencimiento` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio (aislado por contexto) |
 | orden | entero | NN | Posición del vencimiento, de 1 a 3. Único por consorcio |
 | dia_del_mes | entero | NN | Día del mes hasta el que se paga con este recargo |
@@ -236,7 +221,6 @@ Restricción: `UQ (liquidacion_id, unidad_id)`.
 
 | `VencimientoLiquidacion` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | liquidacion_id | uuid | FK, NN | Liquidación que los congela al emitirse. Único con `orden` |
 | orden | entero | NN | Posición del vencimiento |
 | fecha | fecha | NN | Fecha calendario resuelta al emitir |
@@ -244,7 +228,6 @@ Restricción: `UQ (liquidacion_id, unidad_id)`.
 
 | `InteresLiquidado` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | detalle_id | uuid | FK, NN | Detalle de la liquidación que lo carga |
 | liquidacion_origen_id | uuid | FK, NN | Liquidación impaga de la que proviene |
 | tipo | enumerado | NN, def mora | mora o recargo |
@@ -263,7 +246,6 @@ separar el capital del recargo al imputar (RN-26).
 
 | `Pago` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio (aislado por contexto) |
 | unidad_id | uuid | FK, NN | Unidad que paga |
 | fecha_pago | fecha | NN | Fecha efectiva |
@@ -275,7 +257,6 @@ separar el capital del recargo al imputar (RN-26).
 
 | `PagoImputacion` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | pago_id | uuid | FK, NN | Pago |
 | detalle_liquidacion_id | uuid | FK, NN | Detalle al que se imputa |
 | importe_imputado | decimal(14,2) | NN | Parte del pago aplicada |
@@ -289,7 +270,6 @@ doble cómputo de deuda ni capitalización de intereses.
 
 | `CredencialPagoAdministradora` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | administradora_id | uuid | FK, NN, Único | Administradora titular de la cuenta |
 | access_token_cifrado | texto | NN | Token de acceso a la API cifrado simétricamente con AES-256-GCM |
 | secreto_webhook_cifrado | texto | NN | Clave secreta para validación de firma HMAC-SHA256 cifrada |
@@ -319,7 +299,6 @@ disparador `fn_auditar()` para trazabilidad en `BitacoraAuditoria` (RN-15).
 
 | `Reclamo` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | unidad_id | uuid | FK | Unidad que reclama; nulo si es de área común |
 | creado_por | uuid | FK, NN | Usuario que lo generó |
@@ -336,7 +315,6 @@ disparador `fn_auditar()` para trazabilidad en `BitacoraAuditoria` (RN-15).
 
 | `ReclamoHistorial` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | reclamo_id | uuid | FK, NN | Reclamo |
 | estado_anterior | enumerado | | Estado previo |
 | estado_nuevo | enumerado | NN | Estado alcanzado |
@@ -348,7 +326,6 @@ disparador `fn_auditar()` para trazabilidad en `BitacoraAuditoria` (RN-15).
 
 | `EspacioComun` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | nombre | texto(80) | NN | Denominación |
 | capacidad_maxima | entero | | Cupo de personas |
@@ -370,7 +347,6 @@ dentro del consorcio, de modo que un alta homónima ofrece restaurar el archivad
 
 | `Reserva` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | espacio_id | uuid | FK, NN | Espacio común |
 | unidad_id | uuid | FK, NN | Unidad solicitante |
 | solicitada_por | uuid | FK, NN | Usuario solicitante |
@@ -387,7 +363,6 @@ materializa RN-10 en la base de datos y no en el código de la aplicación.
 
 | `Novedad` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | titulo | texto(140) | NN | Título |
 | cuerpo | texto | NN | Contenido |
@@ -408,7 +383,6 @@ materializa RN-10 en la base de datos y no en el código de la aplicación.
 
 | `DocumentoConsorcio` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | tipo | enumerado | NN | reglamento de copropiedad, reglamento interno, acta, contrato, póliza, otro |
 | titulo | texto(200) | NN | Título |
@@ -421,7 +395,6 @@ materializa RN-10 en la base de datos y no en el código de la aplicación.
 
 | `Notificacion` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | usuario_id | uuid | FK, NN | Destinatario |
 | tipo | enumerado | NN | liquidación publicada, cambio de estado de reclamo, reserva confirmada, vencimiento próximo, novedad |
 | titulo | texto(140) | NN | Título |
@@ -440,7 +413,6 @@ del procesamiento, sostener el informe de pruebas del punto 15 y garantizar RN-1
 
 | `ExtraccionComprobante` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | comprobante_id | uuid | FK, NN | Comprobante procesado |
 | proveedor_detectado | texto(160) | | Razón social extraída |
 | cuit_detectado | texto(13) | | Clave extraída |
@@ -459,7 +431,6 @@ decidir si conviene mantener, ajustar o retirar la función.
 
 | `SugerenciaReclamo` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | reclamo_id | uuid | FK, UQ, NN | Reclamo |
 | rubro_sugerido_id | uuid | FK | Rubro sugerido |
 | urgencia_sugerida | enumerado | | Urgencia sugerida |
@@ -471,7 +442,6 @@ decidir si conviene mantener, ajustar o retirar la función.
 
 | `FragmentoDocumento` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | documento_id | uuid | FK, NN | Documento de origen |
 | numero_fragmento | entero | NN | Orden dentro del documento |
 | pagina | entero | | Página de origen, para la cita |
@@ -480,7 +450,6 @@ decidir si conviene mantener, ajustar o retirar la función.
 
 | `ConsultaDocumental` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio consultado |
 | usuario_id | uuid | FK, NN | Quien consultó |
 | pregunta | texto | NN | Pregunta formulada |
@@ -501,7 +470,6 @@ reclamo.
 
 | `Asamblea` | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| id | uuid | PK | Identificador |
 | consorcio_id | uuid | FK, NN | Consorcio |
 | tipo | enumerado | NN | ordinaria, extraordinaria |
 | titulo | texto(200) | NN | Título |

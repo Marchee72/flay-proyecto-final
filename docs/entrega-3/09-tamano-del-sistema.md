@@ -348,19 +348,20 @@ cursado.
 ## 9.12 Distribución del esfuerzo
 
 La distribución corresponde al **esfuerzo vigente** de 773 horas, que resulta de la recalibración
-al cierre de la iteración 1 (punto 9.14). Los porcentajes por etapa y los valores hora son los del
-plan inicial de 770 horas.
+al cierre de la iteración 1 (punto 9.14). El análisis y el diseño ya estaban insumidos al recalibrar
+y conservan sus horas; el resto se reparte entre construcción, pruebas y documentación en las mismas
+proporciones del plan inicial. Los valores hora no cambian.
 
 ### Por etapa del ciclo de vida
 
 | Etapa | Porcentaje | Horas |
 |---|---:|---:|
-| Análisis y relevamiento | 14 % | 108 |
-| Diseño | 16 % | 124 |
-| Construcción | 46 % | 356 |
-| Pruebas | 15 % | 116 |
-| Documentación, capacitación y despliegue | 9 % | 69 |
-| **Total** | **100 %** | **773** |
+| Análisis y relevamiento | 14,0 % | 108 |
+| Diseño | 15,9 % | 123 |
+| Construcción | 46,1 % | 356 |
+| Pruebas | 15,1 % | 117 |
+| Documentación, capacitación y despliegue | 8,9 % | 69 |
+| **Total** | **100,0 %** | **773** |
 
 ### Por rol
 
@@ -382,8 +383,12 @@ Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 | Iteración 1 — Núcleo | 138 | 1,6 | 221 | 9,2 |
 | Iteración 2 — Liquidación | 149 | 0,7 | 104 | 4,3 |
 | Iteración 3 — Servicios y análisis | 480 | 0,7 | 336 | 14,0 |
-| Análisis, diseño y cierre, transversales | 70 | 1,6 | 112 | 4,7 |
+| Cierre y actividades transversales | 70 | 1,6 | 112 | 4,7 |
 | **Total** | **837** | | **773** | **32,2** |
+
+Las horas de cada iteración incluyen su parte del análisis y del diseño (231 horas en total), que la
+estructura de descomposición del trabajo del punto 10.2 agrupa en los paquetes 1 y 2. Las 430 horas
+restantes de las tres iteraciones son de construcción y pruebas.
 
 ## 9.13 Comparación con la estimación preliminar
 
@@ -409,7 +414,7 @@ iteración 1, como se explica en el punto 9.14.
 
 El punto 9.9.2 fija que la razón de productividad se recalibra al cierre de cada iteración con las
 horas efectivamente insumidas, y la acción preventiva de RG-02 (punto 11) dice lo mismo. Esta
-sección registra la recalibración hecha al cerrar la iteración 1, el 10/09/2026, y la ampliación de
+sección registra la recalibración hecha al cerrar la iteración 1 y la ampliación de
 alcance que esa recalibración hizo posible.
 
 ### Dato medido

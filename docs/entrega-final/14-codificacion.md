@@ -340,44 +340,59 @@ después no los reabre.*
 
 ## 14.5 Métricas de la construcción
 
-Las tres iteraciones están cerradas.
+Las tres iteraciones están cerradas. El planificado es el plan vigente del punto 9.14, con la razón
+recalibrada al cierre de la iteración 1.
 
 | Métrica | Planificado | Real | Desvío |
 |---|---:|---:|---:|
-| Esfuerzo total | 770 h | ≈ 40 h † | −730 h (−95 %) |
-| Esfuerzo de la iteración 1 | 221 h | ≈ 16 h † | −205 h (−93 %) |
-| Esfuerzo de la iteración 2 | 194 h | ≈ 4 h † | −190 h (−98 %) |
-| Esfuerzo de la iteración 3 | 243 h | ≈ 20 h † | −223 h (−92 %) |
-| Razón de productividad | 1,6 h/PF | ≈ 0,09 h/PF de reloj † | no comparable |
-| Reserva de contingencia consumida | 214 h disponibles | 0 h | |
+| Esfuerzo de la iteración 1 | 221 h | ≈ 18 h † | −203 h (−92 %) |
+| Esfuerzo de la iteración 2 | 104 h | ≈ 7 h † | −97 h (−93 %) |
+| Esfuerzo de la iteración 3 | 334 h | ≈ 160 h † | −174 h (−52 %) |
+| **Esfuerzo total de las iteraciones** | **659 h** | **≈ 185 h †** | **−474 h (−72 %)** |
+| Razón de productividad | 1,6 h/PF (iteración 1), 0,7 h/PF (2 y 3) | ≈ 0,24 h/PF de reloj † | no comparable |
+| Reserva de contingencia consumida | 213 h disponibles | 0 h | |
+| Inicio de la construcción | 13/07/2026 | 09/09/2026 | +58 días |
+| Fin de la iteración 3 | 15/11/2026 | 23/11/2026 | +8 días |
 
-† No es una medición de horas persona: es tiempo transcurrido. Ver «Esfuerzo de la iteración 1».
+† No es una medición de horas persona: es tiempo de reloj. Ver «Esfuerzo por iteración».
+
+El planificado de las iteraciones incluye su parte de análisis y diseño (punto 9.12), que se hizo
+antes de construir y no deja rastro en el repositorio; el real solo mide la construcción. La
+diferencia exagera el desvío, y por eso la razón real se informa como no comparable.
 
 La comparación entre la razón planificada y la real es el dato que valida o refuta el método de
 estimación del punto 9, y debe informarse aunque el resultado sea desfavorable.
 
-### Esfuerzo de la iteración 1 (§ 9, § 10)
+### Esfuerzo por iteración (§ 9, § 10)
 
-El equipo **no llevó parte de horas**. La única medida que el repositorio conserva es el tiempo
-transcurrido entre el primer y el último commit de cada etapa: es tiempo de reloj de sesiones de
-trabajo continuas, no horas persona registradas. Se informa como lo que es (una aproximación, y por
-arriba) porque la alternativa era no informar nada.
+El equipo **no llevó parte de horas**. La única medida que el repositorio conserva es la hora de cada
+commit. Por cada día de trabajo se toma el lapso entre el primero y el último, y la iteración suma
+sus días: es tiempo de reloj, no horas persona registradas, e incluye las pausas dentro de una misma
+jornada. Se informa como lo que es (una aproximación, y por arriba) porque la alternativa era no
+informar nada. El mismo método se aplica a las tres iteraciones.
 
-| Etapa | Planificado | Transcurrido | Ventana |
-|---|---:|---:|---|
-| `001-andamiaje` | 34 h | ≈ 4 h 45 | 2026-09-09 07:45 → 12:29 |
-| `002-nucleo` | 187 h | ≈ 11 h | 2026-09-09 13:16 → 2026-09-10 (cierre) |
-| **Iteración 1** | **221 h** | **≈ 16 h** | |
+| Iteración | Planificado | Tiempo de reloj | Días con trabajo | Ventana |
+|---|---:|---:|---:|---|
+| 1 — `001-andamiaje` y `002-nucleo` | 221 h | ≈ 18,4 h | 2 | 2026-09-09 → 2026-09-10 |
+| 2 — `003-liquidacion` | 104 h | ≈ 7,2 h | 1 | 2026-09-10 |
+| 3 — `004-servicios` y lo incorporado | 334 h | ≈ 159,7 h | 34 | 2026-09-11 → 2026-11-23 |
+| **Total** | **659 h** | **≈ 185,3 h** | **37** | |
 
-El desvío no refuta el método de estimación del punto 9: lo que cambió no es la productividad del
-equipo sino el modo de construcción. La estimación por puntos función supone dos estudiantes
-escribiendo el código a mano; la construcción se hizo en sesiones continuas asistidas, con la
-especificación y las pruebas como entrada. La razón de 1,6 h/PF **no queda ni validada ni
-refutada** por esta cifra, y las iteraciones 2 y 3 conservan su estimación original hasta poder
-medirse del mismo modo.
+Una versión anterior de esta sección informaba ≈ 16 h para la iteración 1, con el lapso de cada
+etapa en vez del de cada día. La diferencia son las pausas entre etapas dentro del 09/09.
 
-Lo que la cifra sí dice es que el riesgo de cronograma de la iteración 1 no se materializó y que la
-reserva de contingencia (214 h) sigue entera.
+El desvío de la iteración 1 fue el dato que disparó la recalibración del punto 9.14. Lo que cambió no
+es la productividad del equipo sino el modo de construcción: la estimación por puntos de función
+supone dos estudiantes escribiendo el código a mano, y la construcción se hizo en sesiones continuas
+asistidas, con la especificación y las pruebas como entrada. Por eso no se adoptó la razón medida en
+crudo sino una conservadora, de 0,7 h/PF, con la que el plan vigente incorporó RF-27 a RF-33 y diez
+funcionalidades diferidas sin tocar la reserva.
+
+Las iteraciones 2 y 3 confirman que la recalibración fue prudente: el tiempo de reloj quedó por
+debajo de lo planificado con la razón recalibrada, y la reserva de contingencia (213 h) quedó
+entera. La construcción empezó 58 días después de lo planificado, porque el análisis y el diseño
+se extendieron al ritmo de las entregas académicas, y terminó 8 días después, dentro del límite del
+18/12/2026.
 
 ### Tiempo de la liquidación y de los documentos (RNF-07, SC-006, SC-007)
 
@@ -398,29 +413,6 @@ noventa y seis idas y vueltas no entran en el tope de cinco segundos de una tran
 Los documentos van por la cola de trabajos, en disparos acotados a veinte segundos: cada uno cierra
 unos sesenta contra la base remota, y el administrador vuelve a apretar. Es el diseño (R-02), y los
 96 salieron en dos disparos.
-
-### Esfuerzo de la iteración 2
-
-| Etapa | Planificado | Transcurrido | Ventana |
-|---|---:|---:|---|
-| `003-liquidacion` | 194 h | ≈ 4 h de reloj | 2026-09-10, de la clarificación al cierre |
-
-Mismo criterio que la iteración 1: es tiempo transcurrido de sesiones asistidas, no horas persona,
-y no valida ni refuta la razón de 1,6 h/PF del punto 9.
-
-### Esfuerzo de la iteración 3
-
-| Etapa | Planificado | Transcurrido | Ventana |
-|---|---:|---:|---|
-| `004-servicios` | 243 h | ≈ 20 h de reloj | 2026-09-11 17:24 → 2026-09-12 (cierre), en dos jornadas |
-
-Mismo criterio que las anteriores: tiempo transcurrido de sesiones asistidas, no horas persona. La
-iteración fue la más larga de las tres en reloj y la que más código dejó (cinco historias, cuatro
-interfaces con doce implementaciones, seis indicadores, dos pruebas de concepto contra el proveedor
-real), y aun así cerró en menos de un décimo de lo planificado. La razón de 1,6 h/PF del punto 9
-queda **sin validar** por este proyecto: mide otra forma de construir. Lo que sí queda validado es
-el orden de magnitud relativo entre iteraciones (la 3 costó más que la 1 y que la 2, como el plan
-preveía) y que la reserva de contingencia no se tocó.
 
 ### Duración de la puerta de verificación (FR-018 de `001`)
 

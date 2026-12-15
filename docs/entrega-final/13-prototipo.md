@@ -41,10 +41,10 @@ operativo, no una maqueta.
 
 ## 13.3 Alcance del prototipo entregado
 
-El alcance comprometido en el punto 9.11 (433 puntos de función sin ajustar, con 23 funcionalidades
-diferidas) está construido. De las diferidas, tres se construyeron igual porque una decisión de la
-etapa las volvió baratas (§ 13.7); el resto sigue diferido con el paliativo que el punto 9.11
-enumera.
+El alcance vigente del punto 9.14 está construido: 751 puntos de función sin ajustar, que son los
+433 comprometidos en el punto 9.11, diez funcionalidades diferidas que se reincorporaron y las
+funcionalidades de RF-27 a RF-33. Las trece diferidas restantes siguen con el paliativo que el
+punto 9.11 enumera (§ 13.7).
 
 **Estado al cierre de la iteración 3** (etapa `004-servicios`, 2026-09-12):
 
@@ -281,19 +281,23 @@ principios del punto 12.8.1.
 
 Sin omitir nada, en tres grupos.
 
-**Diferidas en el punto 9.11 y que siguen diferidas** (20 de 23, con el paliativo allí enumerado):
-certificado de deuda (1); informe de precisión de la asistencia (3: la vista `v_precision_asistencia`
-y las columnas existen, la pantalla no); ocupación de espacios comunes como indicador (4); aviso de vencimiento próximo (5); alta y modificación de
-rubro (9, 10: el catálogo se siembra); anulación de pago (8: se anula la liquidación entera y sus imputaciones se revierten, no un pago suelto); baja lógica de unidad, usuario y proveedor (12 a 14; las de consorcio y documento se construyeron, ver abajo); modificación o baja de novedad (16); notificaciones leídas y su listado (17,
-23: los avisos van por correo, no hay centro de notificaciones); consulta de proveedor con
-histórico (19); consulta de la bitácora (20: se produce por disparador, se lee por base); listado de
-rubros (21); descarga de comprobante como transacción aparte (22).
+**Diferidas en el punto 9.11 y que siguen diferidas** (13 de 23, con el paliativo allí enumerado):
+certificado de deuda (1); ocupación de espacios comunes como indicador (4); aviso de vencimiento
+próximo (5); anulación de pago (8: se anula la liquidación entera y sus imputaciones se revierten,
+no un pago suelto); alta y modificación de rubro (9, 10: el catálogo se siembra); baja de usuario
+(13: se quita el acceso cerrando la habilitación, la cuenta queda); baja lógica de proveedor (14);
+modificación o baja de novedad (16: quien la ve puede descartarla de su inicio); consulta de
+proveedor con histórico (19); consulta de la bitácora (20: se produce por disparador, se lee por
+base); listado de rubros (21); descarga de comprobante como transacción aparte (22).
 
-**Diferidas en el punto 9.11 que se construyeron igual** (3 de 23), porque una decisión de la etapa
-las volvió baratas o necesarias: exportación completa en formato abierto (2: es la condición de
-§ 5.5.4, y salió a un manejador de ruta); anulación de liquidación con reemisión (7: nació con el
-candado y la auditoría de la iteración 2, y al anular se revierten las imputaciones de sus pagos);
-modificación de espacio común (18: mismo formulario que el alta); a lo largo de la iteración 4 se sumaron la carga masiva de unidades desde planilla (6), el archivado de consorcio y de documento (11, 15) y la baja de gasto.
+**Diferidas en el punto 9.11 que se reincorporaron al recalibrar** (10 de 23, punto 9.14):
+exportación completa en formato abierto (2: es la condición de § 5.5.4, y salió a un manejador de
+ruta); informe de precisión de la asistencia (3: en la pantalla de carga administrativa de
+indicadores); carga masiva de unidades desde planilla (6); anulación de liquidación con reemisión
+(7: solo la última vigente, y al anular se revierten las imputaciones de sus pagos); archivado de
+consorcio y de documento (11, 15); baja lógica de unidad (12: queda con coeficiente cero y fecha
+de baja); notificaciones leídas y su listado (17, 23: la campana del panel); modificación de
+espacio común (18: mismo formulario que el alta).
 
 **Defectos abiertos y diferencias entre lo diseñado y lo construido**:
 

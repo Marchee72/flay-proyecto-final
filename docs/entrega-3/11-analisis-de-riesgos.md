@@ -123,8 +123,8 @@ bajos, sin acción.
 | **Estrategia** | Mitigar |
 | **Detonante** | Una liquidación de prueba difiere de la planilla del cliente en cualquier importe |
 | **Acciones preventivas** | Desarrollo guiado por pruebas obligatorio sobre prorrateo, intereses e imputación, según el punto 8.3.3. Programación en pares en el paquete 4.2, según el punto 10.5. Casos de prueba construidos a partir de tres liquidaciones reales de consorcios de distinto tamaño, obtenidas antes de escribir el código. Verificación automática de cuadratura con tolerancia cero, según RN-07 |
-| **Plan de contingencia** | Operación en paralelo durante dos períodos completos, según el punto 5.1.2. Si a la fecha del hito del 30/10/2026 la diferencia persiste, se congela el resto del desarrollo hasta resolverla: es la única funcionalidad sin la cual el sistema no tiene sentido |
-| **Reserva asignada** | 40 h de las 214 de contingencia |
+| **Plan de contingencia** | Operación en paralelo durante dos períodos completos, según el punto 5.1.2. Si a la fecha del hito del 13/09/2026 la diferencia persiste, se congela el resto del desarrollo hasta resolverla: es la única funcionalidad sin la cual el sistema no tiene sentido |
+| **Reserva asignada** | 40 h de las 213 de contingencia |
 | **Responsable** | Ambos integrantes |
 | **Seguimiento** | **2026-09-10** — al cerrar la iteración 1 se solicitan formalmente a Grupo Delta las **tres liquidaciones reales** de consorcios de distinto tamaño que la acción preventiva exige. Son la entrada de los casos de prueba del paquete 4.2 y **la iteración 2 no arranca sin ellas** (FR-027 de `002-nucleo`): sin planilla contra la cual comparar, el detonante del riesgo no se puede observar. Pendiente de respuesta del cliente |
 
@@ -260,6 +260,8 @@ bajos, sin acción.
 |---|---|---|---|
 | RT-02 | La prueba de concepto de extracción no alcanza el 80 % | Ejecutada el 11/09/2026 sobre 30 comprobantes de formatos variados, antes de abrir la iteración 3 (punto 8.4.3) | **No se activa**: 99,3 % de campos correctos. Resultado y proveedor elegido en el punto 14.3; caso PI-01 del punto 15 |
 | RT-03 | La búsqueda semántica no ubica el fragmento correcto entre los tres primeros en el 85 % de las preguntas | Ejecutada el 11/09/2026 sobre un reglamento de 72 artículos y 20 preguntas | **No se activa**: 100 %, contra 80 % de una búsqueda por palabras sin servicio externo. Punto 14.3; caso PI-06 del punto 15 |
+| RG-02 | Al cierre de la iteración 1, las horas reales superan en más del 20 % las 221 planificadas | Medida con el tiempo de reloj registrado en el repositorio (punto 14.5): 18,4 h | **No se activa.** Se aplicó la acción preventiva: la razón se recalibró a 0,7 h/PF para las iteraciones 2 y 3 (punto 9.14) |
+| RG-05 | Pedido del cliente fuera de los requerimientos del punto 4.1 | Durante la iteración 1 el cliente pidió el asistente conversacional, el cobro en línea y la gestión de asambleas (RF-27 a RF-33) | **Se activa.** Cada pedido se registró como requerimiento y se dimensionó en puntos de función (punto 9.14). Entró con la capacidad que liberó la recalibración, sin consumir la reserva de contingencia |
 
 ### Indicadores de seguimiento
 
@@ -276,9 +278,9 @@ bajos, sin acción.
 | Nivel | Cantidad | Riesgos |
 |---|---:|---|
 | Crítico | 3 | RT-01, RG-01, RN-01 |
-| Alto | 8 | RT-04, RT-08, RT-09, RT-10, RT-11, RG-02, RG-03, RG-05, RN-03 |
-| Moderado | 12 | RT-02, RT-03, RT-05, RT-06, RT-07, RG-04, RG-06, RG-07, RG-08, RN-02, RN-04, RN-05, RN-06 |
-| **Reserva de contingencia total** | **214 h** | 40 h a RT-01, 80 h a RG-01, 94 h sin asignar |
+| Alto | 9 | RT-04, RT-08, RT-09, RT-10, RT-11, RG-02, RG-03, RG-05, RN-03 |
+| Moderado | 13 | RT-02, RT-03, RT-05, RT-06, RT-07, RG-04, RG-06, RG-07, RG-08, RN-02, RN-04, RN-05, RN-06 |
+| **Reserva de contingencia total** | **213 h** | 40 h a RT-01, 80 h a RG-01, 93 h sin asignar |
 
 Los tres riesgos críticos son de naturaleza distinta y esa distinción importa: **RT-01 es técnico** y
 se resuelve con disciplina de ingeniería; **RG-01 es de capacidad** y se resuelve con contingencia y

@@ -450,9 +450,14 @@ actividades transversales de análisis, diseño y cierre conservan 1,6 h/PF.
 ### Alcance que se incorpora
 
 La capacidad liberada se aplica en dos frentes: funcionalidades diferidas en el punto 9.11 y
-funcionalidades nuevas surgidas de la validación con el cliente durante la iteración 1 (RF-27 a
+pedidos del cliente durante la iteración 1, registrados como requerimientos en el punto 4.1 (RF-27 a
 RF-33 y la ampliación de RF-02, RF-03, RF-08, RF-09 y RF-15). Cada función se cuenta una sola vez,
 con las tablas y pesos del punto 9.1.
+
+Esto no contradice la acción preventiva de RG-05 (punto 11), que pide sacar del alcance algo de
+valor equivalente por cada requerimiento nuevo. Esa regla protege la capacidad comprometida. Aquí lo
+nuevo se dimensiona en puntos de función y entra con capacidad que liberó la recalibración, sin
+tocar la reserva de contingencia.
 
 **Diferidas que se reincorporan**
 

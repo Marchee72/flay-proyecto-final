@@ -10,17 +10,18 @@ cuesta producir el sistema.
 
 ### 6.1.1 Esfuerzo y distribución por rol
 
-El esfuerzo total de **770 horas** proviene del cálculo de tamaño del punto 9. La distribución por rol
+El esfuerzo total de **773 horas** proviene del cálculo de tamaño del punto 9, con la razón de
+productividad recalibrada al cierre de la iteración 1 (punto 9.14). La distribución por rol
 responde a la asignación preliminar del punto 4.5.3, ajustada al método formal de dimensionamiento.
 
 | Rol | Valor hora | Horas | Subtotal |
 |---|---:|---:|---:|
 | Líder de proyecto | $ 106.000 | 70 | $ 7.420.000 |
-| Analista funcional | $ 74.000 | 150 | $ 11.100.000 |
+| Analista funcional | $ 74.000 | 151 | $ 11.174.000 |
 | Diseñador | $ 86.000 | 105 | $ 9.030.000 |
-| Programador | $ 90.000 | 325 | $ 29.250.000 |
-| Tester | $ 77.000 | 120 | $ 9.240.000 |
-| **Subtotal costos propios** | | **770** | **$ 66.040.000** |
+| Programador | $ 90.000 | 326 | $ 29.340.000 |
+| Tester | $ 77.000 | 121 | $ 9.317.000 |
+| **Subtotal costos propios** | | **773** | **$ 66.281.000** |
 
 Valores hora tomados de la tabla de honorarios del Consejo Profesional de Ciencias Informáticas de la
 Provincia de Santa Fe, referencial orientativa, actualizados a marzo de 2026.
@@ -30,7 +31,7 @@ Provincia de Santa Fe, referencial orientativa, actualizados a marzo de 2026.
 | Concepto | Importe |
 |---|---:|
 | Auditoría de seguridad y prueba de penetración por empresa externa especializada, previa a la puesta en producción | $ 6.500.000 |
-| **Costo total del proyecto** | **$ 72.540.000** |
+| **Costo total del proyecto** | **$ 72.781.000** |
 
 La auditoría externa se contrata porque la seguridad es un requisito obligatorio de la cátedra y
 porque el equipo no puede auditar con objetividad el código que escribió. El alcance contratado cubre
@@ -55,9 +56,9 @@ fuente.
 
 | Concepto | Importe |
 |---|---:|
-| Costo total del proyecto | $ 72.540.000 |
-| Margen del 35 % | $ 25.389.000 |
-| **Precio de venta** | **$ 97.929.000** |
+| Costo total del proyecto | $ 72.781.000 |
+| Margen del 35 % | $ 25.473.350 |
+| **Precio de venta** | **$ 98.254.350** |
 
 **Descartado.** El precio equivale al 74 % de los honorarios anuales de Grupo Delta. Ninguna
 administradora de esta escala afronta ese desembolso, y el análisis del punto 5.4 muestra que el
@@ -76,7 +77,7 @@ administra. El proveedor conserva la titularidad del código y presta el servici
    unidades administradas, que es exactamente la base sobre la cual el cliente cobra sus honorarios.
    Una administradora que crece paga más porque gana más; una que se achica paga menos.
 2. **Elimina la barrera de entrada.** Un desembolso inicial de $ 4.850.000 es asumible; uno de
-   $ 97.929.000 no lo es.
+   $ 98.254.350 no lo es.
 3. **Permite amortizar el desarrollo entre varios clientes**, que es la única forma de que un sistema
    de esta complejidad sea económicamente accesible para administradoras pequeñas.
 4. **Incluye la infraestructura**, que en la alternativa elegida es administrada por el proveedor. Al
@@ -135,7 +136,7 @@ la mejora de su propia rentabilidad.
 
 | Indicador | Valor |
 |---|---|
-| Inversión a recuperar | $ 72.540.000 |
+| Inversión a recuperar | $ 72.781.000 |
 | Clientes necesarios para el punto de equilibrio en el primer año | **6 clientes** del tamaño de Grupo Delta |
 | Clientes necesarios considerando solo el abono, sin implementación | 8 clientes |
 | Mercado potencial estimado en Rosario | Más de 200 administradoras registradas |
@@ -229,7 +230,7 @@ Vencido el período de puesta a punto, el soporte queda incluido en el abono con
 
 | Concepto | Valor |
 |---|---:|
-| Costo de desarrollo del sistema | $ 72.540.000 |
+| Costo de desarrollo del sistema | $ 72.781.000 |
 | Precio para Grupo Delta, implementación inicial | $ 4.850.000 |
 | Precio para Grupo Delta, abono mensual | $ 848.400 |
 | Precio para Grupo Delta, primer año | $ 15.030.800 |

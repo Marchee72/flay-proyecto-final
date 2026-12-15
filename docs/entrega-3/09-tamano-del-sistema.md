@@ -347,39 +347,43 @@ cursado.
 
 ## 9.12 Distribución del esfuerzo
 
+La distribución corresponde al **esfuerzo vigente** de 773 horas, que resulta de la recalibración
+al cierre de la iteración 1 (punto 9.14). Los porcentajes por etapa y los valores hora son los del
+plan inicial de 770 horas.
+
 ### Por etapa del ciclo de vida
 
 | Etapa | Porcentaje | Horas |
 |---|---:|---:|
 | Análisis y relevamiento | 14 % | 108 |
-| Diseño | 16 % | 123 |
-| Construcción | 46 % | 354 |
+| Diseño | 16 % | 124 |
+| Construcción | 46 % | 356 |
 | Pruebas | 15 % | 116 |
 | Documentación, capacitación y despliegue | 9 % | 69 |
-| **Total** | **100 %** | **770** |
+| **Total** | **100 %** | **773** |
 
 ### Por rol
 
 | Rol | Horas | Valor hora | Subtotal |
 |---|---:|---:|---:|
 | Líder de proyecto | 70 | $ 106.000 | $ 7.420.000 |
-| Analista funcional | 150 | $ 74.000 | $ 11.100.000 |
+| Analista funcional | 151 | $ 74.000 | $ 11.174.000 |
 | Diseñador | 105 | $ 86.000 | $ 9.030.000 |
-| Programador | 325 | $ 90.000 | $ 29.250.000 |
-| Tester | 120 | $ 77.000 | $ 9.240.000 |
-| **Total** | **770** | | **$ 66.040.000** |
+| Programador | 326 | $ 90.000 | $ 29.340.000 |
+| Tester | 121 | $ 77.000 | $ 9.317.000 |
+| **Total** | **773** | | **$ 66.281.000** |
 
 Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 
 ### Por iteración
 
-| Iteración | PF ajustados | Horas | Semanas a 24 h |
-|---|---:|---:|---:|
-| Iteración 1 — Núcleo | 138 | 221 | 9,2 |
-| Iteración 2 — Liquidación | 121 | 194 | 8,1 |
-| Iteración 3 — Servicios y análisis | 152 | 243 | 10,1 |
-| Análisis, diseño y cierre, transversales | 70 | 112 | 4,7 |
-| **Total** | **481** | **770** | **32,1** |
+| Iteración | PF ajustados | Razón | Horas | Semanas a 24 h |
+|---|---:|---:|---:|---:|
+| Iteración 1 — Núcleo | 138 | 1,6 | 221 | 9,2 |
+| Iteración 2 — Liquidación | 149 | 0,7 | 104 | 4,3 |
+| Iteración 3 — Servicios y análisis | 480 | 0,7 | 336 | 14,0 |
+| Análisis, diseño y cierre, transversales | 70 | 1,6 | 112 | 4,7 |
+| **Total** | **837** | | **773** | **32,2** |
 
 ## 9.13 Comparación con la estimación preliminar
 
@@ -388,6 +392,7 @@ Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 | Preliminar, punto 4.5.3 | Analogía y juicio experto | 655 | — |
 | Formal, alcance completo | Puntos de función IFPUG | 934 | +42,6 % |
 | Formal, alcance comprometido | Puntos de función IFPUG | 770 | +17,6 % |
+| Recalibrada al cierre de la iteración 1 | Puntos de función IFPUG, razón recalibrada (punto 9.14) | 773 | +18,0 % |
 
 La estimación preliminar subestimaba el esfuerzo en un 42,6 % respecto del alcance completo. El
 desvío se concentra en tres áreas que el juicio experto tiende a minimizar: la cantidad de
@@ -395,6 +400,219 @@ transacciones de mantenimiento, que individualmente parecen triviales pero suman
 función, la complejidad de las salidas con lógica de derivación, y el peso de las funciones
 asistidas. Esta comparación es la justificación empírica de por qué la consigna exige calcular el
 tamaño antes de elaborar el cronograma definitivo.
+
+La fila recalibrada queda apenas por encima del alcance comprometido inicial aunque el alcance creció
+un 74 %. No es que la funcionalidad agregada no cueste: la razón se corrigió con lo medido en la
+iteración 1, como se explica en el punto 9.14.
+
+## 9.14 Recalibración al cierre de la iteración 1
+
+El punto 9.9.2 fija que la razón de productividad se recalibra al cierre de cada iteración con las
+horas efectivamente insumidas, y la acción preventiva de RG-02 (punto 11) dice lo mismo. Esta
+sección registra la recalibración hecha al cerrar la iteración 1, el 10/09/2026, y la ampliación de
+alcance que esa recalibración hizo posible.
+
+### Dato medido
+
+| Concepto | Valor |
+|---|---:|
+| Puntos de función ajustados de la iteración 1 | 138 |
+| Esfuerzo planificado | 221 h |
+| Tiempo de reloj medido | 18,4 h |
+| Razón resultante | 0,13 h/PF |
+
+El equipo no llevó parte de horas. El tiempo medido es tiempo de reloj: por cada día de trabajo, el
+lapso entre el primer y el último registro en el repositorio. No equivale a horas persona y tiende a
+sobrestimarlas, porque incluye las pausas dentro de una misma jornada (punto 14.5).
+
+### Por qué no se adopta la razón medida
+
+Adoptar 0,13 h/PF sería calibrar con una sola iteración y con una medida que no es la que la razón
+supone. La iteración 1 es además la de mayor proporción de mantenimiento estándar de datos, que es
+justamente la funcionalidad que el entorno resuelve de fábrica. Lo que resta tiene más lógica
+propia: liquidación con TDD (punto 8.3.3), servicios de procesamiento automático y la integración
+con una pasarela de pagos externa.
+
+Se adopta una razón conservadora, más de cinco veces la medida:
+
+> **Razón recalibrada (R): 0,7 horas por punto de función ajustado**, para las iteraciones 2 y 3.
+
+El valor se eligió para que la reserva de contingencia quede en el mismo nivel que el plan inicial
+(21,7 %). Con 0,8 h/PF la reserva caería al 15,0 %, el piso del rango que cita el punto 9.10, y lo
+que se incorpora tiene más riesgo técnico que lo que reemplaza. La iteración 1, ya insumida, y las
+actividades transversales de análisis, diseño y cierre conservan 1,6 h/PF.
+
+### Alcance que se incorpora
+
+La capacidad liberada se aplica en dos frentes: funcionalidades diferidas en el punto 9.11 y
+funcionalidades nuevas surgidas de la validación con el cliente durante la iteración 1 (RF-27 a
+RF-33 y la ampliación de RF-02, RF-03, RF-08, RF-09 y RF-15). Cada función se cuenta una sola vez,
+con las tablas y pesos del punto 9.1.
+
+**Diferidas que se reincorporan**
+
+| # en 9.11 | Funcionalidad | Tipo | PF |
+|---:|---|---|---:|
+| 2 | Exportación completa de los datos del consorcio | EO | 7 |
+| 3 | Informe de precisión de la asistencia automática | EO | 5 |
+| 6 | Carga masiva de unidades y coeficientes (importación del padrón desde planilla, RF-02) | EI | 6 |
+| 7 | Anulación de liquidación con rectificativa (solo la última vigente, RN-06) | EI | 6 |
+| 11 | Baja lógica de consorcio (archivado, RN-22) | EI | 3 |
+| 12 | Baja lógica de unidad | EI | 3 |
+| 13 | Baja de usuario | EI | 3 |
+| 15 | Baja de documento del consorcio (archivado, RN-22) | EI | 3 |
+| 17 | Marcado de notificación como leída | EI | 3 |
+| 18 | Modificación de espacio común | EI | 4 |
+| 23 | Listado de notificaciones del usuario | EQ | 3 |
+| | **Total reincorporado** | | **46** |
+
+**Archivos lógicos internos nuevos**
+
+| # | Archivo lógico | Entidades que agrupa | RET | DET | Complejidad | PF |
+|---:|---|---|---:|---:|---|---:|
+| 15 | Vencimientos y recargos | TramoVencimiento, VencimientoLiquidacion, InteresLiquidado | 3 | 16 | Baja | 7 |
+| 16 | Pagos en línea | IntentoDePago, CredencialPagoAdministradora | 2 | 18 | Baja | 7 |
+| 17 | Conversaciones con el asistente | ConversacionAsistente, MensajeAsistente | 2 | 12 | Baja | 7 |
+| 18 | Asambleas | Asamblea, PuntoAsamblea, OpcionPunto, UnidadEnAsamblea, VotoAsamblea, OposicionDecision, ObservacionAsamblea | 7 | 45 | Alta | 15 |
+| 19 | Poderes | Poder | 1 | 8 | Baja | 7 |
+| 20 | Actas | ActaAsamblea, FirmanteActa | 2 | 14 | Baja | 7 |
+| 21 | Sugerencias de configuración | SugerenciaConfiguracion | 1 | 10 | Baja | 7 |
+| | | | | | **Subtotal ILF** | **57** |
+
+**Archivos de interfaz externa nuevos**
+
+| # | Archivo | RET | DET | Complejidad | PF |
+|---:|---|---:|---:|---|---:|
+| 1 | Estado de los cobros en la pasarela de pagos externa | 1 | 8 | Baja | 5 |
+| | | | | **Subtotal EIF** | **5** |
+
+A diferencia de los servicios del punto 9.3, la pasarela sí mantiene un grupo lógico de datos que el
+sistema lee: el estado de cada cobro, que se consulta para conciliar el pago.
+
+**Entradas externas nuevas**
+
+| # | Entrada externa | FTR | DET | Compl. | PF |
+|---:|---|---:|---:|---|---:|
+| 49 | Configuración de vencimientos escalonados y tasa de mora | 2 | 10 | Media | 4 |
+| 50 | Importación en lote de ocupantes con invitación posterior | 3 | 10 | Alta | 6 |
+| 51 | Archivado de espacio común | 1 | 4 | Baja | 3 |
+| 52 | Restauración de lo archivado | 2 | 4 | Media | 4 |
+| 53 | Inicio de pago en línea | 3 | 8 | Alta | 6 |
+| 54 | Confirmación del pago por aviso o conciliación con la pasarela | 4 | 10 | Alta | 6 |
+| 55 | Configuración de las credenciales de la pasarela | 1 | 5 | Baja | 3 |
+| 56 | Configuración de los medios de pago fuera de la pasarela | 1 | 5 | Baja | 3 |
+| 57 | Mensaje al asistente conversacional | 4 | 10 | Alta | 6 |
+| 58 | Confirmación de la operación propuesta por el asistente | 3 | 8 | Alta | 6 |
+| 59 | Aplicación o descarte de una sugerencia de configuración | 3 | 8 | Alta | 6 |
+| 60 | Solicitud de análisis de configuración de un documento | 2 | 4 | Media | 4 |
+| 61 | Convocatoria de asamblea con orden del día | 3 | 15 | Alta | 6 |
+| 62 | Modificación o cancelación de la asamblea antes de convocar | 2 | 10 | Media | 4 |
+| 63 | Otorgamiento y revocación de poder | 3 | 6 | Alta | 6 |
+| 64 | Apertura de la asamblea con congelado del padrón | 4 | 10 | Alta | 6 |
+| 65 | Acreditación de asistencia por unidad | 3 | 5 | Alta | 6 |
+| 66 | Emisión o cambio de voto | 3 | 5 | Alta | 6 |
+| 67 | Apertura y cierre de la votación de un punto | 3 | 6 | Alta | 6 |
+| 68 | Notas de la sala y observaciones de los presentes | 2 | 5 | Media | 4 |
+| 69 | Edición del acta | 2 | 8 | Media | 4 |
+| 70 | Firma electrónica del acta | 3 | 6 | Alta | 6 |
+| 71 | Registro de oposición a una decisión provisoria | 3 | 6 | Alta | 6 |
+| 72 | Finalización de la asamblea | 3 | 6 | Alta | 6 |
+| | | | | **Subtotal EI** | **123** |
+
+**Salidas externas nuevas**
+
+| # | Salida externa | FTR | DET | Compl. | PF |
+|---:|---|---:|---:|---|---:|
+| 20 | Monto exigible según la fecha y el vencimiento vigente | 3 | 8 | Media | 5 |
+| 21 | Resultado en vivo por doble mayoría | 4 | 12 | Alta | 7 |
+| 22 | Verificación del quórum | 3 | 8 | Media | 5 |
+| 23 | Convocatoria por correo con evento de calendario | 3 | 10 | Media | 5 |
+| 24 | Aviso a los ausentes de las decisiones provisorias | 3 | 8 | Media | 5 |
+| 25 | Documento del acta para firma y publicación | 5 | 20 | Alta | 7 |
+| 26 | Borrador del acta redactado por el servicio automático | 4 | 12 | Alta | 7 |
+| 27 | Respuesta del asistente conversacional | 4 | 12 | Alta | 7 |
+| 28 | Recordatorio de firmas pendientes | 2 | 6 | Baja | 4 |
+| | | | | **Subtotal EO** | **52** |
+
+**Consultas externas nuevas**
+
+| # | Consulta externa | FTR | DET | Compl. | PF |
+|---:|---|---:|---:|---|---:|
+| 25 | Consulta de los vencimientos configurados | 1 | 6 | Baja | 3 |
+| 26 | Estado de un intento de pago | 2 | 6 | Media | 4 |
+| 27 | Historial de conversaciones con el asistente | 2 | 8 | Media | 4 |
+| 28 | Sugerencias de configuración por documento | 2 | 10 | Media | 4 |
+| 29 | Listado de asambleas | 1 | 8 | Baja | 3 |
+| 30 | Consulta de la asamblea con orden del día y padrón | 4 | 15 | Alta | 6 |
+| 31 | Listado de poderes | 2 | 8 | Media | 4 |
+| 32 | Consulta del acta y sus firmas | 2 | 10 | Media | 4 |
+| 33 | Listado de lo archivado | 3 | 8 | Alta | 6 |
+| | | | | **Subtotal EQ** | **38** |
+
+**Resumen de lo incorporado**
+
+| Origen | Puntos de función sin ajustar |
+|---|---:|
+| Diferidas que se reincorporan | 46 |
+| Archivos lógicos internos nuevos | 57 |
+| Archivos de interfaz externa nuevos | 5 |
+| Entradas externas nuevas | 123 |
+| Salidas externas nuevas | 52 |
+| Consultas externas nuevas | 38 |
+| **Total incorporado** | **321** |
+
+### Factor de ajuste
+
+Se mantiene en **1,11**. La única característica que lo incorporado podría mover es la n.º 2,
+procesamiento distribuido: la pasarela de pagos y el canal en tiempo real de la asamblea son
+servicios externos nuevos, pero ya estaban contemplados en el grado 2 asignado, que contaba con
+servicios externos de correo, almacenamiento y procesamiento automático. Si se subiera a 3, el VAF
+pasaría a 1,12 y el tamaño ajustado crecería menos del 1 %.
+
+### Esfuerzo vigente
+
+```
+UFP vigente = 433 + 321 = 754
+AFP vigente = 754 × 1,11 = 836,94 ≈ 837 puntos de función ajustados
+            = 481 del alcance inicial + 356 incorporados
+
+Esfuerzo vigente = iteración 1 + transversales + (iteraciones 2 y 3) × R
+                 = 138 × 1,6 + 70 × 1,6 + (149 + 480) × 0,7
+                 = 221 + 112 + 440
+                 = 773 horas
+```
+
+Lo incorporado se reparte por afinidad. La iteración 2 suma los vencimientos escalonados y la
+anulación de liquidación (25 PF sin ajustar, 28 ajustados), que pertenecen al motor de liquidación.
+La iteración 3 suma todo lo demás (296 PF sin ajustar, 328 ajustados). La importación del padrón,
+que por su contenido corresponde a la iteración 1, va a la 3, porque se incorporó después de cerrar
+la 1.
+
+| Verificación | Valor |
+|---|---:|
+| Capacidad total disponible | 984 h |
+| Esfuerzo vigente | 773 h |
+| **Reserva de contingencia** | **211 h, equivalentes al 21,4 %** |
+
+### Funcionalidades que siguen diferidas
+
+| # en 9.11 | Funcionalidad | Tipo | PF |
+|---:|---|---|---:|
+| 1 | Certificado de deuda | EO | 5 |
+| 4 | Ocupación de espacios comunes | EO | 5 |
+| 5 | Aviso de vencimiento próximo | EO | 5 |
+| 8 | Anulación de pago | EI | 4 |
+| 9 | Alta de rubro de gasto | EI | 3 |
+| 10 | Modificación de rubro de gasto | EI | 3 |
+| 14 | Baja lógica de proveedor | EI | 3 |
+| 16 | Modificación o baja de novedad | EI | 3 |
+| 19 | Consulta de proveedor con histórico | EQ | 6 |
+| 20 | Consulta de la bitácora de auditoría | EQ | 4 |
+| 21 | Listado de rubros | EQ | 3 |
+| 22 | Descarga de comprobante como transacción independiente | EQ | 3 |
+| | **Total que sigue diferido** | | **47** |
+
+Las formas de resolverlas mientras tanto son las de la tabla del punto 9.11.
 
 ## Referencias
 

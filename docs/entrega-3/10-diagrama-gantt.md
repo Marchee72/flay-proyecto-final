@@ -5,9 +5,8 @@
 
 ## 10.1 Base de la planificación
 
-Este cronograma reemplaza al preliminar del punto 4.5 y se construye sobre los resultados del
-dimensionamiento del punto 9, tal como exige la consigna. Refleja el **plan vigente**, que resulta
-de recalibrar la razón de productividad al cierre de la iteración 1 (punto 9.14).
+Este cronograma reemplaza al preliminar del punto 4.5 y sale del dimensionamiento del punto 9. Refleja
+el **plan vigente**, recalibrado al cierre de la iteración 1 (§ 9.14).
 
 | Parámetro | Valor | Origen |
 |---|---:|---|
@@ -30,8 +29,7 @@ de recalibrar la razón de productividad al cierre de la iteración 1 (punto 9.1
 | Duración de la iteración 3 | 8,0 semanas | 10,1 semanas | 13,9 semanas | Suma asambleas, pago en línea, asistente conversacional y lo reincorporado |
 | Contingencia explícita | No prevista | 214 h | 213 h | Se mantiene cerca del 21,7 % del plan inicial |
 
-Las duraciones de esta tabla son las del punto 9.12, que incluyen la parte de análisis y diseño de
-cada iteración.
+Las duraciones son las de § 9.12, que incluyen la parte de análisis y diseño de cada iteración.
 
 ## 10.2 Estructura de descomposición del trabajo
 
@@ -89,9 +87,8 @@ cada iteración.
 | 6.5 | Poster y puesta en sociedad | 16 | Cátedra |
 | | **Total** | **771** | |
 
-Las horas de las iteraciones son las de construcción y pruebas. El punto 9.12 imputa a cada
-iteración también su parte del análisis y del diseño; aquí esa parte se agrupa en los paquetes 1 y
-2, para no contarla dos veces. Las iteraciones 2 y 3 están a la razón recalibrada del punto 9.14.
+Las horas de las iteraciones son de construcción y pruebas; su parte de análisis y diseño, que
+§ 9.12 imputa a cada iteración, se agrupa en los paquetes 1 y 2 para no contarla dos veces.
 
 ## 10.3 Diagrama de Gantt definitivo
 
@@ -207,40 +204,27 @@ flowchart LR
 | 5.9 Asambleas y votación | 43 | Es el paquete más grande del plan vigente y aplica reglas legales (CCyC arts. 2059 y 2060) que no admiten aproximaciones |
 | 6.2 Auditoría de seguridad externa | 22 | Depende de un tercero y su remediación no puede estimarse hasta conocer los hallazgos |
 
-**Duración del camino crítico:** de 9/03/2026 a 12/12/2026, 39,7 de las 41 semanas disponibles. En
-el calendario quedan 6 días de reserva al final, ubicados después de la última actividad y no
-distribuidos entre las actividades, para que no se consuman silenciosamente. El resto de la reserva
-de 213 horas es capacidad que el plan no compromete en los meses de análisis (abril y mayo), que
-avanzan al ritmo de las entregas académicas.
+Las actividades críticas son el motor de liquidación (4.2, 17 h: concentra la lógica regulada), la
+validación en paralelo (4.6, 4 h: condición de aceptación del entregable 3, depende del cliente), el
+panel de indicadores (5.5, 15 h: requisito obligatorio de la cátedra), las asambleas (5.9, 43 h: el
+paquete más grande, con reglas legales de los arts. 2059 y 2060 del CCyC) y la auditoría de
+seguridad externa (6.2, 22 h: depende de un tercero).
 
-El margen de calendario es menor que el del plan inicial, que dejaba 9 semanas al final. Es el costo
-de haber ampliado el alcance al recalibrar, y por eso la política del punto 10.8 fija de antemano
-qué se recorta si la reserva se consume.
+**Duración del camino crítico:** de 9/03/2026 a 12/12/2026, 39,7 de las 41 semanas. Los 6 días de
+reserva de calendario van al final, no repartidos, para que no se consuman en silencio; el resto de
+las 213 horas de reserva es capacidad no comprometida en abril y mayo. El margen es menor que el del
+plan inicial (9 semanas): es el costo de haber ampliado el alcance, y por eso § 10.8 fija de antemano
+qué se recorta.
 
 ## 10.5 Asignación de recursos
 
-| Paquete | Integrante 1 | Integrante 2 | Modalidad |
-|---|---|---|---|
-| 1 Análisis preliminar | 50 % | 50 % | Trabajo conjunto |
-| 2.1 Modelo de datos | 70 % | 30 % | Integrante 1 conduce |
-| 2.4 Arquitectura | 70 % | 30 % | Integrante 1 conduce |
-| 2.5 Prototipo de interfaz | 20 % | 80 % | Integrante 2 conduce |
-| 3.1 Cimientos | 60 % | 40 % | Integrante 1 conduce |
-| 3.2 Autenticación y roles | 50 % | 50 % | **Programación en pares**: superficie de seguridad |
-| 3.3 a 3.7 | 50 % | 50 % | Trabajo paralelo con revisión cruzada |
-| 4.2 Motor de liquidación | 50 % | 50 % | **Programación en pares**: núcleo del negocio |
-| 4.3 a 4.5, 4.7 | 40 % | 60 % | Integrante 2 conduce |
-| 5.2 a 5.4 | 30 % | 70 % | Integrante 2 conduce |
-| 5.5 Indicadores | 80 % | 20 % | Integrante 1 conduce |
-| 5.1, 5.6 a 5.8, 5.12, 5.13 Funciones asistidas | 80 % | 20 % | Integrante 1 conduce |
-| 5.9, 5.10 Asambleas | 50 % | 50 % | Trabajo paralelo con revisión cruzada |
-| 5.11 Pago en línea | 60 % | 40 % | Integrante 1 conduce |
-| 5.14, 5.15 | 30 % | 70 % | Integrante 2 conduce |
-| 6 Cierre | 50 % | 50 % | Trabajo conjunto |
-
-Los dos paquetes marcados como programación en pares son los únicos donde se acepta consumir el doble
-de capacidad, conforme al criterio del punto 8.3.3: la autorización por consorcio y el cálculo de
-liquidación son los lugares donde un error tiene el costo más alto y la detección más tardía.
+El trabajo de análisis y el cierre son conjuntos; el resto se reparte con un integrante que conduce
+y otro que revisa. El integrante 1 conduce el modelo de datos, la arquitectura, los cimientos, los
+indicadores, las funciones asistidas y el pago en línea; el integrante 2, el prototipo de interfaz,
+documentos, pagos, reclamos, reservas, comunicación, importación y archivado. Los núcleos de 3.3 a 3.7
+y las asambleas se trabajan en paralelo con revisión cruzada. Solo dos paquetes van en
+**programación en pares**, el doble de capacidad (§ 8.3.3): autenticación y roles (3.2) y el motor
+de liquidación (4.2), donde un error cuesta más y se detecta más tarde.
 
 ## 10.6 Curva de esfuerzo
 
@@ -257,11 +241,10 @@ liquidación son los lugares donde un error tiene el costo más alto y la detecc
 | Noviembre 2026 | 5.12 a 5.15, 6.1, 6.2 | 103 | 732 |
 | Diciembre 2026 | 6.2 a 6.4 | 39 | 771 |
 
-El pico se ubica en julio, cuando el prototipo de interfaz y el diseño de indicadores se superponen
-con el inicio de la construcción. Supera la capacidad mensual promedio, de unas 104 horas, y se
-absorbe con la conducción separada del punto 10.5: el prototipo lo conduce el integrante 2 y los
-cimientos el integrante 1. De agosto a noviembre la carga se mantiene cerca de la capacidad, en el
-período de mayor carga académica del cursado, lo que se registra como riesgo en el punto 11.
+El pico de julio, cuando el prototipo de interfaz se superpone con el inicio de la construcción,
+supera la capacidad mensual promedio (unas 104 horas) y se absorbe con la conducción separada de
+§ 10.5. De agosto a noviembre la carga ronda la capacidad, en la época de más carga académica,
+riesgo que registra el punto 11.
 
 ## 10.7 Hitos de control
 
@@ -280,9 +263,8 @@ período de mayor carga académica del cursado, lo que se registra como riesgo e
 | Auditoría de seguridad superada | 03/12/2026 | Sin hallazgos de severidad alta pendientes |
 | Entrega del prototipo | 18/12/2026 | Sistema desplegado, manuales entregados |
 
-El hito del 13/09/2026 es el de mayor valor de control: si la liquidación de un consorcio real no
-coincide con la planilla del cliente en esa fecha, el proyecto está en problemas y quedan trece
-semanas para reaccionar. Está deliberadamente ubicado antes de que empiece la iteración más grande.
+El hito del 13/09/2026 es el de mayor valor: si la liquidación de un consorcio real no coincide con
+la planilla del cliente, quedan trece semanas para reaccionar, antes de la iteración más grande.
 
 ## 10.8 Política de gestión de desvíos
 
@@ -293,6 +275,5 @@ semanas para reaccionar. Está deliberadamente ubicado antes de que empiece la i
 | De 100 a 160 h | Se difieren el asistente conversacional (RF-27, 15 h), la consulta documental en lenguaje natural (RF-20, 6 h) y el triage asistido (RF-12, 4 h) |
 | Más de 160 h | Se difiere además la extracción asistida de comprobantes (RF-06, 7 h) y se reduce el panel de indicadores a los cuatro indicadores vinculados a objetivos del punto 3 |
 
-El orden de recorte está fijado de antemano, de mayor a menor prescindibilidad, y respeta la
-restricción de no afectar los requisitos obligatorios de la cátedra hasta el último escalón. Decidir
-esto ahora, y no bajo la presión de la fecha, es lo que evita recortar lo equivocado.
+El orden de recorte está fijado de antemano, de lo más a lo menos prescindible, y no toca los
+requisitos obligatorios de la cátedra hasta el último escalón.

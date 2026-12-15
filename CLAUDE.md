@@ -77,8 +77,9 @@ nueva, vía skills: `/speckit-constitution` → `/speckit-specify` → `/speckit
 
 Los directorios `entrega-1/`, `entrega-2/`, `entrega-3/`, `entrega-final/` corresponden a las cuatro
 entregas académicas; los archivos llevan el número del punto de la consigna (`07-`, `12-`, …). Las
-entregas 1 a 3 (puntos 1–12) están completas; la última (puntos 13–18) son esqueletos con secciones
-marcadas *"A completar"*, que se llenan durante la construcción.
+cuatro entregas (puntos 1–18) están completas. Las cifras de planificación (puntos 6, 9, 10 y 14.5)
+salen del plan vigente de § 9.14, con la razón recalibrada al cierre de la iteración 1: si cambia el
+alcance, se recalcula desde ahí.
 
 Convenciones al editar docs:
 
@@ -114,7 +115,7 @@ que permite probar la liquidación sin base de datos.
 - **Presentación**: vistas y formularios. Sin reglas de negocio, sin acceso directo a la base.
 - **Aplicación**: orquesta casos de uso, verifica autorización por rol y por consorcio, abre
   transacciones, registra auditoría. Sin cálculos de negocio.
-- **Dominio**: RN-01 a RN-22 — prorrateo, intereses, imputación, asambleas.
+- **Dominio**: RN-01 a RN-26 — prorrateo, intereses, imputación, asambleas.
 - **Infraestructura**: repositorios, ORM, almacenamiento de objetos, correo, servicios externos.
 
 ### Stack
@@ -127,8 +128,8 @@ Los documentos de **análisis y diseño** (puntos 1 a 12) describen capacidades,
 seguir así: la consigna pide la elección de producto en el punto 14, no antes. **No introducir
 nombres de producto en `docs/entrega-1/` a `docs/entrega-3/`.**
 
-Sigue abierto el punto 14.3 (proveedor de servicios de IA), diferido a propósito hasta la
-iteración 3.
+El punto 14.3 (proveedor de servicios de IA) está decidido en § 14.3, tras las pruebas de concepto
+de § 8.4.3.
 
 **TypeScript no tiene decimal nativo** — es el único criterio que el lenguaje elegido incumple, y
 § 14.1 lo declara con cinco medidas de contención verificables. Las dos operativas al escribir

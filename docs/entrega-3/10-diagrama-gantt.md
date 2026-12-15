@@ -11,24 +11,24 @@ de recalibrar la razón de productividad al cierre de la iteración 1 (punto 9.1
 
 | Parámetro | Valor | Origen |
 |---|---:|---|
-| Esfuerzo vigente | 773 h | Punto 9.14 |
+| Esfuerzo vigente | 771 h | Punto 9.14 |
 | Capacidad semanal del equipo | 24 h | 2 personas × 12 h |
 | Semanas disponibles | 41 | 09/03/2026 a 18/12/2026 |
 | Capacidad total | 984 h | 41 × 24 |
-| Reserva de contingencia | 211 h, 21,4 % | Punto 9.14 |
+| Reserva de contingencia | 213 h, 21,6 % | Punto 9.14 |
 | Reserva para refactorización | 10 % de cada iteración | Punto 8.6 |
 
 ### Diferencias respecto del cronograma preliminar y del plan inicial
 
 | Aspecto | Preliminar (punto 4.5) | Plan inicial (punto 9.11) | Vigente (punto 9.14) | Motivo del cambio |
 |---|---:|---:|---:|---|
-| Esfuerzo total | 655 h | 770 h | 773 h | El dimensionamiento formal corrigió una subestimación del 17,6 %; la recalibración absorbió la ampliación de alcance |
-| Alcance | 526 PF | 433 PF | 754 PF | El plan inicial difirió 93 PF; al recalibrar se reincorporaron 46 y se sumaron RF-27 a RF-33 |
+| Esfuerzo total | 655 h | 770 h | 771 h | El dimensionamiento formal corrigió una subestimación del 17,6 %; la recalibración absorbió la ampliación de alcance |
+| Alcance | 526 PF | 433 PF | 751 PF | El plan inicial difirió 93 PF; al recalibrar se reincorporaron 43 y se sumaron RF-27 a RF-33 |
 | Razón de productividad | — | 1,6 h/PF | 1,6 y 0,7 h/PF | La iteración 1 midió 0,13 h/PF de reloj; se adoptó 0,7 para las iteraciones 2 y 3 |
 | Duración de la iteración 1 | 6,2 semanas | 9,2 semanas | 9,2 semanas | 221 h medidas contra 110 h estimadas por analogía |
 | Duración de la iteración 2 | 4,4 semanas | 8,1 semanas | 4,3 semanas | Suma los vencimientos escalonados, a la razón recalibrada |
-| Duración de la iteración 3 | 8,0 semanas | 10,1 semanas | 14,0 semanas | Suma asambleas, pago en línea, asistente conversacional y lo reincorporado |
-| Contingencia explícita | No prevista | 214 h | 211 h | Se mantiene cerca del 21,7 % del plan inicial |
+| Duración de la iteración 3 | 8,0 semanas | 10,1 semanas | 13,9 semanas | Suma asambleas, pago en línea, asistente conversacional y lo reincorporado |
+| Contingencia explícita | No prevista | 214 h | 213 h | Se mantiene cerca del 21,7 % del plan inicial |
 
 Las duraciones de esta tabla son las del punto 9.12, que incluyen la parte de análisis y diseño de
 cada iteración.
@@ -49,9 +49,9 @@ cada iteración.
 | 2.4 | Diseño de la arquitectura | 24 | Punto 12 |
 | 2.5 | Prototipo de interfaz desechable y validación con el cliente | 26 | Punto 8.4.1 |
 | 2.6 | Diseño del módulo de indicadores | 15 | Punto 12 |
-| **3** | **Iteración 1 — Núcleo** | **144** | |
+| **3** | **Iteración 1 — Núcleo** | **143** | |
 | 3.1 | Cimientos: proyecto, esquema, migraciones e integración continua | 22 | — |
-| 3.2 | Autenticación, roles y habilitaciones por consorcio | 29 | RF-03, RNF-03, RNF-04 |
+| 3.2 | Autenticación, roles y habilitaciones por consorcio | 28 | RF-03, RNF-03, RNF-04 |
 | 3.3 | Consorcios, unidades y coeficientes | 27 | RF-01, RF-02 |
 | 3.4 | Personas y ocupaciones | 17 | RF-03 |
 | 3.5 | Rubros, proveedores y gastos | 26 | RF-04, RF-17 |
@@ -65,7 +65,7 @@ cada iteración.
 | 4.5 | Estado de cuenta y cálculo de intereses | 7 | RF-09 |
 | 4.6 | Validación en paralelo contra la planilla del cliente | 4 | Punto 5.1.2 |
 | 4.7 | Vencimientos escalonados y recargos | 13 | RF-08, RN-25, RN-26 |
-| **5** | **Iteración 3 — Servicios y análisis** | **218** | |
+| **5** | **Iteración 3 — Servicios y análisis** | **217** | |
 | 5.1 | Pruebas de concepto de las funciones asistidas | 6 | Punto 8.4.3 |
 | 5.2 | Reclamos con estados, historial y responsables | 12 | RF-11, RF-13 |
 | 5.3 | Espacios comunes y reservas | 9 | RF-15, RF-16 |
@@ -78,8 +78,8 @@ cada iteración.
 | 5.10 | Poderes, actas y oposiciones | 34 | RF-30, RF-32, RF-33, RN-20, RN-21 |
 | 5.11 | Pago en línea mediante pasarela externa | 17 | RF-28, RF-09 |
 | 5.12 | Asistente conversacional | 15 | RF-27 |
-| 5.13 | Sugerencias de configuración desde los documentos | 10 | RF-15, RF-19 |
-| 5.14 | Importación del padrón y de ocupantes, archivado y bajas | 21 | RF-02, RF-03, RN-22 |
+| 5.13 | Sugerencias de configuración desde los documentos | 11 | RF-15, RF-19 |
+| 5.14 | Importación del padrón y de ocupantes, archivado y bajas | 19 | RF-02, RF-03, RN-22 |
 | 5.15 | Exportación, notificaciones y precisión de la asistencia | 9 | Punto 9.14 |
 | **6** | **Cierre** | **112** | |
 | 6.1 | Pruebas integrales y corrección de defectos | 42 | Punto 15 |
@@ -87,7 +87,7 @@ cada iteración.
 | 6.3 | Manuales de usuario | 18 | Punto 16 |
 | 6.4 | Capacitación y puesta en marcha | 14 | Punto 17 |
 | 6.5 | Poster y puesta en sociedad | 16 | Cátedra |
-| | **Total** | **773** | |
+| | **Total** | **771** | |
 
 Las horas de las iteraciones son las de construcción y pruebas. El punto 9.12 imputa a cada
 iteración también su parte del análisis y del diseño; aquí esa parte se agrupa en los paquetes 1 y
@@ -210,7 +210,7 @@ flowchart LR
 **Duración del camino crítico:** de 9/03/2026 a 12/12/2026, 39,7 de las 41 semanas disponibles. En
 el calendario quedan 6 días de reserva al final, ubicados después de la última actividad y no
 distribuidos entre las actividades, para que no se consuman silenciosamente. El resto de la reserva
-de 211 horas es capacidad que el plan no compromete en los meses de análisis (abril y mayo), que
+de 213 horas es capacidad que el plan no compromete en los meses de análisis (abril y mayo), que
 avanzan al ritmo de las entregas académicas.
 
 El margen de calendario es menor que el del plan inicial, que dejaba 9 semanas al final. Es el costo
@@ -250,12 +250,12 @@ liquidación son los lugares donde un error tiene el costo más alto y la detecc
 | Abril 2026 | 1.2, 1.3 | 35 | 90 |
 | Mayo 2026 | 1.4 | 14 | 104 |
 | Junio 2026 | 1.4, 2.1 a 2.4 | 64 | 168 |
-| Julio 2026 | 2.2 a 2.6, 3.1 a 3.3 | 131 | 299 |
-| Agosto 2026 | 3.3 a 3.7, 4.1, 4.2, 5.1 | 109 | 408 |
-| Septiembre 2026 | 4.2 a 4.7, 5.2 a 5.8, 6.5 | 104 | 512 |
-| Octubre 2026 | 5.8 a 5.12, 6.5 | 118 | 630 |
-| Noviembre 2026 | 5.12 a 5.15, 6.1, 6.2 | 104 | 734 |
-| Diciembre 2026 | 6.2 a 6.4 | 39 | 773 |
+| Julio 2026 | 2.2 a 2.6, 3.1 a 3.3 | 130 | 298 |
+| Agosto 2026 | 3.3 a 3.7, 4.1, 4.2, 5.1 | 109 | 407 |
+| Septiembre 2026 | 4.2 a 4.7, 5.2 a 5.8, 6.5 | 104 | 511 |
+| Octubre 2026 | 5.8 a 5.12, 6.5 | 118 | 629 |
+| Noviembre 2026 | 5.12 a 5.15, 6.1, 6.2 | 103 | 732 |
+| Diciembre 2026 | 6.2 a 6.4 | 39 | 771 |
 
 El pico se ubica en julio, cuando el prototipo de interfaz y el diseño de indicadores se superponen
 con el inicio de la construcción. Supera la capacidad mensual promedio, de unas 104 horas, y se

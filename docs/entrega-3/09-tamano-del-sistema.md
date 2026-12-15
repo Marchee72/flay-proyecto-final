@@ -347,7 +347,7 @@ cursado.
 
 ## 9.12 Distribución del esfuerzo
 
-La distribución corresponde al **esfuerzo vigente** de 773 horas, que resulta de la recalibración
+La distribución corresponde al **esfuerzo vigente** de 771 horas, que resulta de la recalibración
 al cierre de la iteración 1 (punto 9.14). El análisis y el diseño ya estaban insumidos al recalibrar
 y conservan sus horas; el resto se reparte entre construcción, pruebas y documentación en las mismas
 proporciones del plan inicial. Los valores hora no cambian.
@@ -356,23 +356,23 @@ proporciones del plan inicial. Los valores hora no cambian.
 
 | Etapa | Porcentaje | Horas |
 |---|---:|---:|
-| Análisis y relevamiento | 14,0 % | 108 |
-| Diseño | 15,9 % | 123 |
-| Construcción | 46,1 % | 356 |
-| Pruebas | 15,1 % | 117 |
-| Documentación, capacitación y despliegue | 8,9 % | 69 |
-| **Total** | **100,0 %** | **773** |
+| Análisis y relevamiento | 14 % | 108 |
+| Diseño | 16 % | 123 |
+| Construcción | 46 % | 355 |
+| Pruebas | 15 % | 116 |
+| Documentación, capacitación y despliegue | 9 % | 69 |
+| **Total** | **100 %** | **771** |
 
 ### Por rol
 
 | Rol | Horas | Valor hora | Subtotal |
 |---|---:|---:|---:|
 | Líder de proyecto | 70 | $ 106.000 | $ 7.420.000 |
-| Analista funcional | 151 | $ 74.000 | $ 11.174.000 |
+| Analista funcional | 150 | $ 74.000 | $ 11.100.000 |
 | Diseñador | 105 | $ 86.000 | $ 9.030.000 |
 | Programador | 326 | $ 90.000 | $ 29.340.000 |
-| Tester | 121 | $ 77.000 | $ 9.317.000 |
-| **Total** | **773** | | **$ 66.281.000** |
+| Tester | 120 | $ 77.000 | $ 9.240.000 |
+| **Total** | **771** | | **$ 66.130.000** |
 
 Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 
@@ -382,12 +382,12 @@ Estos valores son los que se utilizan en el punto 6 para determinar el precio.
 |---|---:|---:|---:|---:|
 | Iteración 1 — Núcleo | 138 | 1,6 | 221 | 9,2 |
 | Iteración 2 — Liquidación | 149 | 0,7 | 104 | 4,3 |
-| Iteración 3 — Servicios y análisis | 480 | 0,7 | 336 | 14,0 |
+| Iteración 3 — Servicios y análisis | 477 | 0,7 | 334 | 13,9 |
 | Cierre y actividades transversales | 70 | 1,6 | 112 | 4,7 |
-| **Total** | **837** | | **773** | **32,2** |
+| **Total** | **834** | | **771** | **32,1** |
 
 Las horas de cada iteración incluyen su parte del análisis y del diseño (231 horas en total), que la
-estructura de descomposición del trabajo del punto 10.2 agrupa en los paquetes 1 y 2. Las 430 horas
+estructura de descomposición del trabajo del punto 10.2 agrupa en los paquetes 1 y 2. Las 428 horas
 restantes de las tres iteraciones son de construcción y pruebas.
 
 ## 9.13 Comparación con la estimación preliminar
@@ -397,7 +397,7 @@ restantes de las tres iteraciones son de construcción y pruebas.
 | Preliminar, punto 4.5.3 | Analogía y juicio experto | 655 | — |
 | Formal, alcance completo | Puntos de función IFPUG | 934 | +42,6 % |
 | Formal, alcance comprometido | Puntos de función IFPUG | 770 | +17,6 % |
-| Recalibrada al cierre de la iteración 1 | Puntos de función IFPUG, razón recalibrada (punto 9.14) | 773 | +18,0 % |
+| Recalibrada al cierre de la iteración 1 | Puntos de función IFPUG, razón recalibrada (punto 9.14) | 771 | +17,7 % |
 
 La estimación preliminar subestimaba el esfuerzo en un 42,6 % respecto del alcance completo. El
 desvío se concentra en tres áreas que el juicio experto tiende a minimizar: la cantidad de
@@ -407,7 +407,7 @@ asistidas. Esta comparación es la justificación empírica de por qué la consi
 tamaño antes de elaborar el cronograma definitivo.
 
 La fila recalibrada queda apenas por encima del alcance comprometido inicial aunque el alcance creció
-un 74 %. No es que la funcionalidad agregada no cueste: la razón se corrigió con lo medido en la
+un 73 %. No es que la funcionalidad agregada no cueste: la razón se corrigió con lo medido en la
 iteración 1, como se explica en el punto 9.14.
 
 ## 9.14 Recalibración al cierre de la iteración 1
@@ -443,7 +443,7 @@ Se adopta una razón conservadora, más de cinco veces la medida:
 > **Razón recalibrada (R): 0,7 horas por punto de función ajustado**, para las iteraciones 2 y 3.
 
 El valor se eligió para que la reserva de contingencia quede en el mismo nivel que el plan inicial
-(21,7 %). Con 0,8 h/PF la reserva caería al 15,0 %, el piso del rango que cita el punto 9.10, y lo
+(21,7 %). Con 0,8 h/PF la reserva caería al 15,2 %, el piso del rango que cita el punto 9.10, y lo
 que se incorpora tiene más riesgo técnico que lo que reemplaza. La iteración 1, ya insumida, y las
 actividades transversales de análisis, diseño y cierre conservan 1,6 h/PF.
 
@@ -464,12 +464,11 @@ con las tablas y pesos del punto 9.1.
 | 7 | Anulación de liquidación con rectificativa (solo la última vigente, RN-06) | EI | 6 |
 | 11 | Baja lógica de consorcio (archivado, RN-22) | EI | 3 |
 | 12 | Baja lógica de unidad | EI | 3 |
-| 13 | Baja de usuario | EI | 3 |
 | 15 | Baja de documento del consorcio (archivado, RN-22) | EI | 3 |
 | 17 | Marcado de notificación como leída | EI | 3 |
 | 18 | Modificación de espacio común | EI | 4 |
 | 23 | Listado de notificaciones del usuario | EQ | 3 |
-| | **Total reincorporado** | | **46** |
+| | **Total reincorporado** | | **43** |
 
 **Archivos lógicos internos nuevos**
 
@@ -558,13 +557,13 @@ sistema lee: el estado de cada cobro, que se consulta para conciliar el pago.
 
 | Origen | Puntos de función sin ajustar |
 |---|---:|
-| Diferidas que se reincorporan | 46 |
+| Diferidas que se reincorporan | 43 |
 | Archivos lógicos internos nuevos | 57 |
 | Archivos de interfaz externa nuevos | 5 |
 | Entradas externas nuevas | 123 |
 | Salidas externas nuevas | 52 |
 | Consultas externas nuevas | 38 |
-| **Total incorporado** | **321** |
+| **Total incorporado** | **318** |
 
 ### Factor de ajuste
 
@@ -577,27 +576,27 @@ pasaría a 1,12 y el tamaño ajustado crecería menos del 1 %.
 ### Esfuerzo vigente
 
 ```
-UFP vigente = 433 + 321 = 754
-AFP vigente = 754 × 1,11 = 836,94 ≈ 837 puntos de función ajustados
-            = 481 del alcance inicial + 356 incorporados
+UFP vigente = 433 + 318 = 751
+AFP vigente = 751 × 1,11 = 833,61 ≈ 834 puntos de función ajustados
+            = 481 del alcance inicial + 353 incorporados
 
 Esfuerzo vigente = iteración 1 + transversales + (iteraciones 2 y 3) × R
-                 = 138 × 1,6 + 70 × 1,6 + (149 + 480) × 0,7
-                 = 221 + 112 + 440
-                 = 773 horas
+                 = 138 × 1,6 + 70 × 1,6 + (149 + 477) × 0,7
+                 = 221 + 112 + 438
+                 = 771 horas
 ```
 
 Lo incorporado se reparte por afinidad. La iteración 2 suma los vencimientos escalonados y la
 anulación de liquidación (25 PF sin ajustar, 28 ajustados), que pertenecen al motor de liquidación.
-La iteración 3 suma todo lo demás (296 PF sin ajustar, 328 ajustados). La importación del padrón,
+La iteración 3 suma todo lo demás (293 PF sin ajustar, 325 ajustados). La importación del padrón,
 que por su contenido corresponde a la iteración 1, va a la 3, porque se incorporó después de cerrar
 la 1.
 
 | Verificación | Valor |
 |---|---:|
 | Capacidad total disponible | 984 h |
-| Esfuerzo vigente | 773 h |
-| **Reserva de contingencia** | **211 h, equivalentes al 21,4 %** |
+| Esfuerzo vigente | 771 h |
+| **Reserva de contingencia** | **213 h, equivalentes al 21,6 %** |
 
 ### Funcionalidades que siguen diferidas
 
@@ -609,13 +608,14 @@ la 1.
 | 8 | Anulación de pago | EI | 4 |
 | 9 | Alta de rubro de gasto | EI | 3 |
 | 10 | Modificación de rubro de gasto | EI | 3 |
+| 13 | Baja de usuario | EI | 3 |
 | 14 | Baja lógica de proveedor | EI | 3 |
 | 16 | Modificación o baja de novedad | EI | 3 |
 | 19 | Consulta de proveedor con histórico | EQ | 6 |
 | 20 | Consulta de la bitácora de auditoría | EQ | 4 |
 | 21 | Listado de rubros | EQ | 3 |
 | 22 | Descarga de comprobante como transacción independiente | EQ | 3 |
-| | **Total que sigue diferido** | | **47** |
+| | **Total que sigue diferido** | | **50** |
 
 Las formas de resolverlas mientras tanto son las de la tabla del punto 9.11.
 

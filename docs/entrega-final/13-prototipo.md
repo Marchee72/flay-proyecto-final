@@ -138,11 +138,10 @@ descartar del inicio); consulta de proveedor con histórico; pantalla de la bit�
 rubros; y descarga del comprobante como transacción aparte. Las otras diez se reincorporaron
 (§ 9.14).
 
-**Defectos abiertos y diferencias con lo diseñado:**
+**Defectos y diferencias con lo diseñado:**
 
-- D-01 (media, § 15.4): la dirección de descarga de un archivo no vence; solo se obtiene con sesión y
-  habilitación, pero después se puede reutilizar. El enlace firmado de vencimiento corto (§ 18) queda
-  para producción con un almacén privado.
+- D-01 (media, § 15.4), **remediado**: la dirección de descarga de un archivo no vencía; con el
+  almacén privado es prefirmada y de vencimiento corto, y solo se emite con sesión y habilitación.
 - D-02 (media): el comprobante no guarda huella y el duplicado no se detecta (sí en los documentos).
 - Los depósitos se registran sin conciliación bancaria, que nunca estuvo en el alcance.
 - HEIC y TIFF se ofrecen solo para descarga, y un PDF escaneado sin texto no se indexa (queda en

@@ -385,13 +385,3 @@ El camino crítico atraviesa: análisis de datos y modelo → diseño de arquite
 iteración 2 → iteración 3 → pruebas integrales → ajustes finales del prototipo. La liquidación de
 expensas (iteración 2) es la actividad de mayor riesgo de desvío: concentra la lógica de negocio más
 compleja del sistema y todo lo posterior depende de que esté correcta. Se trata en el punto 11.
-
-## Referencias
-
-- Fowler, M. (2014). *Microservices and the First Law of Distributed Object Design*.
-  martinfowler.com.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.
-- Project Management Institute. (2021). *Guía de los fundamentos para la dirección de proyectos*
-  (Guía del PMBOK) (7.ª ed.). PMI.
-- Sommerville, I. (2016). *Software Engineering* (10.ª ed.). Pearson.

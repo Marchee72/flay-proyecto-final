@@ -1072,16 +1072,3 @@ La auditoría de seguridad contratada en el punto 6.1.2 cubre, en este orden de 
 5. Las diez categorías de riesgo más frecuentes en aplicaciones web.
 
 Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito del punto 10.7.
-
-## Referencias
-
-- Bass, L., Clements, P., & Kazman, R. (2021). *Software Architecture in Practice* (4.ª ed.).
-  Addison-Wesley.
-- Evans, E. (2003). *Domain-Driven Design: Tackling Complexity in the Heart of Software*.
-  Addison-Wesley.
-- Fowler, M. (2002). *Patterns of Enterprise Application Architecture*. Addison-Wesley.
-- Martin, R. C. (2017). *Clean Architecture: A Craftsman's Guide to Software Structure and Design*.
-  Prentice Hall.
-- Nielsen, J. (1994). *Usability Engineering*. Morgan Kaufmann.
-- OWASP Foundation. (2021). *OWASP Top Ten Web Application Security Risks*.
-- World Wide Web Consortium. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*.

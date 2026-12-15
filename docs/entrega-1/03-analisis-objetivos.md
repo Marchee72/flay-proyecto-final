@@ -230,12 +230,3 @@ Verificación de que ninguna causa quedó sin objetivo asociado:
 | C4.3 Sin histórico por proveedor | OBJ-4.3 | Total |
 | C5.1 Canales sin fuente única | OBJ-5.1 y OBJ-5.3 | Parcial — depende de SUP-1 |
 | C5.2 Reservas en un cuaderno | OBJ-5.2 | Total |
-
-## Referencias
-
-- Comisión Económica para América Latina y el Caribe. (2005). *Metodología del marco lógico para la
-  planificación, el seguimiento y la evaluación de proyectos y programas* (Serie Manuales N.º 42).
-  Naciones Unidas.
-- Doran, G. T. (1981). There's a S.M.A.R.T. Way to Write Management's Goals and Objectives.
-  *Management Review*, 70(11), 35–36.
-- Ortegón, E., Pacheco, J. F., & Prieto, A. (2015). *Metodología del marco lógico*. ILPES–CEPAL.

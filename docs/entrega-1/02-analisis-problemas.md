@@ -201,11 +201,3 @@ Base para la evaluación económica del punto 5 y para los indicadores de éxito
 
 El renglón "desconocido" es deliberado: refleja el estado real de la organización y define la línea de
 base contra la cual se medirá el sistema una vez implantado.
-
-## Referencias
-
-- Comisión Económica para América Latina y el Caribe. (2005). *Metodología del marco lógico para la
-  planificación, el seguimiento y la evaluación de proyectos y programas* (Serie Manuales N.º 42).
-  Naciones Unidas.
-- Ortegón, E., Pacheco, J. F., & Prieto, A. (2015). *Metodología del marco lógico*. ILPES–CEPAL.
-- Municipalidad de Rosario. (2017). *Ordenanza N.º 9679 y sus modificatorias*. Rosario, Argentina.

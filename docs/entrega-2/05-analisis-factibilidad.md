@@ -389,14 +389,3 @@ La adopción de la alternativa A queda sujeta a tres condiciones, verificables d
 | Ninguna función crítica del negocio puede depender exclusivamente de un servicio de terceros | Prueba de degradación por cada servicio externo | 12 y 15 |
 | Los datos deben poder exportarse íntegramente en formato abierto en cualquier momento | Procedimiento de exportación probado antes de la puesta en marcha | 12 y 18 |
 | La brecha en búsqueda semántica debe resolverse con prueba de concepto antes de comprometer RF-20 | Prueba de concepto sobre un reglamento de copropiedad real | 11 |
-
-## Referencias
-
-- Congreso de la Nación Argentina. (2000). *Ley N.º 25.326 de Protección de los Datos Personales*.
-- Congreso de la Nación Argentina. (2001). *Ley N.º 25.506 de Firma Digital*.
-- Congreso de la Nación Argentina. (2014). *Ley N.º 26.994. Código Civil y Comercial de la Nación*.
-- Congreso de la Nación Argentina. (2020). *Ley N.º 27.551 de Alquileres*, y sus modificatorias.
-- Municipalidad de Rosario. (2017). *Ordenanza N.º 9679 y sus modificatorias*.
-- Sapag Chain, N., & Sapag Chain, R. (2014). *Preparación y evaluación de proyectos* (6.ª ed.).
-  McGraw-Hill.
-- Sommerville, I. (2016). *Software Engineering* (10.ª ed.). Pearson.

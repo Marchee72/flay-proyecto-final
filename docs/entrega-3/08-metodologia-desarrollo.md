@@ -199,12 +199,3 @@ ocho semanas es sostenible para una organización de cinco personas; una revisi�
 | La revisión cruzada se vuelve un trámite cuando ambos integrantes están apurados | Lista de verificación de revisión con los ocho puntos de la definición de terminado | Punto 15 |
 | La deuda técnica se acumula por priorizar funcionalidad | Se reserva el 10 % de la capacidad de cada iteración para refactorización | Punto 10 |
 | El cliente no dispone del tiempo comprometido para las demostraciones | Las fechas se acuerdan al inicio del proyecto y se confirman con dos semanas de anticipación | Punto 11 |
-
-## Referencias
-
-- Beck, K. (2004). *Extreme Programming Explained: Embrace Change* (2.ª ed.). Addison-Wesley.
-- Larman, C. (2004). *Agile and Iterative Development: A Manager's Guide*. Addison-Wesley.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.
-- Schwaber, K., & Sutherland, J. (2020). *La Guía de Scrum*.
-- Sommerville, I. (2016). *Software Engineering* (10.ª ed.). Pearson.

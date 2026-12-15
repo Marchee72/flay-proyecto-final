@@ -296,12 +296,3 @@ semanas para reaccionar. Está deliberadamente ubicado antes de que empiece la i
 El orden de recorte está fijado de antemano, de mayor a menor prescindibilidad, y respeta la
 restricción de no afectar los requisitos obligatorios de la cátedra hasta el último escalón. Decidir
 esto ahora, y no bajo la presión de la fecha, es lo que evita recortar lo equivocado.
-
-## Referencias
-
-- Kerzner, H. (2017). *Project Management: A Systems Approach to Planning, Scheduling, and
-  Controlling* (12.ª ed.). Wiley.
-- Project Management Institute. (2021). *Guía de los fundamentos para la dirección de proyectos*
-  (Guía del PMBOK) (7.ª ed.). PMI.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.

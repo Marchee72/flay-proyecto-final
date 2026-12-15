@@ -264,14 +264,3 @@ sin sumar personal, no se cumple.
    pierden licitaciones por no ofrecer acceso digital a las expensas.
 
 Estas conclusiones se formalizan en el árbol de problemas del punto 2.
-
-## Referencias
-
-- Congreso de la Nación Argentina. (2014). *Ley N.º 26.994. Código Civil y Comercial de la Nación*.
-  Libro Cuarto, Título V: Propiedad Horizontal, artículos 2037 a 2072.
-- Kendall, K. E., & Kendall, J. E. (2011). *Análisis y diseño de sistemas* (8.ª ed.). Pearson.
-- Laudon, K. C., & Laudon, J. P. (2020). *Sistemas de información gerencial* (16.ª ed.). Pearson.
-- Municipalidad de Rosario. (2017). *Ordenanza N.º 9679: Registro Público de Administradores de
-  Consorcios de Propiedad Horizontal, y sus modificatorias*. Rosario, Argentina.
-- Porter, M. E. (2008). The Five Competitive Forces That Shape Strategy. *Harvard Business Review*,
-  86(1), 78–93.

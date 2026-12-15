@@ -204,12 +204,3 @@ Un hallazgo de severidad alta bloquea la puesta en producción, conforme al hito
 | Defectos detectados por severidad | Alta 3 (cerrados), Media 2 (abiertos y documentados), Crítica 0 |
 | Defectos abiertos al momento de la entrega | 2, ambos de severidad media con alternativa documentada (D-01, D-02) |
 | Cobertura de pruebas automatizadas sobre la lógica de dominio | 100 % de líneas, ramas y funciones sobre `src/dominio/liquidacion/` (umbral exigido por `vitest.config.ts`); el resto del dominio sin umbral, cubierto por sus pruebas de comportamiento |
-
-## Referencias
-
-- Vitest. (2026). *Vitest documentation*. <https://vitest.dev>
-- Microsoft. (2026). *Playwright documentation*. <https://playwright.dev>
-- Deque Systems. (2026). *axe-core rules*. <https://dequeuniversity.com/rules/axe/>
-- W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. <https://www.w3.org/TR/WCAG21/>
-- Ley 25.326 de Protección de los Datos Personales.
-

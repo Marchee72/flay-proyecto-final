@@ -623,15 +623,3 @@ la 1.
 | | **Total que sigue diferido** | | **50** |
 
 Las formas de resolverlas mientras tanto son las de la tabla del punto 9.11.
-
-## Referencias
-
-- Albrecht, A. J. (1979). Measuring Application Development Productivity. *Proceedings of the Joint
-  SHARE/GUIDE/IBM Application Development Symposium*, 83–92.
-- Boehm, B. W., Abts, C., Brown, A. W., Chulani, S., Clark, B. K., Horowitz, E., Madachy, R., Reifer,
-  D. J., & Steece, B. (2000). *Software Cost Estimation with COCOMO II*. Prentice Hall.
-- International Function Point Users Group. (2010). *Function Point Counting Practices Manual*,
-  versión 4.3.1.
-- Jones, C. (2007). *Estimating Software Costs* (2.ª ed.). McGraw-Hill.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.

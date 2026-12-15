@@ -760,13 +760,3 @@ reglamentaria del consorcio, los agregados de asambleas (sin personas ni votos i
 consultas operativas del asistente conversacional (RF-27) restringidas a designaciones de unidad
 funcional, estados, fechas e importes. Ninguno de estos flujos recibe nombres y apellidos de
 personas físicas, correos electrónicos, teléfonos, documentos de identidad ni nóminas de usuarios.
-
-## Referencias
-
-- Congreso de la Nación Argentina. (2000). *Ley N.º 25.326 de Protección de los Datos Personales*.
-- Congreso de la Nación Argentina. (2014). *Ley N.º 26.994. Código Civil y Comercial de la Nación*.
-- Congreso de la Nación Argentina. (2020). *Ley N.º 27.551 de Alquileres*.
-- Date, C. J. (2003). *An Introduction to Database Systems* (8.ª ed.). Addison-Wesley.
-- Elmasri, R., & Navathe, S. B. (2016). *Fundamentals of Database Systems* (7.ª ed.). Pearson.
-- Silberschatz, A., Korth, H. F., & Sudarshan, S. (2019). *Database System Concepts* (7.ª ed.).
-  McGraw-Hill.

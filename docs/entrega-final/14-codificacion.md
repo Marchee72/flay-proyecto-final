@@ -535,14 +535,3 @@ no volver a tomarlas desde cero.
 | DT-28 | El despliegue es único y la demostración se actualiza sola con cada integración verde a la rama principal | Punto 5.5 | PR #1 |
 | DT-29 | Dos tareas programadas: refresco diario de las vistas de indicadores y recordatorio de firmas de actas | Es todo lo que necesita un proceso programado | PR #6, #32 |
 | DT-30 | Un aviso crítico sobre una dependencia de producción se corrige de inmediato y arrastra la versión escrita en § 14.1 | Un aviso nuevo rompe la verificación de todas las integraciones | PR #23, #25 |
-
-## Referencias
-
-- Google. (2026). *Gemini API reference*. <https://ai.google.dev/api>
-- Vercel. (2026). *Next.js documentation*. <https://nextjs.org/docs>
-- Prisma. (2026). *Prisma ORM documentation*. <https://www.prisma.io/docs>
-- pgvector. (2026). *Open-source vector similarity search for Postgres*.
-  <https://github.com/pgvector/pgvector>
-- Microsoft Research. (2024). *Playwright*. <https://playwright.dev>
-- Deque Systems. (2026). *axe-core rules*. <https://github.com/dequelabs/axe-core>
-- Fowler, M. (2002). *Patterns of Enterprise Application Architecture*. Addison-Wesley.

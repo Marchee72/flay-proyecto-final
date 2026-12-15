@@ -215,15 +215,3 @@ La siguiente tabla resume los resultados alcanzados al cierre del proyecto frent
 | **Pruebas de acceso cruzado entre consorcios** | 100 % superadas | **100 % de pruebas en verde** | **Cumplido** | 48 pruebas automatizadas de aislamiento multi-tenant en `aislamiento.spec.ts`, `consorcios.spec.ts` y suites e2e. |
 | **Dependencias con vulnerabilidades de severidad alta** | 0 | **0 vulnerabilidades** | **Cumplido** | `npm audit --audit-level=high` ejecutado sobre el árbol de dependencias sin reportar advertencias. |
 | **Escaneo de secretos en el historial de Git** | 0 filtraciones | **0 secretos detectados** | **Cumplido** | `gitleaks detect` ejecutado sobre la totalidad de ramas y commits históricos sin coincidencias. |
-
-## Referencias
-
-- Agencia de Acceso a la Información Pública. (2018). *Resolución N.º 47/2018: Medidas de Seguridad Recomendadas para el Tratamiento y Conservación de los Datos Personales*.
-- Anderson, R. (2020). *Security Engineering: A Guide to Building Dependable Distributed Systems* (3.ª ed.). John Wiley & Sons.
-- Congreso de la Nación Argentina. (2000). *Ley N.º 25.326 de Protección de los Datos Personales*.
-- Congreso de la Nación Argentina. (2014). *Ley N.º 26.994: Código Civil y Comercial de la Nación*.
-- Ferguson, N., Schneier, B., & Kohno, T. (2010). *Cryptography Engineering: Design Principles and Practical Applications*. John Wiley & Sons.
-- International Organization for Standardization. (2022). *ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — Information security management systems — Requirements*.
-- National Institute of Standards and Technology. (2017). *Special Publication 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management*. U.S. Department of Commerce.
-- OWASP Foundation. (2021). *OWASP Application Security Verification Standard (ASVS)*, versión 4.0.3.
-- OWASP Foundation. (2021). *OWASP Top Ten Web Application Security Risks*.

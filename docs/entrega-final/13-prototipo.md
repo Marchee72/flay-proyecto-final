@@ -322,11 +322,3 @@ espacio común (18: mismo formulario que el alta).
   de `CLAUDE.md` lo deja dicho.
 - Restauración de respaldo (PN-05) y revisión de mensajes por una persona ajena (PN-06) no se
   ejecutaron en esta entrega; ambas quedan como puerta de producción en § 18.
-
-## Referencias
-
-- Documentos internos: puntos 8.4 (prototipos), 9.11 (decisión de alcance), 12 (diseño), 14
-  (codificación), 15 (prueba) y 18 (seguridad) de este mismo trabajo.
-- `specs/002-nucleo/quickstart.md`, `specs/003-liquidacion/quickstart.md` y
-  `specs/004-servicios/quickstart.md`: los recorridos manuales de cada etapa, de los que sale el
-  guion de § 13.6.

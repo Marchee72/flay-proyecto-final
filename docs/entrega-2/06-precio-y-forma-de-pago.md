@@ -239,14 +239,3 @@ Vencido el período de puesta a punto, el soporte queda incluido en el abono con
 | Punto de equilibrio del proveedor | 6 clientes de tamaño equivalente |
 | Modelo de pago de la implementación | Cuatro cuotas contra aceptación de entregables |
 | Actualización del abono | Trimestral por IPC del INDEC |
-
-## Referencias
-
-- Congreso de la Nación Argentina. (1933). *Ley N.º 11.723 de Régimen Legal de la Propiedad
-  Intelectual*.
-- Congreso de la Nación Argentina. (2000). *Ley N.º 25.326 de Protección de los Datos Personales*.
-- Consejo Profesional de Ciencias Informáticas de la Provincia de Santa Fe. *Tabla de honorarios
-  profesionales, referencial orientativa*.
-- Kotler, P., & Keller, K. L. (2016). *Dirección de marketing* (15.ª ed.). Pearson.
-- Sapag Chain, N., & Sapag Chain, R. (2014). *Preparación y evaluación de proyectos* (6.ª ed.).
-  McGraw-Hill.

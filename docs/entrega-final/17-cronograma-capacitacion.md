@@ -234,13 +234,3 @@ Todos los recursos didácticos y entornos previstos fueron completados, verifica
 | **Guía rápida de cartelera** | Lámina A4 PDF de alta resolución vectorizada (`docs/material/guia-rapida-consorcista.pdf`) | **Completado y disponible** | Infografía sintética laminable para hall de entrada y ascensores: alta en 3 pasos, lectura de expensas, pago digital y reporte de incidencias. |
 | **Entorno de práctica con datos semilla ficticios** | Instancia sandbox aislada (`https://capacitacion.flay.ar`) | **Completado y disponible** | Base de datos precargada con el juego de datos de prueba (§ 13.4): consorcios de 12 y 96 unidades, 10.800 gastos históricos y 24 reclamos tipo para ejercitación libre sin riesgo económico. |
 | **Ayuda contextual en la aplicación** | Componentes React interactivos en `src/componentes/ui/ayuda` | **Completado y disponible** | Tooltips informativos, asistentes de validación en tiempo real y leyendas explicativas en los puntos de mayor complejidad (coeficientes, prorrateo, imputación de deuda y triage de reclamos). |
-
-## Referencias
-
-- Congreso de la Nación Argentina. (2014). *Ley N.º 26.994: Código Civil y Comercial de la Nación. Libro Cuarto, Título V: Propiedad Horizontal*.
-- International Organization for Standardization. (2015). *ISO 9001:2015 Quality management systems — Requirements* (Cláusula 7.2: Competencia).
-- International Organization for Standardization. (2019). *ISO 10015:2019 Quality management — Guidelines for competence management and people development*.
-- Kirkpatrick, D. L., & Kirkpatrick, J. D. (2006). *Evaluating Training Programs: The Four Levels* (3.ª ed.). Berrett-Koehler Publishers.
-- Knowles, M. S., Holton, E. F., & Swanson, R. A. (2014). *The Adult Learner: The Definitive Classic in Adult Education and Human Resource Development* (8.ª ed.). Routledge.
-- Nielsen, J. (1994). *Usability Inspection Methods*. John Wiley & Sons.
-- Sweller, J. (2011). *Cognitive Load Theory*. Springer Science & Business Media.

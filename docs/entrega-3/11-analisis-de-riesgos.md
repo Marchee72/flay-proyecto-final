@@ -286,14 +286,3 @@ Los tres riesgos críticos son de naturaleza distinta y esa distinción importa:
 se resuelve con disciplina de ingeniería; **RG-01 es de capacidad** y se resuelve con contingencia y
 recorte planificado; **RN-01 es de negocio y no está bajo nuestro control**, por lo que lo que corresponde
 es comunicarlo con claridad al cliente antes de que firme, y no intentar mitigarlo.
-
-## Referencias
-
-- Boehm, B. W. (1991). Software Risk Management: Principles and Practices. *IEEE Software*, 8(1),
-  32–41.
-- International Organization for Standardization. (2018). *ISO 31000:2018 Risk management —
-  Guidelines*.
-- Project Management Institute. (2021). *Guía de los fundamentos para la dirección de proyectos*
-  (Guía del PMBOK) (7.ª ed.). PMI.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.

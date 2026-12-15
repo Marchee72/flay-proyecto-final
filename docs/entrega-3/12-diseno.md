@@ -414,7 +414,7 @@ reservas, novedades y documentación.
 
 ### 5.3 Pantallas prototipadas
 
-Las seis pantallas del paquete 2.5 (§ 10.2) se validaron con el cliente: el panel de administración y
+Las seis pantallas del paquete 2.5 (§ 10.2) se validan con el cliente: el panel de administración y
 el de indicadores, con el socio gerente; la carga de gasto (comprobante junto al formulario
 precargado) y la ejecución de la liquidación (resumen por rubro, rubros recurrentes faltantes,
 verificación de coeficientes y confirmación en dos pasos, porque no se deshace sin rastro, RN-06),

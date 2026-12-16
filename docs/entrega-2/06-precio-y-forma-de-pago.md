@@ -5,84 +5,58 @@
 
 ## 6.1 Costo de desarrollo del sistema
 
-El precio se construye a partir del costo, pero no se define por él. Primero se establece cuánto
-cuesta producir el sistema.
+El precio se construye a partir del costo, aunque no se define por él.
 
 ### 6.1.1 Esfuerzo y distribución por rol
 
-El esfuerzo total de **770 horas** proviene del cálculo de tamaño del punto 9. La distribución por rol
-responde a la asignación preliminar del punto 4.5.3, ajustada al método formal de dimensionamiento.
+El esfuerzo de **771 horas** sale del cálculo de tamaño del punto 9, con la razón recalibrada al
+cierre de la iteración 1 (punto 9.14), repartido por rol según § 4.5.3. Valores hora de la tabla
+referencial del Consejo Profesional de Ciencias Informáticas de la Provincia de Santa Fe, a marzo de
+2026.
 
 | Rol | Valor hora | Horas | Subtotal |
 |---|---:|---:|---:|
 | Líder de proyecto | $ 106.000 | 70 | $ 7.420.000 |
 | Analista funcional | $ 74.000 | 150 | $ 11.100.000 |
 | Diseñador | $ 86.000 | 105 | $ 9.030.000 |
-| Programador | $ 90.000 | 325 | $ 29.250.000 |
+| Programador | $ 90.000 | 326 | $ 29.340.000 |
 | Tester | $ 77.000 | 120 | $ 9.240.000 |
-| **Subtotal costos propios** | | **770** | **$ 66.040.000** |
-
-Valores hora tomados de la tabla de honorarios del Consejo Profesional de Ciencias Informáticas de la
-Provincia de Santa Fe, referencial orientativa, actualizados a marzo de 2026.
+| **Subtotal costos propios** | | **771** | **$ 66.130.000** |
 
 ### 6.1.2 Costos de terceros
 
 | Concepto | Importe |
 |---|---:|
-| Auditoría de seguridad y prueba de penetración por empresa externa especializada, previa a la puesta en producción | $ 6.500.000 |
-| **Costo total del proyecto** | **$ 72.540.000** |
+| Auditoría de seguridad y prueba de penetración externa, previa a producción | $ 6.500.000 |
+| **Costo total del proyecto** | **$ 72.630.000** |
 
-La auditoría externa se contrata porque la seguridad es un requisito obligatorio de la cátedra y
-porque el equipo no puede auditar con objetividad el código que escribió. El alcance contratado cubre
-autenticación y autorización, aislamiento entre consorcios, tratamiento de archivos subidos y
-verificación de las diez categorías de riesgo más frecuentes en aplicaciones web.
+Se contrata porque la seguridad es requisito obligatorio y el equipo no puede auditar con objetividad
+su propio código. Cubre autenticación, autorización, aislamiento entre consorcios, archivos subidos y
+las diez categorías de riesgo web más frecuentes (OWASP Foundation, 2021b).
 
 ### 6.1.3 Costos operativos anuales por cliente
 
 | Concepto | Costo anual |
 |---|---:|
-| Infraestructura: plataforma, base de datos, almacenamiento y correo, estimada en USD 45 mensuales al superar las capas gratuitas | $ 783.000 |
-| Servicios de inteligencia artificial, dentro de la capa gratuita para este volumen | $ 0 |
-| Soporte y mantenimiento correctivo, estimado en 20 horas anuales a $ 90.000 | $ 1.800.000 |
-| **Total costo de servir a un cliente del tamaño de Grupo Delta** | **$ 2.583.000** |
+| Infraestructura (USD 45 mensuales al superar las capas gratuitas) | $ 783.000 |
+| Servicios de inteligencia artificial (capa gratuita) | $ 0 |
+| Soporte y mantenimiento correctivo: 20 horas anuales a $ 90.000 | $ 1.800.000 |
+| **Costo de servir a un cliente del tamaño de Grupo Delta** | **$ 2.583.000** |
 
 ## 6.2 Modelos de comercialización evaluados
 
-### Modelo 1 — Venta de licencia única con desarrollo a medida
+**Modelo 1 — Licencia única con desarrollo a medida: descartado.** El costo total de $ 72.630.000
+más un margen del 35 % ($ 25.420.500) da un precio de **$ 98.050.500**, el 74 % de los honorarios
+anuales de Grupo Delta y un orden de magnitud por encima del beneficio anual calculado en § 5.4.
+Además, entregarlo a un solo cliente impide amortizar un desarrollo que sirve sin cambios a cualquier
+administradora de la ciudad.
 
-El cliente paga el costo completo del desarrollo más un margen, y recibe el sistema y su código
-fuente.
-
-| Concepto | Importe |
-|---|---:|
-| Costo total del proyecto | $ 72.540.000 |
-| Margen del 35 % | $ 25.389.000 |
-| **Precio de venta** | **$ 97.929.000** |
-
-**Descartado.** El precio equivale al 74 % de los honorarios anuales de Grupo Delta. Ninguna
-administradora de esta escala afronta ese desembolso, y el análisis del punto 5.4 muestra que el
-beneficio anual del sistema es de un orden de magnitud menor. Además, entregar el sistema a un único
-cliente impide amortizar el desarrollo, que es precisamente lo que vuelve viable a este producto: el
-mismo software sirve a cualquier administradora de la ciudad sin modificaciones.
-
-### Modelo 2 — Software como servicio con abono por unidad funcional
-
-El cliente paga una implementación inicial y un abono mensual proporcional al tamaño de la cartera que
-administra. El proveedor conserva la titularidad del código y presta el servicio.
-
-**Adoptado.** Los fundamentos:
-
-1. **Alinea el precio con la capacidad de pago y con el beneficio.** El abono es proporcional a las
-   unidades administradas, que es exactamente la base sobre la cual el cliente cobra sus honorarios.
-   Una administradora que crece paga más porque gana más; una que se achica paga menos.
-2. **Elimina la barrera de entrada.** Un desembolso inicial de $ 4.850.000 es asumible; uno de
-   $ 97.929.000 no lo es.
-3. **Permite amortizar el desarrollo entre varios clientes**, que es la única forma de que un sistema
-   de esta complejidad sea económicamente accesible para administradoras pequeñas.
-4. **Incluye la infraestructura**, que en la alternativa elegida es administrada por el proveedor. Al
-   cliente no le corresponde contratar ni operar servidores.
-5. **Genera ingresos recurrentes** que financian la evolución del producto, incluidas las
-   funcionalidades hoy excluidas del alcance.
+**Modelo 2 — Software como servicio con abono por unidad funcional: adoptado.** El cliente paga una
+implementación y un abono mensual proporcional a sus unidades; el proveedor conserva el código y
+presta el servicio (Kotler y Keller, 2016). Alinea el precio con la base sobre la que el cliente
+cobra sus honorarios; baja la barrera de entrada ($ 4.850.000 frente a $ 98.050.500); amortiza el
+desarrollo entre varios clientes; incluye la infraestructura, que opera el proveedor; y genera
+ingresos recurrentes para evolucionar el producto.
 
 ## 6.3 Estructura de precios adoptada
 
@@ -97,9 +71,8 @@ administra. El proveedor conserva la titularidad del código y presta el servici
 | **Capacitación adicional** | Más allá de las horas incluidas en la implementación | **$ 95.000** por hora |
 | **Desarrollo a pedido** | Funcionalidades fuera del alcance estándar | **$ 110.000** por hora, con presupuesto previo |
 
-El mínimo por consorcio existe porque el costo de servir a un consorcio de 12 unidades no es
-proporcionalmente menor que el de uno de 96: la carga de datos, el soporte y la generación de
-liquidaciones tienen un componente fijo por consorcio.
+El mínimo por consorcio existe porque carga de datos, soporte y liquidaciones tienen un costo fijo
+por consorcio.
 
 ### 6.3.2 Aplicación a la cartera de Grupo Delta
 
@@ -117,10 +90,8 @@ liquidaciones tienen un componente fijo por consorcio.
 | **Peso sobre los honorarios de la administradora** | **7,7 %** |
 | **Peso sobre la masa de expensas administrada** | **0,61 %** |
 
-Ambos porcentajes son la referencia relevante en la negociación: el sistema cuesta menos de un peso
-por cada ciento sesenta que el consorcio ya gasta, y el cliente puede optar por trasladarlo a los
-consorcios como gasto ordinario de administración, $ 2.030 por unidad y por mes, o absorberlo contra
-la mejora de su propia rentabilidad.
+El sistema cuesta menos de un peso por cada ciento sesenta que el consorcio ya gasta; el cliente
+puede trasladarlo como gasto ordinario ($ 2.030 por unidad y por mes) o absorberlo.
 
 ### 6.3.3 Verificación de la rentabilidad para el proveedor
 
@@ -135,36 +106,27 @@ la mejora de su propia rentabilidad.
 
 | Indicador | Valor |
 |---|---|
-| Inversión a recuperar | $ 72.540.000 |
+| Inversión a recuperar | $ 72.630.000 |
 | Clientes necesarios para el punto de equilibrio en el primer año | **6 clientes** del tamaño de Grupo Delta |
 | Clientes necesarios considerando solo el abono, sin implementación | 8 clientes |
 | Mercado potencial estimado en Rosario | Más de 200 administradoras registradas |
 
-El punto de equilibrio en seis clientes sobre un mercado de más de doscientas administradoras
-registradas en el Registro Público municipal indica que el modelo es viable sin necesidad de capturar
+Seis clientes sobre más de doscientas administradoras registradas: el modelo es viable sin capturar
 una porción significativa del mercado.
 
 ### 6.3.4 Actualización de precios
 
-En el contexto inflacionario descrito como amenaza A2 en el FODA, un precio nominal fijo se
-desactualiza antes de completar el primer año. El contrato establece:
-
-- **Actualización trimestral** del abono y de los servicios adicionales por el Índice de Precios al
-  Consumidor publicado por el INDEC, aplicado sobre el trimestre calendario anterior.
-- El abono es **proporcional a las unidades administradas**, de modo que el crecimiento nominal de
-  las expensas no altera por sí mismo el precio: la base de cálculo es física, no monetaria.
-- Notificación al cliente con treinta días de anticipación a cada actualización.
-- El precio de la implementación inicial se mantiene firme por sesenta días desde la fecha de la
-  propuesta.
+Por la inflación (A2 del FODA): **actualización trimestral** del abono y los adicionales por IPC del
+INDEC del trimestre anterior, con treinta días de aviso. El abono depende de unidades, no de montos,
+así que el crecimiento nominal de las expensas no lo mueve. La implementación se mantiene firme
+sesenta días desde la propuesta.
 
 ## 6.4 Forma de pago adoptada por el cliente
 
 ### 6.4.1 Implementación inicial: pago contra entregables
 
-Grupo Delta adopta un esquema de pago vinculado a la aceptación de entregables funcionales, no al
-calendario. Cada pago se libera contra la aprobación formal del entregable correspondiente, y el
-cliente dispone de diez días hábiles para observarlo. Si observa, el proveedor corrige y vuelve a
-presentar sin costo adicional; la aceptación tácita opera vencido ese plazo sin observaciones.
+Cada pago se libera contra la aceptación del entregable, no del calendario. El cliente tiene diez días
+hábiles para observarlo; si observa, se corrige sin costo, y si no, la aceptación es tácita.
 
 | Cuota | Momento | Entregable asociado | Porcentaje | Importe |
 |---|---|---|---:|---:|
@@ -174,62 +136,48 @@ presentar sin costo adicional; la aceptación tácita opera vencido ese plazo si
 | 4 | Aceptación del entregable 3 | Reclamos, reservas, documentación, indicadores de gestión y funciones asistidas en operación | 15 % | $ 727.500 |
 | | | **Total** | **100 %** | **$ 4.850.000** |
 
-La tercera cuota está deliberadamente atada a la validación en paralelo de la liquidación: es el
-proceso de mayor riesgo operativo según el punto 5.1.2, y ni el cliente debería pagarlo antes de
-verificarlo ni el proveedor debería cobrarlo sin haberlo demostrado.
+La tercera cuota se ata a la validación en paralelo de la liquidación, el proceso de mayor riesgo
+operativo (§ 5.1.2): ni el cliente debería pagarla antes de verificarla ni el proveedor cobrarla sin
+demostrarla.
 
 ### 6.4.2 Abono mensual
 
-| Aspecto | Condición |
-|---|---|
-| Inicio de la facturación | A partir de la aceptación del entregable 2, cuando el sistema entra en operación real |
-| Período de facturación | Mensual, por mes adelantado |
-| Vencimiento | Día 10 de cada mes |
-| Medio de pago | Transferencia bancaria a la cuenta del proveedor |
-| Base de cálculo | Unidades funcionales activas al primer día del mes |
-| Mora | Interés equivalente a la tasa activa del Banco de la Nación Argentina para operaciones de descuento; a los 60 días de mora el proveedor puede suspender el acceso, previa intimación fehaciente con 15 días de anticipación |
+Se factura desde la aceptación del entregable 2, por mes adelantado con vencimiento el día 10, por
+transferencia, sobre las unidades activas al primer día del mes. La mora devenga la tasa activa del
+Banco de la Nación Argentina y, a los 60 días y con intimación previa de 15, habilita a suspender el
+acceso.
 
 ### 6.4.3 Período de puesta a punto
 
-Durante los **tres meses** posteriores a la aceptación del entregable 4:
-
-- La corrección de defectos y el soporte funcional se prestan **sin cargo**.
-- El tiempo de respuesta comprometido es de 24 horas hábiles para incidentes que impidan operar, y de
-  72 horas hábiles para el resto.
-- El cliente puede solicitar ajustes menores de configuración y de textos sin costo. Los cambios que
-  impliquen funcionalidad nueva se presupuestan como desarrollo a pedido.
+Durante los **tres meses** posteriores al entregable 4, defectos, soporte y ajustes menores de
+configuración son **sin cargo**, con respuesta en 24 horas hábiles para lo que impide operar y 72 para
+el resto. La funcionalidad nueva se presupuesta como desarrollo a pedido.
 
 ### 6.4.4 Soporte y mantenimiento posteriores
 
-Vencido el período de puesta a punto, el soporte queda incluido en el abono con el siguiente alcance:
-
-| Incluido en el abono | No incluido, se presupuesta aparte |
-|---|---|
-| Corrección de defectos del sistema | Desarrollo de funcionalidades nuevas |
-| Actualizaciones y mejoras del producto | Integraciones con sistemas de terceros |
-| Alojamiento, respaldos y monitoreo | Migración de datos adicional |
-| Soporte funcional por correo y teléfono en horario hábil | Capacitación más allá de la inicial |
-| Restauración de copias de respaldo | Personalizaciones exclusivas para el cliente |
+El abono incluye corrección de defectos, actualizaciones, alojamiento, respaldos, monitoreo,
+restauración y soporte funcional en horario hábil. Se presupuestan aparte las funcionalidades nuevas,
+integraciones, migraciones adicionales, capacitación extra y personalizaciones.
 
 ### 6.4.5 Condiciones contractuales relevantes
 
 | Cláusula | Contenido |
 |---|---|
-| **Plazo** | Doce meses, con renovación automática por períodos iguales salvo aviso en contrario con sesenta días de anticipación |
-| **Propiedad intelectual** | El código fuente y la arquitectura permanecen en titularidad del proveedor, conforme a la Ley 11.723. El cliente recibe una licencia de uso no exclusiva e intransferible mientras el contrato esté vigente |
-| **Propiedad de los datos** | **Los datos cargados son propiedad exclusiva del cliente.** El proveedor los trata por cuenta y orden de aquel y no los utiliza para ningún otro fin |
-| **Portabilidad** | Ante la terminación del contrato por cualquier causa, el proveedor entrega la totalidad de los datos en formato abierto y documentado dentro de los quince días, y conserva una copia por treinta días adicionales antes de eliminarla definitivamente |
-| **Confidencialidad** | Recíproca, con vigencia de dos años posteriores a la terminación |
-| **Protección de datos personales** | El proveedor actúa como encargado del tratamiento en los términos de la Ley 25.326, con las obligaciones detalladas en el punto 5.3 |
-| **Nivel de servicio** | Disponibilidad mensual del 99 % en horario hábil, medida sobre el mes calendario. Por cada punto porcentual de incumplimiento se bonifica el 5 % del abono del mes |
-| **Limitación de responsabilidad** | La responsabilidad del proveedor se limita al importe abonado en los últimos doce meses, salvo dolo o culpa grave |
-| **Rescisión sin causa** | Cualquiera de las partes con sesenta días de preaviso. La implementación inicial no se reintegra |
+| **Plazo** | Doce meses con renovación automática, salvo aviso con sesenta días |
+| **Propiedad intelectual** | El código es del proveedor (Ley 11.723); el cliente tiene licencia de uso no exclusiva mientras dure el contrato |
+| **Propiedad de los datos** | **Exclusiva del cliente**; el proveedor los trata por cuenta y orden de aquel |
+| **Portabilidad** | Al terminar, entrega de todos los datos en formato abierto en quince días y eliminación a los treinta días siguientes |
+| **Confidencialidad** | Recíproca, por dos años posteriores a la terminación |
+| **Datos personales** | El proveedor es encargado del tratamiento (Ley 25.326, § 5.3) |
+| **Nivel de servicio** | 99 % mensual en horario hábil; cada punto de incumplimiento bonifica el 5 % del abono |
+| **Responsabilidad** | Limitada a lo abonado en los últimos doce meses, salvo dolo o culpa grave |
+| **Rescisión sin causa** | Con sesenta días de preaviso; la implementación no se reintegra |
 
 ## 6.5 Síntesis
 
 | Concepto | Valor |
 |---|---:|
-| Costo de desarrollo del sistema | $ 72.540.000 |
+| Costo de desarrollo del sistema | $ 72.630.000 |
 | Precio para Grupo Delta, implementación inicial | $ 4.850.000 |
 | Precio para Grupo Delta, abono mensual | $ 848.400 |
 | Precio para Grupo Delta, primer año | $ 15.030.800 |
@@ -238,14 +186,3 @@ Vencido el período de puesta a punto, el soporte queda incluido en el abono con
 | Punto de equilibrio del proveedor | 6 clientes de tamaño equivalente |
 | Modelo de pago de la implementación | Cuatro cuotas contra aceptación de entregables |
 | Actualización del abono | Trimestral por IPC del INDEC |
-
-## Referencias
-
-- Congreso de la Nación Argentina. (1933). *Ley N.º 11.723 de Régimen Legal de la Propiedad
-  Intelectual*.
-- Congreso de la Nación Argentina. (2000). *Ley N.º 25.326 de Protección de los Datos Personales*.
-- Consejo Profesional de Ciencias Informáticas de la Provincia de Santa Fe. *Tabla de honorarios
-  profesionales, referencial orientativa*.
-- Kotler, P., & Keller, K. L. (2016). *Dirección de marketing* (15.ª ed.). Pearson.
-- Sapag Chain, N., & Sapag Chain, R. (2014). *Preparación y evaluación de proyectos* (6.ª ed.).
-  McGraw-Hill.

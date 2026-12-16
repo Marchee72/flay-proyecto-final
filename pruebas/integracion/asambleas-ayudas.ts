@@ -134,14 +134,14 @@ export const PUNTOS: PuntoNuevo[] = [
 /** Una asamblea del consejo, ya convocada para `FECHA_REUNION`. */
 export async function asambleaConvocada(
   e: Escenario,
-  opciones: { administracionInvitada?: boolean; puntos?: PuntoNuevo[] } = {},
+  opciones: { administracionInvitada?: boolean; puntos?: PuntoNuevo[]; fechaHora?: Date } = {},
 ): Promise<string> {
   const { asambleaId } = await crearAsamblea(repo, HOY, {
     usuarioId: e.consejo,
     consorcioId: e.consorcioId,
     tipo: 'ordinaria',
     titulo: 'Asamblea ordinaria 2026',
-    fechaHora: FECHA_REUNION,
+    fechaHora: opciones.fechaHora ?? FECHA_REUNION,
     lugar: 'SUM, planta baja',
     administracionInvitada: opciones.administracionInvitada ?? true,
     puntos: opciones.puntos ?? PUNTOS,

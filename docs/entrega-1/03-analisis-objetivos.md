@@ -4,17 +4,12 @@
 
 ## 3.1 Metodología aplicada
 
-El árbol de objetivos es la conversión del árbol de problemas del punto 2 a situaciones positivas
-alcanzadas: cada causa se transforma en un **medio**, cada efecto en un **fin**, y el problema central
-en el **objetivo general**. La relación causa–efecto se convierte en una relación medio–fin.
-
-La conversión no es automática en un punto: hubo que verificar que cada objetivo resultante fuera
-**alcanzable y verificable**. Los objetivos que dependen de factores externos al sistema quedan
-identificados como supuestos, no como resultados comprometidos.
-
-Cada objetivo recibe un código **OBJ-n** que se arrastra al resto de la documentación: los
-requerimientos funcionales del punto 4 se justifican contra estos códigos, y la matriz de
-trazabilidad del punto 12 verifica que ninguno quede sin implementación.
+El árbol de objetivos invierte el árbol de problemas del punto 2: cada causa se vuelve un **medio**,
+cada efecto un **fin** y el problema central, el **objetivo general** (Comisión Económica para América
+Latina y el Caribe, 2005). Cada objetivo resultante se verificó **alcanzable y verificable**, con
+metas SMART (Doran, 1981); lo que depende de factores externos quedó como supuesto. El código
+**OBJ-n** se arrastra al resto del trabajo: los requerimientos del punto 4 se justifican contra él y
+la matriz del punto 12 verifica que ninguno quede sin implementar.
 
 ## 3.2 Objetivo general
 
@@ -103,89 +98,38 @@ flowchart TD
 
 ## 3.4 Objetivos, indicadores y metas
 
-Cada objetivo se define con un indicador verificable y una meta a doce meses de la puesta en marcha.
-La línea de base sale de la cuantificación del punto 2.6.
+Cada objetivo tiene un indicador verificable y una meta a doce meses de la puesta en marcha; la
+línea de base sale de la cuantificación del punto 2.7. OBJ-4 materializa el requisito obligatorio
+de herramientas para la toma de decisiones.
 
-### OBJ-1 — Automatizar la liquidación mensual de expensas
+| Objetivo | Causa | Indicador | Base | Meta a 12 meses |
+|---|---|---|---|---|
+| **OBJ-1** Automatizar la liquidación mensual | C1 | Horas mensuales de liquidación de toda la cartera | 33 a 44 h | Menos de 12 h |
+| | | Consorcios liquidados antes del día 5 | — | 11 de 11 |
+| **OBJ-2** Acceso digital a los comprobantes | C2 | Gastos liquidados con comprobante digital | 0 % | ≥ 95 % |
+| | | Respuesta ante un pedido de comprobante | De 15 minutos a 2 días | Inmediata y autogestionada |
+| **OBJ-3** Registrar y seguir todos los reclamos | C3 | Reclamos ingresados por el sistema sobre el total | 0 % | ≥ 85 % |
+| | | Reclamos reiterados por el mismo vecino | aproximadamente 35 % | ≤ 10 % |
+| **OBJ-4** Indicadores de gestión con datos del sistema | C4 | Objetivos secundarios con indicador medible | 5 de 7 | 7 de 7 |
+| **OBJ-5** Centralizar la comunicación | C5 | Consorcistas con cuenta activa | 0 % | ≥ 70 % de las unidades |
 
-| | |
-|---|---|
-| **Causa que revierte** | C1 — La liquidación es íntegramente manual |
-| **Indicador** | Horas mensuales dedicadas a la liquidación de toda la cartera |
-| **Línea de base** | 33 a 44 h |
-| **Meta a 12 meses** | Menos de 12 h |
-| **Indicador secundario** | Consorcios liquidados antes del día 5 |
-| **Meta secundaria** | 11 de 11 |
-
-| Subobjetivo | Indicador | Meta |
+| Subobjetivo | Indicador o decisión que habilita | Meta |
 |---|---|---|
-| OBJ-1.1 Carga digital con asistencia para la lectura del comprobante | Porcentaje de gastos cargados sin transcripción manual completa | ≥ 80 % |
+| OBJ-1.1 Carga digital con asistencia para leer el comprobante | Gastos cargados sin transcripción manual completa | ≥ 80 % |
 | OBJ-1.2 Coeficientes almacenados y validados | Consorcios cuyos coeficientes suman exactamente 100 % | 11 de 11 |
-| OBJ-1.3 Liquidación ejecutable por cualquier usuario habilitado | Personas capacitadas para ejecutar el proceso | ≥ 3 |
-
-### OBJ-2 — Dar acceso digital a los comprobantes de gasto
-
-| | |
-|---|---|
-| **Causa que revierte** | C2 — Los comprobantes no son accesibles al copropietario |
-| **Indicador** | Porcentaje de gastos liquidados con comprobante digital adjunto |
-| **Línea de base** | 0 % |
-| **Meta a 12 meses** | ≥ 95 % |
-| **Indicador secundario** | Tiempo de respuesta ante un pedido de comprobante |
-| **Línea de base** | De 15 minutos a 2 días |
-| **Meta secundaria** | Inmediato y autogestionado por el copropietario |
-
-### OBJ-3 — Registrar y dar seguimiento a todos los reclamos
-
-| | |
-|---|---|
-| **Causa que revierte** | C3 — Los reclamos no se registran ni se les da seguimiento |
-| **Indicador** | Porcentaje de reclamos ingresados por el sistema sobre el total recibido |
-| **Línea de base** | 0 % |
-| **Meta a 12 meses** | ≥ 85 % |
-| **Indicador secundario** | Porcentaje de reclamos reiterados por el mismo vecino |
-| **Línea de base** | aproximadamente 35 % |
-| **Meta secundaria** | ≤ 10 % |
-
-| Subobjetivo | Indicador | Meta |
-|---|---|---|
+| OBJ-1.3 Liquidación ejecutable por cualquier usuario habilitado | Personas capacitadas para ejecutarla | ≥ 3 |
+| OBJ-2.1 Comprobante vinculado al gasto | (cubierto por el indicador de OBJ-2) | ≥ 95 % |
+| OBJ-2.2 Consulta por consorcio, período y rubro | (cubierto por el indicador de OBJ-2) | Inmediata |
 | OBJ-3.1 Estado, responsable y fecha por reclamo | Reclamos con responsable asignado | 100 % de los ingresados |
-| OBJ-3.2 Clasificación y priorización al ingresar | Reclamos con rubro y urgencia asignados automáticamente | ≥ 90 %, con corrección humana disponible |
-| OBJ-3.3 Notificación automática de cambios de estado | Cambios de estado notificados | 100 % |
-
-### OBJ-4 — Producir indicadores de gestión a partir de los datos del sistema
-
-Este objetivo materializa el requisito obligatorio de la cátedra sobre herramientas para la toma de
-decisiones.
-
-| | |
-|---|---|
-| **Causa que revierte** | C4 — La organización no produce indicadores de gestión |
-| **Indicador** | Objetivos secundarios de la organización con indicador medible y actualizado |
-| **Línea de base** | 5 de 7 (OS-6 y OS-7 sin indicador) |
-| **Meta a 12 meses** | 7 de 7 |
-
-| Subobjetivo | Decisión que habilita | Meta |
-|---|---|---|
-| OBJ-4.1 Morosidad por consorcio y por unidad en tiempo real | Sobre qué unidades iniciar gestión de cobranza y cuándo | Morosidad de la cartera por debajo del 12 % |
-| OBJ-4.2 Evolución del gasto por rubro y detección de desvíos | Qué rubro auditar o renegociar este mes | Desvíos superiores al 30 % detectados antes de liquidar |
-| OBJ-4.3 Histórico de costos y desempeño por proveedor | A qué proveedor contratar para cada tipo de trabajo | 100 % de los gastos con proveedor asociado |
-| OBJ-4.4 Tiempo de resolución de reclamos | Dónde reforzar la capacidad de mantenimiento | Métrica disponible y por debajo de 72 h para urgencias |
-
-### OBJ-5 — Centralizar la comunicación con los consorcistas
-
-| | |
-|---|---|
-| **Causa que revierte** | C5 — La comunicación está dispersa en canales informales |
-| **Indicador** | Porcentaje de consorcistas con cuenta activa en el sistema |
-| **Línea de base** | 0 % |
-| **Meta a 12 meses** | ≥ 70 % de las unidades funcionales |
-
-| Subobjetivo | Indicador | Meta |
-|---|---|---|
+| OBJ-3.2 Clasificación y priorización al ingresar | Reclamos con rubro y urgencia asignados automáticamente | ≥ 90 %, con corrección humana |
+| OBJ-3.3 Notificación de cambios de estado | Cambios de estado notificados | 100 % |
+| OBJ-4.1 Morosidad por consorcio y unidad en tiempo real | Sobre qué unidades iniciar cobranza y cuándo | Morosidad de la cartera por debajo del 12 % |
+| OBJ-4.2 Gasto por rubro y detección de desvíos | Qué rubro auditar o renegociar | Desvíos superiores al 30 % detectados antes de liquidar |
+| OBJ-4.3 Histórico de costos y desempeño por proveedor | A qué proveedor contratar | 100 % de los gastos con proveedor asociado |
+| OBJ-4.4 Tiempo de resolución de reclamos | Dónde reforzar mantenimiento | Por debajo de 72 h para urgencias |
 | OBJ-5.1 Novedades y documentación en fuente única | Consorcios con reglamento y documentación cargados | 11 de 11 |
 | OBJ-5.2 Reservas con reglas explícitas | Reservas superpuestas | 0 |
-| OBJ-5.3 Consulta de la documentación en lenguaje natural | Consultas respondidas con cita del documento de origen | 100 % de las respondidas |
+| OBJ-5.3 Consulta de la documentación en lenguaje natural | Respuestas con cita del documento de origen | 100 % de las respondidas |
 
 ## 3.5 Fines esperados
 
@@ -200,8 +144,7 @@ decisiones.
 
 ## 3.6 Supuestos
 
-Condiciones externas al sistema de las que depende el logro de los fines. Si no se cumplen, los
-objetivos pueden alcanzarse sin que los fines se materialicen:
+Condiciones externas de las que depende el logro de los fines:
 
 | Código | Supuesto | Riesgo si no se cumple | Se trata en |
 |---|---|---|---|
@@ -213,7 +156,7 @@ objetivos pueden alcanzarse sin que los fines se materialicen:
 
 ## 3.7 Matriz de trazabilidad problema → objetivo
 
-Verificación de que ninguna causa quedó sin objetivo asociado:
+Ninguna causa queda sin objetivo asociado:
 
 | Causa (punto 2) | Objetivo (punto 3) | Cobertura |
 |---|---|---|
@@ -230,12 +173,3 @@ Verificación de que ninguna causa quedó sin objetivo asociado:
 | C4.3 Sin histórico por proveedor | OBJ-4.3 | Total |
 | C5.1 Canales sin fuente única | OBJ-5.1 y OBJ-5.3 | Parcial — depende de SUP-1 |
 | C5.2 Reservas en un cuaderno | OBJ-5.2 | Total |
-
-## Referencias
-
-- Comisión Económica para América Latina y el Caribe. (2005). *Metodología del marco lógico para la
-  planificación, el seguimiento y la evaluación de proyectos y programas* (Serie Manuales N.º 42).
-  Naciones Unidas.
-- Doran, G. T. (1981). There's a S.M.A.R.T. Way to Write Management's Goals and Objectives.
-  *Management Review*, 70(11), 35–36.
-- Ortegón, E., Pacheco, J. F., & Prieto, A. (2015). *Metodología del marco lógico*. ILPES–CEPAL.

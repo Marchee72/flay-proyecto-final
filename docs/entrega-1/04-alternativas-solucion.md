@@ -7,159 +7,119 @@
 
 ## 4.1 Requerimientos que debe satisfacer cualquier alternativa
 
-Antes de proponer alternativas se fija qué debe hacer el sistema, con independencia de la tecnología.
-Cada requerimiento funcional se justifica contra un objetivo del punto 3; ninguno existe porque sí.
+Lo que el sistema debe hacer, con independencia de la tecnología. Cada requerimiento funcional se
+justifica contra un objetivo del punto 3.
 
 ### 4.1.1 Requerimientos funcionales
 
-| Código | Requerimiento | Objetivo que satisface | Actor principal |
-|---|---|---|---|
-| RF-01 | Registrar y administrar los consorcios de la cartera | OBJ-1.2 | Administrador |
-| RF-02 | Registrar las unidades funcionales con su coeficiente, validando que la suma por consorcio sea exactamente 100 %, ya sea unidad por unidad o cargando el padrón completo desde una planilla | OBJ-1.2 | Administrador |
-| RF-03 | Administrar usuarios y roles, vinculando personas a unidades como propietario o inquilino, con carga en lote de los ocupantes e invitación posterior | OBJ-5, OBJ-1.3 | Administrador |
-| RF-04 | Registrar los gastos del consorcio asociados a rubro, proveedor y período | OBJ-1.1, OBJ-4.3 | Administrador |
-| RF-05 | Adjuntar el comprobante digitalizado a cada gasto | OBJ-2.1 | Administrador |
-| RF-06 | Extraer automáticamente los datos del comprobante a partir de su imagen o PDF, con confirmación humana obligatoria | OBJ-1.1 | Administrador |
-| RF-07 | Liquidar las expensas del período prorrateando el total por coeficiente de cada unidad | OBJ-1 | Administrador |
-| RF-08 | Generar y publicar la liquidación por unidad en formato descargable, con hasta tres vencimientos con recargo configurables por consorcio | OBJ-1, OBJ-2.2 | Administrador / Consorcista |
-| RF-09 | Registrar pagos, imputarlos a la liquidación y calcular deuda e intereses por mora, e informar cómo pagar fuera de la pasarela | OBJ-4.1 | Administrador |
-| RF-10 | Consultar gastos y comprobantes filtrando por consorcio, período y rubro | OBJ-2.2 | Consorcista |
-| RF-11 | Registrar reclamos con estado, responsable y fecha | OBJ-3.1 | Consorcista |
-| RF-12 | Clasificar automáticamente el rubro y la urgencia del reclamo y sugerir un proveedor del registro | OBJ-3.2 | Sistema |
-| RF-13 | Seguir el historial completo de un reclamo hasta su cierre | OBJ-3.1 | Consorcista / Administrador |
-| RF-14 | Notificar por correo los cambios de estado de reclamos y la publicación de liquidaciones | OBJ-3.3 | Sistema |
-| RF-15 | Administrar los espacios comunes y sus reglas de uso, incluido su horario, y aplicar las sugerencias leídas de los documentos del consorcio | OBJ-5.2 | Administrador |
-| RF-16 | Reservar espacios comunes validando las reglas y evitando superposiciones | OBJ-5.2 | Consorcista |
-| RF-17 | Registrar proveedores con histórico de trabajos realizados y costos | OBJ-4.3 | Administrador |
-| RF-18 | Publicar novedades y comunicados del consorcio | OBJ-5.1 | Administrador |
-| RF-19 | Cargar la documentación del consorcio: reglamento de copropiedad, reglamento interno, actas y contratos | OBJ-5.1 | Administrador |
-| RF-20 | Consultar la documentación del consorcio en lenguaje natural, obteniendo la respuesta con cita del documento y fragmento de origen | OBJ-5.3 | Consorcista |
-| RF-21 | Presentar un panel de indicadores de gestión al administrador | OBJ-4 | Administrador |
-| RF-22 | Informar la morosidad por consorcio y por unidad, con su evolución mensual | OBJ-4.1 | Administrador |
-| RF-23 | Analizar el gasto por rubro y señalar desvíos respecto del promedio histórico | OBJ-4.2 | Administrador |
-| RF-24 | Ordenar los proveedores por costo acumulado y recurrencia de contratación | OBJ-4.3 | Administrador |
-| RF-25 | Informar el tiempo medio de resolución de reclamos por tipo y urgencia | OBJ-4.4 | Administrador |
-| RF-26 | Registrar en bitácora de auditoría toda operación que modifique datos económicos | Seguridad | Sistema |
-| RF-27 | Consultar y operar, en lenguaje natural, sobre lo que cada usuario ya puede ver y hacer en la interfaz según su rol, con confirmación humana explícita de toda operación que modifique datos | OBJ-5.3 | Consorcista, Administrador |
-| RF-28 | Permitir el cobro en línea de expensas mediante pasarela de pagos externa con redirección, imputando automáticamente el saldo consolidado al confirmar | OBJ-4.1 | Consorcista / Administrador |
-| RF-29 | Convocar asambleas de propietarios con orden del día fijo, aviso a todos los propietarios —con cuenta o por correo— y el evento para agregar al calendario personal | OBJ-5 | Consejo / Administrador |
-| RF-30 | Otorgar y registrar poderes para que otra persona represente una unidad en una asamblea, con un tope de unidades por apoderado | OBJ-5 | Consorcista / Administrador |
-| RF-31 | Conducir la asamblea: acreditar la asistencia por unidad, verificar el quórum y votar cada punto por unidad, con el resultado por doble mayoría (unidades y coeficientes) visible en vivo | OBJ-5 | Consejo / Administrador / Consorcista |
-| RF-32 | Labrar el acta de la asamblea, firmarla electrónicamente por presidente, secretario y dos propietarios, y publicarla en la documentación del consorcio | OBJ-5.1 | Consejo / Administrador |
-| RF-33 | Notificar a los ausentes las decisiones aprobadas solo por la mayoría de los presentes y registrar sus oposiciones dentro del plazo legal | OBJ-5 | Consorcista / Administrador |
+| Código | Requerimiento | Objetivo |
+|---|---|---|
+| RF-01 | Registrar y administrar los consorcios de la cartera | OBJ-1.2 |
+| RF-02 | Registrar las unidades con su coeficiente, validando que sumen exactamente 100 %, una a una o con el padrón completo desde una planilla | OBJ-1.2 |
+| RF-03 | Administrar usuarios y roles, vincular personas a unidades como propietario o inquilino, con carga en lote e invitación | OBJ-5, OBJ-1.3 |
+| RF-04 | Registrar gastos asociados a rubro, proveedor y período | OBJ-1.1, OBJ-4.3 |
+| RF-05 | Adjuntar el comprobante digitalizado a cada gasto | OBJ-2.1 |
+| RF-06 | Extraer los datos del comprobante desde su imagen o PDF, con confirmación humana obligatoria | OBJ-1.1 |
+| RF-07 | Liquidar las expensas prorrateando el total por coeficiente | OBJ-1 |
+| RF-08 | Publicar la liquidación por unidad, descargable, con hasta tres vencimientos con recargo por consorcio | OBJ-1, OBJ-2.2 |
+| RF-09 | Registrar e imputar pagos, calcular deuda e intereses por mora e informar cómo pagar fuera de la pasarela | OBJ-4.1 |
+| RF-10 | Consultar gastos y comprobantes por consorcio, período y rubro | OBJ-2.2 |
+| RF-11 | Registrar reclamos con estado, responsable y fecha | OBJ-3.1 |
+| RF-12 | Clasificar rubro y urgencia del reclamo y sugerir un proveedor | OBJ-3.2 |
+| RF-13 | Seguir el historial de un reclamo hasta su cierre | OBJ-3.1 |
+| RF-14 | Notificar por correo los cambios de estado de reclamos y las liquidaciones publicadas | OBJ-3.3 |
+| RF-15 | Administrar espacios comunes con sus reglas y horario, y aplicar las sugerencias leídas de los documentos | OBJ-5.2 |
+| RF-16 | Reservar espacios validando reglas y evitando superposiciones | OBJ-5.2 |
+| RF-17 | Registrar proveedores con histórico de trabajos y costos | OBJ-4.3 |
+| RF-18 | Publicar novedades y comunicados | OBJ-5.1 |
+| RF-19 | Cargar reglamentos, actas y contratos del consorcio | OBJ-5.1 |
+| RF-20 | Consultar la documentación en lenguaje natural, con cita del documento y fragmento de origen | OBJ-5.3 |
+| RF-21 | Panel de indicadores de gestión para el administrador | OBJ-4 |
+| RF-22 | Morosidad por consorcio y por unidad, con su evolución mensual | OBJ-4.1 |
+| RF-23 | Gasto por rubro con desvíos respecto del promedio histórico | OBJ-4.2 |
+| RF-24 | Proveedores ordenados por costo acumulado y recurrencia | OBJ-4.3 |
+| RF-25 | Tiempo medio de resolución de reclamos por tipo y urgencia | OBJ-4.4 |
+| RF-26 | Bitácora de auditoría de toda operación que modifique datos económicos | Seguridad |
+| RF-27 | Consultar y operar en lenguaje natural sobre lo que cada rol ya puede ver y hacer, con confirmación explícita de toda escritura | OBJ-5.3 |
+| RF-28 | Cobro en línea de expensas por pasarela de pagos externa con redirección, imputando el saldo al confirmar | OBJ-4.1 |
+| RF-29 | Convocar asambleas con orden del día fijo, aviso a todos los propietarios y evento de calendario | OBJ-5 |
+| RF-30 | Otorgar poderes para representar una unidad, con tope de unidades por apoderado | OBJ-5 |
+| RF-31 | Conducir la asamblea: asistencia por unidad, quórum y voto por unidad con doble mayoría en vivo | OBJ-5 |
+| RF-32 | Labrar el acta, firmarla electrónicamente (presidente, secretario y dos propietarios) y publicarla | OBJ-5.1 |
+| RF-33 | Notificar a los ausentes las decisiones tomadas por mayoría de presentes y registrar sus oposiciones en plazo | OBJ-5 |
 
 ### 4.1.2 Requerimientos no funcionales
 
 | Código | Requerimiento | Categoría |
 |---|---|---|
-| RNF-01 | Diseño adaptable, con visualización correcta en computadoras, tabletas y teléfonos | Usabilidad |
-| RNF-02 | Compatibilidad con las dos últimas versiones estables de los navegadores mayoritarios | Compatibilidad |
-| RNF-03 | Autorización verificada por rol **y por consorcio** en cada operación: un consorcista nunca accede a datos de un consorcio al que no pertenece | Seguridad |
-| RNF-04 | Las contraseñas se almacenan con función de derivación de clave resistente a fuerza bruta; nunca en texto plano ni con hash simple | Seguridad |
-| RNF-05 | Toda comunicación cifrada en tránsito | Seguridad |
-| RNF-06 | Tiempo de respuesta inferior a 2 segundos en el 95 % de las operaciones de consulta | Rendimiento |
-| RNF-07 | La liquidación completa de un consorcio de 100 unidades se resuelve en menos de 30 segundos | Rendimiento |
-| RNF-08 | Disponibilidad mensual igual o superior al 99 %, medida sobre horario hábil | Disponibilidad |
-| RNF-09 | Copias de respaldo diarias con retención de 30 días y procedimiento de restauración probado | Continuidad |
-| RNF-10 | Mensajes de error informativos, redactados para el usuario final y sin exponer detalles técnicos | Usabilidad |
-| RNF-11 | Las pantallas destinadas al consorcista cumplen las pautas WCAG 2.1 nivel AA | Accesibilidad |
-| RNF-12 | El registro de auditoría es de solo agregado: no puede alterarse ni borrarse desde la aplicación | Seguridad |
-| RNF-13 | El tratamiento de datos personales cumple la Ley 25.326 | Legal |
-| RNF-14 | Ante falla o indisponibilidad de un servicio externo, la funcionalidad afectada degrada a su equivalente manual sin bloquear el sistema | Robustez |
-| RNF-15 | El proveedor de servicios de inteligencia artificial es reemplazable sin modificar la lógica de negocio | Mantenibilidad |
-
-RNF-14 y RNF-15 son consecuencia directa de las decisiones de diseño sobre las funciones asistidas:
-ninguna función crítica del negocio puede quedar bloqueada porque un servicio de terceros falle o
-agote su cuota.
+| RNF-01 | Diseño adaptable a computadoras, tabletas y teléfonos | Usabilidad |
+| RNF-02 | Compatible con las dos últimas versiones de los navegadores mayoritarios | Compatibilidad |
+| RNF-03 | Autorización por rol **y por consorcio** en cada operación | Seguridad |
+| RNF-04 | Contraseñas con derivación de clave resistente a fuerza bruta | Seguridad |
+| RNF-05 | Comunicación cifrada en tránsito | Seguridad |
+| RNF-06 | Respuesta inferior a 2 segundos en el 95 % de las consultas | Rendimiento |
+| RNF-07 | Liquidación de un consorcio de 100 unidades en menos de 30 segundos | Rendimiento |
+| RNF-08 | Disponibilidad mensual igual o superior al 99 % en horario hábil | Disponibilidad |
+| RNF-09 | Respaldo diario con retención de 30 días y restauración probada | Continuidad |
+| RNF-10 | Mensajes de error comprensibles, sin detalles técnicos | Usabilidad |
+| RNF-11 | Pantallas del consorcista conformes a WCAG 2.1 nivel AA | Accesibilidad |
+| RNF-12 | Auditoría de solo agregado, inalterable desde la aplicación | Seguridad |
+| RNF-13 | Tratamiento de datos personales conforme a la Ley 25.326 | Legal |
+| RNF-14 | Ante la caída de un servicio externo, la función degrada a su equivalente manual sin bloquear el sistema | Robustez |
+| RNF-15 | Proveedor de inteligencia artificial reemplazable sin tocar la lógica de negocio | Mantenibilidad |
 
 ## 4.2 Alternativa A — Aplicación web integrada sobre plataforma en la nube gestionada
 
-### Abstract
+**Abstract.** Aplicación web única a medida, para administrador y consorcista, en un entorno que
+reúne interfaz y lógica de negocio en un mismo proyecto, desplegada sobre una plataforma en la nube
+gestionada. Base relacional y almacenamiento de objetos como servicio; tareas periódicas con el
+planificador de la plataforma; funciones de inteligencia artificial como servicio externo detrás de
+una interfaz propia. La organización no administra servidores, sistemas operativos ni parches: el
+despliegue se dispara desde el repositorio.
 
-Desarrollo a medida de una aplicación web única que resuelve tanto la interfaz del administrador como
-la del consorcista, construida sobre un entorno de ejecución que combina interfaz y lógica de negocio
-en un mismo proyecto y se despliega sobre una plataforma en la nube gestionada. La base de datos es
-relacional, administrada como servicio, y el almacenamiento de comprobantes se resuelve con un
-servicio de objetos asociado a la misma plataforma. Los procesos periódicos (recordatorios de
-vencimiento, cierre de período) se ejecutan mediante tareas programadas de la propia plataforma. Las
-funciones asistidas por inteligencia artificial se consumen como servicio externo detrás de una
-interfaz propia que las hace reemplazables. La organización no administra servidores, sistemas
-operativos ni parches de seguridad de infraestructura: el despliegue se dispara desde el repositorio
-de código.
-
-### Entorno tecnológico
+**Entorno tecnológico:**
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz de usuario | Biblioteca de componentes declarativa con tipado estático, renderizado en servidor para las vistas públicas |
-| Lógica de negocio | Ejecutada en el servidor dentro del mismo proyecto que la interfaz, mediante acciones de servidor y manejadores de ruta |
-| Acceso a datos | Mapeador objeto-relacional con esquema tipado y migraciones versionadas |
-| Base de datos | Motor relacional administrado como servicio, con soporte de índices vectoriales para la búsqueda semántica sobre documentación |
-| Almacenamiento de archivos | Servicio de almacenamiento de objetos para comprobantes y documentación |
-| Autenticación | Biblioteca de autenticación con sesiones y control de acceso basado en roles |
-| Correo saliente | Servicio de envío transaccional con capa gratuita |
-| Tareas programadas | Planificador de la propia plataforma de despliegue |
-| Servicios de IA | Servicio externo de extracción documental, clasificación de texto y generación de vectores semánticos, detrás de una interfaz propia |
-| Despliegue | Plataforma en la nube gestionada, integración continua desde el repositorio |
-| Control de versiones | Repositorio distribuido con revisión de cambios |
+| Interfaz | Biblioteca de componentes declarativa con tipado estático, renderizado en servidor |
+| Lógica de negocio | En el servidor, en el mismo proyecto, con acciones de servidor y manejadores de ruta |
+| Datos | Mapeador objeto-relacional tipado con migraciones; motor relacional como servicio con índices vectoriales |
+| Archivos | Almacenamiento de objetos para comprobantes y documentación |
+| Autenticación | Biblioteca de sesiones con control de acceso por roles |
+| Correo y tareas | Servicio transaccional con capa gratuita; planificador de la plataforma |
+| Servicios de IA | Extracción documental, clasificación y vectores semánticos detrás de una interfaz propia |
+| Despliegue | Plataforma gestionada con integración continua desde el repositorio |
 
-### Recursos humanos necesarios
+**Recursos humanos:** líder de proyecto (parcial), analista funcional, diseñador de interfaz, dos
+programadores y un tester. Los cinco roles los asume un equipo real de **dos personas** (distribución
+en el punto 10); A es viable con esa dotación porque un único entorno cubre interfaz y servidor.
 
-| Rol | Personas | Dedicación estimada |
-|---|---|---|
-| Líder de proyecto | 1 | Parcial, coordinación y control de avance |
-| Analista funcional | 1 | Alta en las etapas de análisis y diseño |
-| Diseñador de interfaz | 1 | Media, concentrada en el diseño y el prototipo |
-| Programador | 2 | Alta durante la construcción |
-| Tester | 1 | Media, creciente hacia el cierre |
+**Tecnología necesaria en la organización:** ninguna. Bastan los equipos actuales con navegador y
+conexión; los consorcistas usan su teléfono o computadora.
 
-El equipo real son **dos personas** que asumen los cinco roles, con distribución explicitada en el
-punto 10. La alternativa A es viable con esa dotación precisamente porque un único entorno de
-ejecución cubre interfaz y servidor: no hace falta un especialista por capa.
-
-### Tecnología necesaria en la organización cliente
-
-Ninguna incorporación. Los equipos existentes con navegador actualizado y conexión a internet son
-suficientes. Los consorcistas acceden desde su propio teléfono o computadora.
-
-### Costos de infraestructura
+**Costos de infraestructura:**
 
 | Concepto | Costo mensual estimado |
 |---|---|
 | Plataforma de despliegue | USD 0 en capa gratuita, USD 20 al superarla |
 | Base de datos administrada | USD 0 hasta el volumen previsto, USD 19 en el plan siguiente |
 | Almacenamiento de comprobantes | USD 0 en capa gratuita, luego por consumo |
-| Servicio de correo transaccional | USD 0 hasta 3.000 envíos mensuales |
+| Correo transaccional | USD 0 hasta 3.000 envíos mensuales |
 | Servicios de IA | USD 0 en capa gratuita para el volumen previsto |
 | Dominio propio | USD 15 anuales |
 | **Total** | **USD 0 a 45 mensuales según el volumen** |
 
 El volumen previsto (418 unidades, 11 consorcios, alrededor de 900 gastos y 70 reclamos mensuales)
-entra cómodamente en las capas gratuitas. El costo aparece recién al multiplicar por varias veces la
-cartera actual.
+entra en las capas gratuitas.
 
-### Funciones incluidas
+**Funciones incluidas:** todos los requerimientos de § 4.1.1, en catorce módulos: usuarios y roles
+(RF-03); consorcios y unidades (RF-01, RF-02); gastos y comprobantes (RF-04 a RF-06, RF-10);
+liquidación (RF-07, RF-08); pagos y morosidad (RF-09, RF-28); reclamos (RF-11 a RF-13); reservas
+(RF-15, RF-16); proveedores (RF-17); comunicación y documentación (RF-18 a RF-20); asambleas (RF-29
+a RF-33); asistente conversacional (RF-27); notificaciones (RF-14); indicadores (RF-21 a RF-25); y
+auditoría (RF-26).
 
-Todos los requerimientos funcionales del punto 4.1.1, agrupados en módulos:
-
-| Módulo | Requerimientos |
-|---|---|
-| Usuarios, roles y accesos | RF-03 |
-| Consorcios y unidades funcionales | RF-01, RF-02 |
-| Gastos y comprobantes | RF-04, RF-05, RF-06, RF-10 |
-| Liquidación de expensas | RF-07, RF-08 |
-| Pagos y morosidad | RF-09, RF-28 |
-| Reclamos | RF-11, RF-12, RF-13 |
-| Reservas de espacios comunes | RF-15, RF-16 |
-| Proveedores | RF-17 |
-| Comunicación y documentación | RF-18, RF-19, RF-20 |
-| Asambleas | RF-29, RF-30, RF-31, RF-32, RF-33 |
-| Asistente conversacional | RF-27 |
-| Notificaciones | RF-14 |
-| Indicadores de gestión | RF-21, RF-22, RF-23, RF-24, RF-25 |
-| Auditoría | RF-26 |
-
-### Funciones excluidas
+**Funciones excluidas:**
 
 | Función excluida | Motivo |
 |---|---|
@@ -175,68 +135,49 @@ Todos los requerimientos funcionales del punto 4.1.1, agrupados en módulos:
 
 ## 4.3 Alternativa B — Cliente web independiente con servicio de aplicación propio sobre servidor dedicado
 
-### Abstract
+**Abstract.** Aplicación de página única en el navegador, separada de un servicio de aplicación
+con interfaz REST, ambos sobre un servidor virtual privado que administra el propio equipo, con la
+base relacional en ese servidor, los comprobantes en su sistema de archivos y las tareas periódicas
+con el planificador del sistema operativo. Da control total sobre el entorno, la ubicación de los
+datos y las versiones, a cambio de asumir toda la administración de la infraestructura.
 
-Desarrollo de una aplicación de página única para el navegador, completamente separada de un servicio
-de aplicación que expone una interfaz de programación de tipo REST, ambos desplegados sobre un
-servidor virtual privado contratado y administrado por el equipo de desarrollo. La base de datos
-relacional se instala en ese mismo servidor o en uno contiguo. El almacenamiento de comprobantes se
-resuelve en el sistema de archivos del servidor con copias de respaldo programadas. Los procesos
-periódicos se ejecutan con un planificador del sistema operativo. Esta alternativa entrega control
-total sobre el entorno de ejecución, la ubicación de los datos y las versiones de cada componente, a
-cambio de asumir íntegramente la administración de la infraestructura.
-
-### Entorno tecnológico
+**Entorno tecnológico:**
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz de usuario | Aplicación de página única con biblioteca de componentes y enrutamiento del lado del cliente |
-| Servicio de aplicación | Plataforma de servidor con lenguaje compilado y tipado estático, exponiendo una interfaz REST |
-| Acceso a datos | Mapeador objeto-relacional propio de la plataforma, con migraciones |
-| Base de datos | Motor relacional empresarial instalado en el servidor |
-| Almacenamiento de archivos | Sistema de archivos del servidor, con respaldo programado a almacenamiento externo |
-| Autenticación | Testigos de acceso firmados, emitidos por el servicio de aplicación |
-| Correo saliente | Servidor de correo propio o servicio de retransmisión contratado |
-| Tareas programadas | Planificador del sistema operativo del servidor |
-| Servicios de IA | Igual que la alternativa A: servicio externo detrás de una interfaz propia |
-| Despliegue | Contenedores sobre servidor virtual privado, con servidor web inverso y certificados administrados manualmente |
-| Control de versiones | Repositorio distribuido con revisión de cambios |
+| Interfaz | Aplicación de página única con enrutamiento del lado del cliente |
+| Servicio de aplicación | Plataforma de servidor con lenguaje compilado y tipado, interfaz REST |
+| Datos | Mapeador objeto-relacional de la plataforma; motor relacional empresarial en el servidor |
+| Archivos | Sistema de archivos del servidor, con respaldo programado externo |
+| Autenticación | Testigos de acceso firmados por el servicio de aplicación |
+| Correo y tareas | Servidor de correo propio o retransmisión contratada; planificador del sistema operativo |
+| Servicios de IA | Igual que la alternativa A |
+| Despliegue | Contenedores sobre servidor virtual privado, servidor web inverso y certificados manuales |
 
-### Recursos humanos necesarios
+**Recursos humanos:** los mismos cinco roles, con dos diferencias. Se **agrega la administración de
+infraestructura** (aprovisionamiento, endurecimiento, parches, certificados, respaldos y monitoreo),
+que el equipo absorbe con 6 a 8 horas mensuales durante toda la vida del sistema. Y se **duplica el
+esfuerzo de integración**: cada funcionalidad exige definir, implementar y consumir el contrato de la
+interfaz por separado.
 
-Los mismos cinco roles de la alternativa A, con dos diferencias que pesan:
+**Tecnología necesaria en la organización:** ninguna para los usuarios; el equipo de desarrollo debe
+contratar y administrar el servidor, con un responsable para incidentes fuera de horario.
 
-- **Se agrega la función de administración de infraestructura**: aprovisionamiento del servidor,
-  endurecimiento del sistema operativo, actualizaciones de seguridad, certificados, respaldos y
-  monitoreo. En un equipo de dos personas esta función no puede delegarse: la absorbe el mismo
-  equipo, con dedicación estimada de 6 a 8 horas mensuales durante toda la vida del sistema.
-- **Se duplica el esfuerzo de integración**: al estar el cliente y el servicio completamente
-  separados, cada funcionalidad exige definir el contrato de la interfaz, implementarlo en el
-  servidor, consumirlo en el cliente y mantener sincronizados ambos lados.
-
-### Tecnología necesaria en la organización cliente
-
-Ninguna adicional para los usuarios. Sí se requiere que el equipo de desarrollo contrate y administre
-el servidor virtual privado, y que exista un responsable identificado para atender incidentes de
-infraestructura fuera del horario laboral.
-
-### Costos de infraestructura
+**Costos de infraestructura:**
 
 | Concepto | Costo mensual estimado |
 |---|---|
 | Servidor virtual privado (4 vCPU, 8 GB de memoria) | USD 24 a 40 desde el primer día |
-| Licencia del motor de base de datos | USD 0 en edición gratuita, con límite de tamaño de base; costo relevante al superarlo |
-| Almacenamiento y copias de respaldo externas | USD 5 a 10 |
-| Servicio de retransmisión de correo | USD 0 a 15 |
+| Licencia del motor de base de datos | USD 0 en edición gratuita, con límite de tamaño |
+| Almacenamiento y respaldos externos | USD 5 a 10 |
+| Retransmisión de correo | USD 0 a 15 |
 | Servicios de IA | USD 0 en capa gratuita |
 | Dominio y certificados | USD 15 anuales |
 | **Total** | **USD 30 a 65 mensuales desde el mes uno** |
 
-### Funciones incluidas y excluidas
-
-Idénticas a las de la alternativa A. **Las alternativas se diferencian en arquitectura y operación, no en
-funciones**, y es deliberado: comparar dos alternativas con distinto alcance
-funcional impediría decidir con criterio, porque se estaría eligiendo qué hacer y no cómo hacerlo.
+**Funciones incluidas y excluidas:** idénticas a las de A. Es deliberado: las alternativas difieren
+en arquitectura y operación, no en alcance; con alcances distintos se estaría eligiendo qué hacer y
+no cómo hacerlo.
 
 ## 4.4 Comparación de las alternativas
 
@@ -245,60 +186,49 @@ funcional impediría decidir con criterio, porque se estaría eligiendo qué hac
 | Criterio | Alternativa A | Alternativa B |
 |---|---|---|
 | Costo de infraestructura el primer año | USD 0 a 45 mensuales, con arranque en cero | USD 30 a 65 mensuales desde el mes uno |
-| Tiempo hasta el primer entregable funcionando | Menor: un solo proyecto, despliegue automático | Mayor: hay que aprovisionar y asegurar el servidor antes de la primera línea útil |
-| Esfuerzo de construcción por funcionalidad | Menor: la lógica y la interfaz comparten proyecto y tipos | Mayor: contrato de interfaz, implementación y consumo por separado |
-| Carga operativa permanente | Prácticamente nula: la plataforma administra sistema operativo, parches y certificados | 6 a 8 horas mensuales de administración, indefinidamente |
-| Control sobre el entorno | Limitado a lo que la plataforma expone | Total |
-| Ubicación de los datos | Determinada por las regiones que ofrece el proveedor | A elección, incluso en territorio nacional |
-| Riesgo de dependencia del proveedor | Moderado: migrar exige rehacer despliegue y adaptadores de servicios | Bajo |
-| Escalabilidad ante crecimiento de la cartera | Automática, con costo creciente por consumo | Manual: exige redimensionar el servidor |
-| Adecuación a un equipo de dos personas sin área de sistemas | Alta | Baja |
-| Curva de aprendizaje para el equipo | Media: un solo entorno, lenguaje único en cliente y servidor | Alta: dos entornos, dos lenguajes, más administración de infraestructura |
-| Soporte a los indicadores de gestión | Consultas agregadas sobre la base relacional, con vistas materializadas | Equivalente |
-| Continuidad tras la entrega académica | Alta: el costo cero permite mantenerlo publicado indefinidamente | Baja: el servidor deja de pagarse y el sistema se apaga |
+| Tiempo hasta el primer entregable | Menor: un proyecto, despliegue automático | Mayor: aprovisionar y asegurar el servidor primero |
+| Esfuerzo por funcionalidad | Menor: lógica e interfaz comparten proyecto y tipos | Mayor: contrato, implementación y consumo por separado |
+| Carga operativa permanente | Prácticamente nula | 6 a 8 horas mensuales, indefinidamente |
+| Control sobre el entorno y los datos | Limitado a lo que expone la plataforma y sus regiones | Total, incluso en territorio nacional |
+| Dependencia del proveedor | Moderada | Baja |
+| Escalabilidad | Automática, con costo por consumo | Manual |
+| Adecuación a dos personas sin área de sistemas | Alta | Baja |
+| Continuidad tras la entrega académica | Alta: el costo cero lo mantiene publicado | Baja: el servidor deja de pagarse |
 
 ### 4.4.2 Comparación cuantitativa — matriz de decisión ponderada
 
-Los pesos se asignaron según su incidencia sobre los objetivos del punto 3 y sobre las restricciones
-reales del proyecto: un equipo de dos personas, sin presupuesto de infraestructura y con plazos
-académicos fijos. Escala de calificación: 1 a 5, donde 5 es mejor.
+Pesos según su incidencia en los objetivos y en las restricciones reales (dos personas, sin
+presupuesto de infraestructura, plazos fijos). Escala de 1 a 5.
 
-| Criterio | Peso | Alt. A | Ponderado A | Alt. B | Ponderado B | Fundamento del peso |
-|---|---:|---:|---:|---:|---:|---|
-| Costo total de propiedad | 20 % | 5 | 1,00 | 2 | 0,40 | El cliente es una administradora chica y el equipo no tiene presupuesto de infraestructura |
-| Tiempo de construcción | 20 % | 5 | 1,00 | 3 | 0,60 | Los plazos de la cátedra son fijos e improrrogables |
-| Carga operativa | 15 % | 5 | 0,75 | 2 | 0,30 | No hay área de sistemas ni en el cliente ni en el equipo |
-| Mantenibilidad | 15 % | 4 | 0,60 | 4 | 0,60 | Ambas admiten buenas prácticas; empatan |
-| Escalabilidad | 10 % | 4 | 0,40 | 3 | 0,30 | El crecimiento previsto es moderado |
-| Control del entorno y de los datos | 10 % | 3 | 0,30 | 5 | 0,50 | Relevante por la Ley 25.326, pero mitigable con cláusulas y elección de región |
-| Curva de aprendizaje | 10 % | 4 | 0,40 | 3 | 0,30 | El equipo tiene experiencia previa en ambos entornos |
-| **Total** | **100 %** | | **4,45** | | **3,00** | |
+| Criterio | Peso | Alt. A | Ponderado A | Alt. B | Ponderado B |
+|---|---:|---:|---:|---:|---:|
+| Costo total de propiedad | 20 % | 5 | 1,00 | 2 | 0,40 |
+| Tiempo de construcción | 20 % | 5 | 1,00 | 3 | 0,60 |
+| Carga operativa | 15 % | 5 | 0,75 | 2 | 0,30 |
+| Mantenibilidad | 15 % | 4 | 0,60 | 4 | 0,60 |
+| Escalabilidad | 10 % | 4 | 0,40 | 3 | 0,30 |
+| Control del entorno y de los datos | 10 % | 3 | 0,30 | 5 | 0,50 |
+| Curva de aprendizaje | 10 % | 4 | 0,40 | 3 | 0,30 |
+| **Total** | **100 %** | | **4,45** | | **3,00** |
 
 ### 4.4.3 Análisis de sensibilidad
 
-La ventaja de A no depende de la ponderación elegida. Incluso llevando el peso de "control del
-entorno y de los datos" al 30 % (el escenario más favorable a B, que supondría una exigencia de
-radicación local de los datos) y repartiendo la diferencia proporcionalmente, A conserva la ventaja:
-**3,95 contra 3,50**. B solo superaría a A si apareciera una restricción normativa dura de radicación
-de datos en territorio nacional, que hoy no existe para este dominio.
+Aun llevando "control del entorno y de los datos" al 30 %, el escenario más favorable a B, A conserva
+la ventaja: **3,95 contra 3,50**. B solo ganaría ante una exigencia normativa de radicar los datos en
+el país, que hoy no existe para este dominio.
 
 ### 4.4.4 Recomendación preliminar
 
-La alternativa A es la recomendada. La justificación formal, incluyendo el estudio de factibilidad
-completo, corresponde al punto 5 de la segunda entrega; aquí solo se anticipa el resultado de la
-comparación.
+Se recomienda la alternativa A. La justificación formal, con el estudio de factibilidad, está en el
+punto 5.
 
 ## 4.5 Diagrama de Gantt preliminar
 
 ### 4.5.1 Supuestos de planificación
 
-- Equipo de 2 personas con dedicación de 12 horas semanales cada una, es decir **24 horas semanales**
-  de capacidad conjunta.
-- Fechas de la cátedra tomadas como hitos no negociables.
-- Enfoque iterativo e incremental, con tres iteraciones de construcción. La justificación de la
-  metodología corresponde al punto 8.
-- **Esta planificación es preliminar.** Las duraciones de construcción se refinan en el punto 10, a
-  partir del cálculo de tamaño del punto 9, tal como exige la consigna.
+Dos personas a 12 horas semanales cada una (**24 horas semanales**), las fechas de la cátedra como
+hitos fijos y tres iteraciones de construcción (punto 8). Es preliminar: el punto 10 lo refina con el
+tamaño calculado en el punto 9.
 
 ### 4.5.2 Diagrama
 
@@ -375,23 +305,11 @@ gantt
 | Cierre | Tester e instructor | Ambos | 80 |
 | **Total preliminar** | | | **655 horas** |
 
-Este total es una estimación por analogía y por juicio experto, apropiada para una planificación
-preliminar. El punto 9 lo recalcula con un método formal de dimensionamiento y el punto 10 ajusta el
-cronograma en consecuencia.
+Es una estimación por analogía y juicio experto (Jones, 2007); el punto 9 la recalcula con un
+método formal.
 
 ### 4.5.4 Camino crítico preliminar
 
-El camino crítico atraviesa: análisis de datos y modelo → diseño de arquitectura → iteración 1 →
-iteración 2 → iteración 3 → pruebas integrales → ajustes finales del prototipo. La liquidación de
-expensas (iteración 2) es la actividad de mayor riesgo de desvío: concentra la lógica de negocio más
-compleja del sistema y todo lo posterior depende de que esté correcta. Se trata en el punto 11.
-
-## Referencias
-
-- Fowler, M. (2014). *Microservices and the First Law of Distributed Object Design*.
-  martinfowler.com.
-- Pressman, R. S., & Maxim, B. R. (2020). *Ingeniería del software: un enfoque práctico* (9.ª ed.).
-  McGraw-Hill.
-- Project Management Institute. (2021). *Guía de los fundamentos para la dirección de proyectos*
-  (Guía del PMBOK) (7.ª ed.). PMI.
-- Sommerville, I. (2016). *Software Engineering* (10.ª ed.). Pearson.
+Análisis de datos → diseño de arquitectura → iteraciones 1, 2 y 3 → pruebas integrales → ajustes
+finales del prototipo. La liquidación (iteración 2) es la actividad de mayor riesgo de desvío,
+porque concentra la lógica más compleja y todo lo posterior depende de ella; se trata en el punto 11.

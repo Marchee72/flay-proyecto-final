@@ -22,16 +22,15 @@ sola persona para liquidar.
 
 | Destinatario | Personas | Modalidad | Horas |
 |---|---:|---|---:|
-| Socio gerente | 1 | Presencial, individual | 3 |
-| Responsable de liquidaciones | 1 | Presencial, intensiva | 6 |
-| Área administrativa | 2 | Presencial, grupal | 4 |
-| Mantenimiento | 1 | Presencial, sobre el teléfono | 2 |
-| **Personal de Grupo Delta** | **5** | **En la sede del cliente** | **15** |
+| Socio gerente | 1 | Presencial | 5 |
+| Responsable de liquidaciones | 1 | Presencial, intensiva | 11 |
+| Área administrativa | 2 | Presencial, grupal | 13 |
+| Mantenimiento | 1 | Presencial, sobre el teléfono | 3 |
+| **Personal de Grupo Delta** | **5** | **En la sede del cliente** | **15 de dictado** |
 | Consorcistas | hasta 418 | Autogestionada, con guía y charla en asamblea | — |
 
 Cada sesión dedica un 20 % a la explicación y un 80 % a la práctica sobre el sistema, en un entorno
-cargado con los datos ficticios de § 13.4. Las horas por destinatario se superponen: una sesión
-grupal cuenta para cada asistente.
+cargado con los datos ficticios de § 13.4. Las horas de cada destinatario son las de las sesiones de § 17.3 a las que asiste; como las sesiones son grupales, suman más que las 15 horas de dictado.
 
 ## 17.3 Cronograma
 

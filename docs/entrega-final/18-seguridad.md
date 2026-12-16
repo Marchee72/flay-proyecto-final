@@ -71,7 +71,7 @@ una prueba que lo afirma; **plataforma**, que lo provee el servicio administrado
 | Rol verificado en la capa de aplicación | Implementado | Cada caso de uso pasa por una sola envoltura de autorización |
 | Nómina de deudores solo para administración y consejo (RN-13) | Implementado | PA-03 |
 | Filtro por consorcio y visibilidad **antes** de recuperar documentación | Implementado | En la consulta de similitud; PA-04 |
-| Pruebas de acceso cruzado por entidad | Implementado | PA-01 a PA-07 (§ 15.3) |
+| Pruebas de acceso cruzado por entidad | Implementado | PA-01 a PA-07 (§ 15.2.2) |
 | Consorcio archivado en solo lectura (RN-22) | Implementado | Disparador que rechaza toda escritura |
 
 ### 18.3.3 Validación e integridad
@@ -133,8 +133,7 @@ una prueba que lo afirma; **plataforma**, que lo provee el servicio administrado
 ## 18.5 Verificación externa: auditoría de seguridad y penetración
 
 La auditoría independiente presupuestada en § 6.1.2 **no se ejecutó**. Es la puerta de la puesta en
-producción (hito de § 10.7): un hallazgo de severidad alta la bloquea. Su alcance, en orden, es el de
-§ 12.11.6: aislamiento entre consorcios y administradoras, autenticación y sesiones, archivos
+producción (hito de § 10.7): un hallazgo de severidad alta la bloquea. Su alcance, en orden: aislamiento entre consorcios y administradoras, autenticación y sesiones, archivos
 cargados, autorización por caso de uso y las diez categorías de riesgo de OWASP (OWASP Foundation,
 2021b).
 

@@ -12,14 +12,12 @@ rápida para la cartelera del edificio.
 
 ### 16.2.1 Ingreso al sistema, sesión y cambio de contraseña inicial
 
-1. Abra la dirección del sistema (§ 13.5) e ingrese su **correo** y su **contraseña**. La primera
-   cuenta la crea la instalación con una clave provisoria; el sistema pide cambiarla en el primer
-   ingreso. Cada persona que se suma después elige la suya desde un enlace de invitación.
+1. Abra la dirección del sistema (§ 13.5) e ingrese su **correo** y su **contraseña**. La primera cuenta la crea la instalación con una clave inicial, que conviene cambiar apenas se ingresa. Cada persona que se suma después elige la suya desde un enlace de invitación.
 2. La contraseña tiene al menos **12 caracteres**. Nadie más la conoce: el sistema guarda solo una
    derivación irreversible.
 3. Varios intentos fallidos bloquean el ingreso un tiempo. Si la olvidó, use **¿Olvidaste tu
    contraseña?**: llega un enlace de un solo uso.
-4. Al terminar, sobre todo en una computadora compartida, use **Cerrar sesión**.
+4. Al terminar, sobre todo en una computadora compartida, use **Salir**, el ícono de la barra.
 
 #### Cómo se recorre el sistema: primero el consorcio
 
@@ -96,9 +94,9 @@ factura de alguien que todavía no está cargado.
 
 1. **El período se abre solo** con el primer gasto que se le imputa. Mientras está abierto, revise en
    **Gastos** que esté todo; el sistema advierte si falta un rubro que se paga todos los meses.
-2. En **Períodos**, **Cerrar período**. Desde ahí no se pueden agregar ni cambiar gastos de ese mes
+2. En **Períodos**, **Cerrar** el período. Desde ahí no se pueden agregar ni cambiar gastos de ese mes
    (RN-03).
-3. **Liquidar expensas**: la pantalla muestra los gastos y el total; al confirmar, el sistema reparte
+3. Liquide el período: la pantalla muestra los gastos y el total; con **Confirmar y liquidar**, el sistema reparte
    ordinarios y extraordinarios por coeficiente, suma la deuda anterior con sus recargos y mora, y
    verifica que la suma de las unidades dé exactamente el total. La diferencia de redondeo va a la
    unidad de mayor coeficiente, a la vista. Si algo no cierra, **no se emite nada** y la pantalla dice
@@ -106,7 +104,7 @@ factura de alguien que todavía no está cargado.
 4. Las expensas de cada unidad se generan en segundo plano, con una barra de progreso que avanza sola
    mientras la pantalla está abierta. Si alguna falla, la **Bandeja** permite reintentarla; la
    liquidación ya emitida no se afecta. Los consorcistas reciben el aviso.
-5. **Si hubo un error**, **Anular liquidación** sobre la **última** vigente: queda registrada como
+5. **Si hubo un error**, **Anular** la **última** liquidación vigente: queda registrada como
    anulada, el período se reabre para corregir y se vuelve a liquidar (RN-06). Un error en un mes
    anterior se corrige con un ajuste en el período siguiente.
 
@@ -132,7 +130,7 @@ el historial completo.
 
 ### 16.2.8 Administración de espacios comunes y reservas
 
-1. En **Espacios comunes** → **Nuevo espacio común**: nombre, capacidad, anticipación mínima y máxima,
+1. En **Espacios** → **Nuevo espacio**: nombre, capacidad, anticipación mínima y máxima,
    duración máxima, reservas por mes y unidad y, si corresponde, horario de uso y si la deuda impide
    reservar.
 2. El sistema rechaza solo, diciendo qué regla falla, cualquier reserva que no cumpla, y la base de
@@ -142,7 +140,7 @@ el historial completo.
 
 ### 16.2.9 Publicación de novedades y archivo documental
 
-- **Novedades** → **Nueva novedad**: título, texto y, si debe quedar arriba, **Fijar**. Al publicarla
+- **Novedades** → **Publicar novedad**: título, texto y, si debe quedar arriba, **Fijar**. Al publicarla
   avisa a los consorcistas.
 - **Documentación** → **Cargar documento**: el archivo, su tipo (reglamento, acta, contrato, póliza…)
   y su visibilidad (para todos o solo administración y consejo). Al subirlo se prepara en segundo
@@ -196,7 +194,7 @@ cobranzas, atiende los reclamos y conduce las asambleas.
 Puede seguir subiendo otros: cada uno pasa a **Para revisar** cuando el sistema terminó de leerlo,
 habitualmente en segundos. Al abrirlo, el comprobante aparece junto al formulario precargado (mes,
 rubro, proveedor, importe, fecha), cada campo marcado **«Precargado: revisar antes de confirmar»**.
-Corrija lo que haga falta y presione **Registrar gasto**: **el gasto existe recién ahí** (RN-14).
+Corrija lo que haga falta y presione **Registrar**: **el gasto existe recién ahí** (RN-14).
 
 **A mano.** Si el servicio no está o la imagen es mala, la pantalla lo dice, el comprobante queda
 guardado y el formulario aparece vacío para completarlo mirándolo. También se puede cargar un gasto
@@ -223,12 +221,11 @@ sugerencia.
 ### 16.3.4 Aprobación y seguimiento de reservas de espacios comunes
 
 **Reservas** muestra la agenda de los próximos días con la unidad de cada turno, sin nombres. Si un
-vecino lo pide, **Cancelar** libera el turno y le avisa. Las reservas con depósito quedan
-pendientes hasta que la administración confirma que lo recibió.
+vecino lo pide, **Cancelar** libera el turno y le avisa. 
 
 ### 16.3.5 Publicación de avisos y novedades cotidianas
 
-**Novedades** → **Nueva novedad**, con un aviso breve y claro, por ejemplo: «Fumigación de espacios
+**Novedades** → **Publicar novedad**, con un aviso breve y claro, por ejemplo: «Fumigación de espacios
 comunes el jueves a las 10. Por favor, no dejen mascotas en los pasillos».
 
 ### 16.3.6 Convocar y conducir una asamblea de propietarios
@@ -308,7 +305,7 @@ expensa muestra las instrucciones de la administración.
 ### 16.4.6 Cómo hacer un reclamo y seguir su estado en tiempo real
 
 En **Reclamos** → **Nuevo reclamo**, contá qué pasa, dónde (tu unidad o un área común) y desde cuándo,
-y tocá **Enviar reclamo**. Después ves su estado (abierto, asignado, en curso, resuelto, cerrado) y
+y tocá **Registrar**. Después ves su estado (abierto, asignado, en curso, resuelto, cerrado) y
 el historial con cada avance, y te llega un aviso en cada cambio.
 
 ### 16.4.7 Cómo reservar un espacio común (SUM, quincho, parrilla)
@@ -340,7 +337,7 @@ personales no se comparten con los servicios de inteligencia artificial del sist
    cada unidad que representás. Podés cambiar el voto hasta que se cierre el punto. Si tu unidad debe
    más expensas de las que admite el consorcio, figura sin voto.
 4. **Si te toca firmar el acta**, te llega el aviso: revisala y firmala con tu contraseña.
-5. **Si estuviste ausente** y una decisión quedó *provisoria*, tenés quince días para **Oponerte**
+5. **Si estuviste ausente** y una decisión quedó *provisoria*, tenés quince días para **Oponerme**
    desde la asamblea; si no, queda firme.
 
 ## 16.5 Guía Rápida de una carilla (Formato cartelera física)

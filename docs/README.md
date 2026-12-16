@@ -16,8 +16,10 @@ transcripta y el mapeo de cada punto a su documento.
 
 | Documento | Contenido | Estado |
 |---|---|---|
-| [`00-caratula-resumen.md`](00-caratula-resumen.md) | Carátula, resumen, palabras clave e índice general (Ord. 1825, ptos. 1–4) | Completo |
-| [`requisitos-catedra.md`](requisitos-catedra.md) | Consigna 2026 transcripta + checklist | Completo |
+| [`pdf/Flay-documentacion-completa.pdf`](pdf/Flay-documentacion-completa.pdf) | **El documento entregable**: todo lo de esta tabla en un PDF de 140 páginas, con índices, encabezado y pie | Completo |
+| [`00-caratula-resumen.md`](00-caratula-resumen.md) | Carátula, resumen y palabras clave (Ord. 1825); los índices los genera el PDF | Completo |
+| [`introduccion.md`](introduccion.md) | Problema, objetivo, alcance y organización del documento | Completo |
+| [`requisitos-catedra.md`](requisitos-catedra.md) | Consigna 2026 transcripta + checklist (fuente de verdad; no va en el PDF) | Completo |
 
 ### 1° Entrega — vence 11/05/2026
 
@@ -57,6 +59,15 @@ transcripta y el mapeo de cada punto a su documento.
 | 17 | [Cronograma de capacitación](entrega-final/17-cronograma-capacitacion.md) | Completo |
 | 18 | [Seguridad](entrega-final/18-seguridad.md) | Completo |
 
+### Cierre y anexos
+
+| Documento | Contenido | Estado |
+|---|---|---|
+| [`conclusiones.md`](conclusiones.md) | Resultados frente a cada objetivo, lecciones y trabajo futuro | Completo |
+| [`bibliografia.md`](bibliografia.md) | Bibliografía única en formato APA | Completo |
+| [`anexo-a-diccionario-de-datos.md`](anexo-a-diccionario-de-datos.md) | Diccionario de datos completo (detalle de § 7.4) | Completo |
+| [`anexo-b-conteo-puntos-de-funcion.md`](anexo-b-conteo-puntos-de-funcion.md) | Conteo detallado de puntos de función (detalle de § 9.2 a § 9.6 y § 9.14) | Completo |
+
 ### Guías y documentos de apoyo
 
 | Documento | Contenido |
@@ -83,7 +94,8 @@ análisis de datos, tamaño del sistema y análisis de riesgos.
 
 ## Notas de formato para la entrega
 
-Los documentos están en Markdown para poder versionarlos y editarlos junto al código. Al momento de
-entregar se exportan a PDF agregando encabezado (título del proyecto y apellidos) y pie (nombre de la
+Los documentos están en Markdown para poder versionarlos y editarlos junto al código, y se publican
+unificados en [`pdf/Flay-documentacion-completa.pdf`](pdf/Flay-documentacion-completa.pdf), con
+encabezado (título del proyecto y apellidos) y pie (nombre de la
 etapa y número de página) según exige el punto 7 de la Ordenanza 1825. Los diagramas están escritos en
 Mermaid y renderizan en GitHub, VS Code y en la mayoría de los exportadores a PDF.

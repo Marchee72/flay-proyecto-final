@@ -140,7 +140,7 @@ cargados, autorización por caso de uso y las diez categorías de riesgo de OWAS
 
 Hasta entonces, la verificación es la interna. Las pruebas de acceso cruzado PA-01 a PA-07 pasan, el
 gate corre el análisis estático y las pruebas en cada cambio, y la integración continua agrega el
-escaneo de secretos y la auditoría de dependencias. La revisión de § 15.5 dejó dos hallazgos de
+escaneo de secretos y la auditoría de dependencias. El registro de defectos de § 15.4 tiene dos hallazgos de
 severidad media:
 
 | Hallazgo | Estado |

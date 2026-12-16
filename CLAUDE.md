@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) and, via `AGENTS.md`
 Proyecto Final de Ingeniería en Sistemas de Información (UTN FRRo, cursada 2026), de Lautaro
 Marchetti y Franco Ferrero.
 
-Existen `docs/` (18 documentos que siguen el cronograma de la cátedra), el andamiaje de Spec Kit
+Existen `docs/` (los 18 puntos del cronograma de la cátedra, con introducción, conclusiones,
+bibliografía y dos anexos, unificados en `docs/pdf/Flay-documentacion-completa.pdf`), el andamiaje de Spec Kit
 (`.specify/`, `.claude/skills/speckit-*`) y, desde `001-andamiaje`, el proyecto Next.js con la
 estructura por capas. El código se construye en tres iteraciones durante 2026.
 
@@ -74,6 +75,11 @@ nueva, vía skills: `/speckit-constitution` → `/speckit-specify` → `/speckit
 
 `docs/README.md` es el índice con el estado de cada documento.
 `docs/requisitos-catedra.md` es la **fuente de verdad**: consigna transcripta y mapeo punto→documento.
+
+El detalle que no entra en el cuerpo vive en dos anexos: el diccionario de datos de § 7.4 en
+`docs/anexo-a-diccionario-de-datos.md` y el conteo de puntos de función de § 9.2–9.6 y § 9.14 en
+`docs/anexo-b-conteo-puntos-de-funcion.md`. La bibliografía es una sola, `docs/bibliografia.md`, y
+los documentos citan (Autor, año).
 
 Los directorios `entrega-1/`, `entrega-2/`, `entrega-3/`, `entrega-final/` corresponden a las cuatro
 entregas académicas; los archivos llevan el número del punto de la consigna (`07-`, `12-`, …). Las

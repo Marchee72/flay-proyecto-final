@@ -12,7 +12,7 @@ Las metas de § 3.4 se miden a doce meses de la puesta en marcha, que no ocurri�
 | OBJ-1.3 Liquidación sin depender de una persona | ≥ 3 personas capacitadas | Sin medir en el prototipo: la capacitación es un plan (punto 17) | § 17.3 |
 | OBJ-2 Comprobantes digitales | ≥ 95 % de gastos con comprobante | Cada gasto se publica con su comprobante, visible desde el teléfono. El porcentaje, sin medir | § 13.3 |
 | OBJ-3 Reclamos en el sistema | ≥ 85 % ingresados por el sistema | Estado, responsable obligatorio, aviso en cada cambio y sugerencia de rubro y urgencia. El porcentaje, sin medir | § 13.3 |
-| OBJ-4 Indicadores para decidir | 7 de 7 objetivos con indicador | Seis indicadores validados contra un cálculo independiente en 554 filas, sin diferencias; el panel responde con p95 de 184 ms | § 13.4, PN-01 |
+| OBJ-4 Indicadores para decidir | 7 de 7 objetivos con indicador | Seis indicadores validados contra un cálculo independiente en 554 filas, sin diferencias; el panel responde con p95 de 184 ms | § 13.3, PN-01 |
 | OBJ-5 Comunicación centralizada | ≥ 70 % de unidades con cuenta activa | Novedades, asambleas y consulta en lenguaje natural (20 de 20 preguntas con el fragmento correcto). La adhesión, sin medir | PI-06 |
 
 El sistema liquida exacto y rápido sin depender de una persona, y deja cada gasto y cada reclamo a la vista de quien paga; que las metas se alcancen depende de la adopción, que solo mide la operación real.

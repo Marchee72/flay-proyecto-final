@@ -19,11 +19,13 @@ Toda la documentación vive en [`docs/`](docs/) y sigue el orden de los puntos 1
 | | |
 |---|---|
 | Consigna vigente transcripta | [`docs/requisitos-catedra.md`](docs/requisitos-catedra.md) |
-| Carátula, resumen e índice | [`docs/00-caratula-resumen.md`](docs/00-caratula-resumen.md) |
+| **Documento completo (PDF, 140 páginas)** | [`docs/pdf/Flay-documentacion-completa.pdf`](docs/pdf/Flay-documentacion-completa.pdf) |
+| Carátula y resumen | [`docs/00-caratula-resumen.md`](docs/00-caratula-resumen.md) |
 | 1° entrega — vence 11/05/2026 | [`docs/entrega-1/`](docs/entrega-1/) |
 | 2° entrega — vence 29/06/2026 | [`docs/entrega-2/`](docs/entrega-2/) |
 | 3° entrega — vence 26/10/2026 | [`docs/entrega-3/`](docs/entrega-3/) |
 | Última entrega — prototipo hasta 18/12/2026 | [`docs/entrega-final/`](docs/entrega-final/) |
+| Introducción, conclusiones, bibliografía y anexos | [`docs/`](docs/) |
 
 El archivo [`cronograma_proyecto_2026.pdf`](cronograma_proyecto_2026.pdf) es el documento original de
 la cátedra del que se desprenden todos los requisitos.
@@ -33,7 +35,7 @@ la cátedra del que se desprenden todos los requisitos.
 | Etapa | Estado |
 |---|---|
 | Documentación de las entregas 1 a 3 (puntos 1 a 12) | Completa |
-| Documentación de la última entrega (puntos 13 a 18) | Completa: puntos 13 a 18 cerrados con resultados reales, manuales por rol, capacitación ejecutada y seguridad verificada |
+| Documentación de la última entrega (puntos 13 a 18) | Completa: prototipo, codificación y pruebas con resultados reales, manuales por rol, capacitación planificada y seguridad con el estado de cada control (auditoría externa y ensayo de restauración pendientes) |
 | Etapa 0 — andamiaje (`specs/001-andamiaje/`) | Integrada el 09/09/2026: aplicación, base, verificación única y despliegue automático, sin negocio |
 | Iteración 1 — núcleo (`specs/002-nucleo/`) | Integrada el 10/09/2026: sesión, consorcios con padrón, gastos con comprobantes, listado del consorcista y auditoría |
 | Iteración 2 — liquidación (`specs/003-liquidacion/`) | Integrada el 10/09/2026: motor de prorrateo al centavo contra las planillas del cliente, emisión, documento por unidad, pagos e intereses |

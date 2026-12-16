@@ -15,13 +15,7 @@ import { votar } from '@/aplicacion/asambleas/votar'
 import { relojFijo } from '../dominio/reloj-fijo'
 import { prismaBase } from '@/infraestructura/prisma'
 
-import {
-  armarEscenario,
-  asambleaConvocada,
-  enLaReunion,
-  repo,
-  type Escenario,
-} from './asambleas-ayudas'
+import { armarEscenario, asambleaConvocada, repo, type Escenario } from './asambleas-ayudas'
 import { limpiar } from './ayudas'
 
 /**
@@ -34,7 +28,11 @@ import { limpiar } from './ayudas'
 let e: Escenario
 let asambleaId: string
 let puntoId: string
-const RELOJ = enLaReunion(40) // segunda convocatoria: sesiona con los presentes
+// El disparador de la oposición mide el plazo contra el `now()` de la base, que no se inyecta:
+// con una reunión de fecha fija estas pruebas vencen solas a los 15 días.
+const REUNION = new Date(Date.now() + 86_400_000)
+const aLos = (ms: number) => relojFijo(new Date(REUNION.getTime() + ms).toISOString())
+const RELOJ = aLos(40 * 60_000) // segunda convocatoria: sesiona con los presentes
 const de = (usuarioId: string) => ({ usuarioId, consorcioId: e.consorcioId, asambleaId })
 
 async function votarYCerrar(regla: 'presentes' | 'totalidad') {
@@ -42,7 +40,7 @@ async function votarYCerrar(regla: 'presentes' | 'totalidad') {
     where: { id: e.consorcioId },
     data: { reglaMayoriaAsamblea: regla },
   })
-  asambleaId = await asambleaConvocada(e)
+  asambleaId = await asambleaConvocada(e, { fechaHora: REUNION })
   puntoId = (await prismaBase.puntoAsamblea.findFirstOrThrow({ where: { asambleaId, orden: 1 } }))
     .id
   await abrir(repo, RELOJ, de(e.consejo))
@@ -125,7 +123,7 @@ describe('regla «totalidad»', () => {
     await expect(
       oponerme(repo, RELOJ, { ...de(e.bruno), puntoId, unidadId: e.unidades['1B'] }),
     ).rejects.toBeInstanceOf(NoEraAusente)
-    const tarde = relojFijo('2026-12-20T12:00:00Z')
+    const tarde = aLos(25 * 86_400_000)
     await expect(
       oponerme(repo, tarde, { ...de(e.ana), puntoId, unidadId: e.unidades['1A'] }),
     ).rejects.toBeInstanceOf(FueraDePlazo)
@@ -135,7 +133,7 @@ describe('regla «totalidad»', () => {
 
   it('con oposiciones suficientes cae; sin oposiciones queda firme al vencer', async () => {
     await votarYCerrar('totalidad')
-    const despues = relojFijo('2026-12-15T12:00:00Z')
+    const despues = aLos(20 * 86_400_000)
     expect((await verAsamblea(repo, despues, de(e.ana))).puntos[0].estadoDecision).toBe('firme')
 
     await oponerme(repo, RELOJ, { ...de(e.ana), puntoId, unidadId: e.unidades['1A'] })

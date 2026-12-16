@@ -23,10 +23,7 @@ grueso del mercado de la ciudad.
 
 Está inscripta en el **Registro Público de Administradores de Consorcios** de la Municipalidad de
 Rosario (Ordenanza 9679), lo que le impone obligaciones de rendición e información a los
-copropietarios que hoy cumple a mano. El mercado está atomizado: administradoras unipersonales,
-estudios contables y tres o cuatro firmas grandes que ya ofrecen una aplicación propia. Grupo Delta
-compite por trato personal, pero pierde licitaciones cuando el consorcio pide "una app para ver las
-expensas".
+copropietarios que hoy cumple a mano. Compite por trato personal contra tres o cuatro firmas grandes con aplicación propia, y pierde licitaciones cuando el consorcio pide "una app para ver las expensas".
 
 ## 1.2 Objetivos de la organización
 
@@ -183,13 +180,6 @@ liquidaciones futuras.
 
 ## 1.6 Síntesis del relevamiento
 
-1. **La capacidad está topeada por el trabajo manual.** Entre 33 y 44 horas mensuales solo para
-   liquidar, sobre una planta de 5 personas, explican por qué no se cumple OS-4 (crecer sin sumar
-   personal).
-2. **La organización no produce el dato que necesita para decidir.** OS-6 y OS-7 no tienen
-   indicador, y la morosidad de OS-2 se conoce tarde.
-3. **La brecha digital frente a la competencia es concreta:** ya se pierden licitaciones por no
-   ofrecer acceso digital a las expensas.
-
-Estas conclusiones se formalizan en el árbol de problemas del punto 2, siguiendo el método de
-diagnóstico organizacional de Kendall y Kendall (2011).
+El punto 2 formaliza tres conclusiones (Kendall y Kendall, 2011): el trabajo manual topea la
+capacidad (OS-4), no se produce el dato para decidir (OS-2, OS-6, OS-7) y la brecha digital ya hace
+perder licitaciones.

@@ -92,19 +92,13 @@ Los usuarios —la administración desde el escritorio, los consorcistas desde e
 HTTPS a la aplicación, alojada en una plataforma en la nube gestionada, en la región más próxima
 disponible. La aplicación usa una base relacional administrada con índice vectorial, un
 almacenamiento de objetos para comprobantes y documentos, un servicio de correo transaccional y el
-servicio de procesamiento automático. Base y almacenamiento tienen copias de respaldo diarias con
-retención de 30 días. Un planificador de la plataforma dispara las tareas programadas: el recálculo
-de las vistas de indicadores de madrugada (RF-21 a RF-25) y la verificación diaria de la copia de
-respaldo (RNF-09); la generación de documentos (RNF-07) y la indexación de documentos (RF-20) van por
-la cola de § 7.
+servicio de procesamiento automático, con respaldos diarios de 30 días (RNF-09). Un planificador recalcula las vistas de indicadores de madrugada; documentos e indexación van por la cola de § 7.
 
 ## 3. Modelo físico de datos
 
-El modelo del punto 7 se materializa con identificadores universalmente únicos (no exponen volumen en
-las direcciones web); importes en decimal de precisión fija, nunca en punto flotante; coeficientes con
+El modelo del punto 7 se materializa con identificadores universalmente únicos; importes en decimal de precisión fija, nunca en punto flotante; coeficientes con
 ocho decimales, para que la suma dé exactamente 100 % sobre hasta 96 unidades; restricciones de
-exclusión en la base para RN-09 y RN-10; una tabla propia de imputación de pagos (RN-08: un pago cubre
-varios períodos y un período recibe varios pagos); una bitácora de auditoría poblada por disparadores
+exclusión en la base para RN-09 y RN-10; una tabla propia de imputación de pagos (RN-08); una bitácora de auditoría poblada por disparadores
 y sin permisos de modificación ni borrado para el usuario de la aplicación (RNF-12); un índice
 vectorial sobre los fragmentos de documento (RF-20); y vistas materializadas para los indicadores,
 refrescadas de madrugada (RNF-06). Los índices figuran en § 7.6 y las vistas en § 7.7.
@@ -674,25 +668,15 @@ servicios externos validadas contra esquema.
 
 ### 11.4 Protección de la información
 
-Cifrado en tránsito obligatorio, con transporte estricto (RNF-05), y en reposo, provisto por la
-plataforma. A los servicios externos solo van el comprobante, el texto del reclamo, la documentación
-reglamentaria, agregados de asambleas y lecturas del asistente proyectadas y saneadas (unidades,
-estados, fechas e importes): **nunca nombres de personas físicas, correos, teléfonos, documentos,
-nóminas de usuarios ni enlaces firmados**. Respaldos diarios con 30 días de retención y restauración
-probada; datos económicos, documentación y bitácora conservados diez años (CCyC art. 328, RN-22), con
-la dirección IP anonimizada a los 24 meses (Ley 25.326, RNF-13); y exportación completa en formato
-abierto (§ 6.4.5).
+Cifrado en tránsito (RNF-05) y en reposo. A los servicios externos nunca van datos personales
+identificatorios ni enlaces firmados (RNF-13). Respaldos diarios de 30 días con restauración probada;
+historia por diez años (RN-22), con la IP anonimizada a los 24 meses; exportación abierta (§ 6.4.5).
 
 ### 11.5 Auditoría
 
-Toda operación sobre un dato económico, los accesos a datos sensibles (RN-15) y las altas, bajas,
-archivados y restauraciones de consorcios, espacios y documentos (RN-22) se registran —usuario,
-acción, entidad, estado anterior y posterior, origen y momento— por disparadores de base de datos, en
-una tabla de solo agregado sin permisos de modificación ni borrado para la aplicación (RNF-12).
+Cambios económicos, accesos sensibles (RN-15) y archivados (RN-22), por disparadores, en una tabla
+que la aplicación no puede modificar ni borrar (RNF-12).
 
 ### 11.6 Verificación externa
 
-La auditoría de seguridad de § 6.1.2 cubre, en este orden, el aislamiento entre consorcios y entre
-administradoras, la autenticación y las sesiones, los archivos cargados, la autorización en cada caso
-de uso —sobre todo los datos de deuda— y las diez categorías de riesgo más frecuentes en aplicaciones
-web (OWASP Foundation, 2021b). Un hallazgo de severidad alta bloquea la puesta en producción (§ 10.7).
+La auditoría externa de § 6.1.2 (§ 18.5) es puerta de la puesta en producción (§ 10.7).

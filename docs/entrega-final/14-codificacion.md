@@ -168,8 +168,6 @@ el uso de la capa paga: unos **USD 2 a 3 por mes** para 900 comprobantes. La lat
 cuando la propuesta está lista (RN-14). Y los comprobantes son ficticios: el 99,3 % es un techo, no
 una estimación; la medición real es el indicador I-5 de campos corregidos. Con este resultado RF-06,
 RF-12 y RF-20 se construyen completos y RT-02 y RT-03 quedan con su detonante verificado en negativo.
-Los otros candidatos no se midieron: el primero superó ambos umbrales con margen, y cambiar de
-proveedor cuesta una implementación por interfaz.
 
 ### Verificación de la reemplazabilidad
 
@@ -179,8 +177,7 @@ esquema, un reintento ante saturación y validación de toda respuesta), `determ
 pruebas, sin red: misma entrada, misma salida) y `nula.ts` (degradación: responde «no disponible»
 sin lanzar). Las siete interfaces devuelven `{ disponible: true, valor }` o
 `{ disponible: false, motivo }`, y `src/aplicacion/dependencias.ts` elige la implementación una
-sola vez según el entorno. Una prueba cuenta los archivos, comprueba que cada uno expone las siete
-interfaces y que la nula no lanza: reemplazar el proveedor es un cuarto archivo y una línea.
+sola vez según el entorno. Reemplazar el proveedor es un cuarto archivo y una línea.
 
 **Frontera de privacidad (RNF-13, § 5.3.2, § 7.8).** Ningún dato personal identificatorio —nombres,
 correos, teléfonos, DNI/CUIL, identificadores de persona o usuario— ni enlace firmado sale hacia el
@@ -239,12 +236,5 @@ reloj del proceso con el de la base.
 
 ## 14.6 Elección de la pasarela de pagos en línea (RF-28)
 
-Para RF-28 se descartó la captura directa de tarjetas, que mete al sistema en el alcance completo de
-PCI-DSS, y se adoptó **Mercado Pago Checkout Pro**, en entorno de prueba para el escenario
-académico: el pago ocurre por redirección en la pasarela, así que el sistema nunca ve un número de
-tarjeta; es el medio más difundido entre consorcistas y administradoras; y su entorno de prueba
-simula pagos aprobados, rechazados y pendientes sin dinero real. Las credenciales van por
-administradora, cifradas con AES-256-GCM; las notificaciones se validan con firma HMAC-SHA256 y una
-ventana de 5 minutos contra la repetición; y la aprobación se constata siempre consultando la API de
-la pasarela antes de imputar. Se consume detrás de la interfaz `ProcesadorDePagos`, con un doble
-determinístico para las pruebas.
+Se adoptó **Mercado Pago Checkout Pro**, en entorno de prueba: el pago ocurre en la pasarela, con
+credenciales cifradas, notificaciones firmadas y aprobación constatada, detrás de `ProcesadorDePagos`.
